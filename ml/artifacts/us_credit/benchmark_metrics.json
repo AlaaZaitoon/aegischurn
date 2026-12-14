@@ -1,0 +1,2843 @@
+{
+  "generated_at": "2026-12-14T17:55:51.842952+00:00",
+  "dataset": {
+    "dataset_id": "us_credit",
+    "name": "BankChurners.csv",
+    "display_name": "Credit Card Portfolio (BankChurners.csv)",
+    "raw_feature_count": 19,
+    "total_rows": 10127,
+    "train_rows": 8101,
+    "test_rows": 2026,
+    "churn_rate": 0.1607,
+    "missing_values": 0,
+    "geography_stats": [],
+    "segment_stats": [
+      {
+        "key": "Blue",
+        "label": "Blue",
+        "count": 9436,
+        "churn_rate": 0.161,
+        "inactive_churn_rate": 0.219,
+        "active_churn_rate": 0.0507,
+        "mean_trans_ct": 64.0,
+        "mean_credit_limit": 7364.0,
+        "mean_utilization": 0.291,
+        "badge": "Core Mass Tier"
+      },
+      {
+        "key": "Silver",
+        "label": "Silver",
+        "count": 555,
+        "churn_rate": 0.1477,
+        "inactive_churn_rate": 0.2165,
+        "active_churn_rate": 0.0598,
+        "mean_trans_ct": 74.7,
+        "mean_credit_limit": 25278.0,
+        "mean_utilization": 0.057,
+        "badge": "Mid Tier"
+      },
+      {
+        "key": "Gold",
+        "label": "Gold",
+        "count": 116,
+        "churn_rate": 0.181,
+        "inactive_churn_rate": 0.2692,
+        "active_churn_rate": 0.0323,
+        "mean_trans_ct": 81.5,
+        "mean_credit_limit": 28416.0,
+        "mean_utilization": 0.057,
+        "badge": "High Credit Line"
+      },
+      {
+        "key": "Platinum",
+        "label": "Platinum",
+        "count": 20,
+        "churn_rate": 0.25,
+        "inactive_churn_rate": 0.375,
+        "active_churn_rate": 0.0,
+        "mean_trans_ct": 87.0,
+        "mean_credit_limit": 30283.0,
+        "mean_utilization": 0.044,
+        "badge": "Low-Volume Peak Churn"
+      }
+    ],
+    "product_stats": [
+      {
+        "products": 1,
+        "count": 910,
+        "churn_rate": 0.256
+      },
+      {
+        "products": 2,
+        "count": 1243,
+        "churn_rate": 0.2784
+      },
+      {
+        "products": 3,
+        "count": 2305,
+        "churn_rate": 0.1735
+      },
+      {
+        "products": 4,
+        "count": 1912,
+        "churn_rate": 0.1177
+      },
+      {
+        "products": 5,
+        "count": 1891,
+        "churn_rate": 0.12
+      },
+      {
+        "products": 6,
+        "count": 1866,
+        "churn_rate": 0.105
+      }
+    ],
+    "age_band_stats": [
+      {
+        "band": "18-30",
+        "count": 265,
+        "churn_rate": 0.1208
+      },
+      {
+        "band": "31-40",
+        "count": 2132,
+        "churn_rate": 0.1454
+      },
+      {
+        "band": "41-50",
+        "count": 4652,
+        "churn_rate": 0.1675
+      },
+      {
+        "band": "51-60",
+        "count": 2673,
+        "churn_rate": 0.1676
+      },
+      {
+        "band": "61+",
+        "count": 405,
+        "churn_rate": 0.1432
+      }
+    ],
+    "activity_stats": {
+      "inactive_churn": 0.2197,
+      "active_churn": 0.0508
+    }
+  },
+  "champion_model_id": "gradient_boosting",
+  "ablation": {
+    "feature_set_selected": "engineered_24",
+    "raw_10_best_cv_auc": 0.9895,
+    "engineered_15_best_cv_auc": 0.9898
+  },
+  "imbalance_comparison": [
+    {
+      "model_id": "logreg",
+      "name": "Logistic Regression",
+      "unbalanced_recall": 0.6092,
+      "balanced_recall": 0.8462,
+      "unbalanced_f1": 0.6972,
+      "balanced_f1": 0.6807
+    },
+    {
+      "model_id": "sgd",
+      "name": "SGD Classifier",
+      "unbalanced_recall": 0.5723,
+      "balanced_recall": 0.8215,
+      "unbalanced_f1": 0.6813,
+      "balanced_f1": 0.6365
+    },
+    {
+      "model_id": "ridge",
+      "name": "Ridge Linear (OLS)",
+      "unbalanced_recall": 0.6123,
+      "balanced_recall": 0.5969,
+      "unbalanced_f1": 0.7057,
+      "balanced_f1": 0.6941
+    },
+    {
+      "model_id": "knn",
+      "name": "K-Nearest Neighbors",
+      "unbalanced_recall": 0.5785,
+      "balanced_recall": 0.9138,
+      "unbalanced_f1": 0.6912,
+      "balanced_f1": 0.7209
+    },
+    {
+      "model_id": "decision_tree",
+      "name": "Decision Tree",
+      "unbalanced_recall": 0.7477,
+      "balanced_recall": 0.8862,
+      "unbalanced_f1": 0.7902,
+      "balanced_f1": 0.7481
+    },
+    {
+      "model_id": "svm",
+      "name": "SVM (RBF Kernel)",
+      "unbalanced_recall": 0.7569,
+      "balanced_recall": 0.7538,
+      "unbalanced_f1": 0.8173,
+      "balanced_f1": 0.789
+    },
+    {
+      "model_id": "random_forest",
+      "name": "Random Forest",
+      "unbalanced_recall": 0.7569,
+      "balanced_recall": 0.8862,
+      "unbalanced_f1": 0.8367,
+      "balanced_f1": 0.8336
+    },
+    {
+      "model_id": "gradient_boosting",
+      "name": "Gradient Boosting",
+      "unbalanced_recall": 0.8092,
+      "balanced_recall": 0.8585,
+      "unbalanced_f1": 0.8752,
+      "balanced_f1": 0.8719
+    }
+  ],
+  "dummy_baseline": {
+    "name": "Dummy Classifier (Most Frequent)",
+    "strategy": "most_frequent",
+    "accuracy": 0.8396,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "confusion_matrix": [
+      [
+        1701,
+        0
+      ],
+      [
+        325,
+        0
+      ]
+    ]
+  },
+  "scaling_ablation": [
+    {
+      "model_id": "logreg",
+      "model_name": "Logistic Regression (max_iter=100)",
+      "scaler": "none",
+      "cv_roc_auc": 0.9095,
+      "test_f1": 0.5089,
+      "converged": false,
+      "note": "ConvergenceWarning at 100 iters"
+    },
+    {
+      "model_id": "logreg",
+      "model_name": "Logistic Regression (max_iter=100)",
+      "scaler": "minmax",
+      "cv_roc_auc": 0.9336,
+      "test_f1": 0.6811,
+      "converged": true,
+      "note": "Converged cleanly"
+    },
+    {
+      "model_id": "logreg",
+      "model_name": "Logistic Regression (max_iter=100)",
+      "scaler": "standard",
+      "cv_roc_auc": 0.9374,
+      "test_f1": 0.6972,
+      "converged": true,
+      "note": "Converged cleanly"
+    },
+    {
+      "model_id": "sgd",
+      "model_name": "SGD Classifier (max_iter=100)",
+      "scaler": "none",
+      "cv_roc_auc": 0.6718,
+      "test_f1": 0.3793,
+      "converged": false,
+      "note": "ConvergenceWarning at 100 iters"
+    },
+    {
+      "model_id": "sgd",
+      "model_name": "SGD Classifier (max_iter=100)",
+      "scaler": "minmax",
+      "cv_roc_auc": 0.9333,
+      "test_f1": 0.7023,
+      "converged": true,
+      "note": "Converged cleanly"
+    },
+    {
+      "model_id": "sgd",
+      "model_name": "SGD Classifier (max_iter=100)",
+      "scaler": "standard",
+      "cv_roc_auc": 0.9324,
+      "test_f1": 0.6813,
+      "converged": true,
+      "note": "Converged cleanly"
+    },
+    {
+      "model_id": "knn",
+      "model_name": "KNN (k=5)",
+      "scaler": "none",
+      "cv_roc_auc": 0.8816,
+      "test_f1": 0.6149,
+      "converged": true,
+      "note": "Large dollar features dominate Euclidean distance"
+    },
+    {
+      "model_id": "knn",
+      "model_name": "KNN (k=5)",
+      "scaler": "minmax",
+      "cv_roc_auc": 0.7781,
+      "test_f1": 0.428,
+      "converged": true,
+      "note": "Distance invariance restored"
+    },
+    {
+      "model_id": "knn",
+      "model_name": "KNN (k=5)",
+      "scaler": "standard",
+      "cv_roc_auc": 0.9298,
+      "test_f1": 0.7456,
+      "converged": true,
+      "note": "Distance invariance restored"
+    }
+  ],
+  "grid_search_rankings": {
+    "logreg": [
+      {
+        "rank": 1,
+        "params": {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.9385,
+        "std_cv_auc": 0.0061
+      },
+      {
+        "rank": 2,
+        "params": {
+          "C": 0.2,
+          "class_weight": "balanced",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.9384,
+        "std_cv_auc": 0.0062
+      },
+      {
+        "rank": 3,
+        "params": {
+          "C": 5.0,
+          "class_weight": "balanced",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.9384,
+        "std_cv_auc": 0.006
+      },
+      {
+        "rank": 4,
+        "params": {
+          "C": 0.2,
+          "class_weight": null,
+          "use_smote": true
+        },
+        "mean_cv_auc": 0.9379,
+        "std_cv_auc": 0.0064
+      },
+      {
+        "rank": 4,
+        "params": {
+          "C": 0.2,
+          "class_weight": "balanced",
+          "use_smote": true
+        },
+        "mean_cv_auc": 0.9379,
+        "std_cv_auc": 0.0064
+      }
+    ],
+    "sgd": [
+      {
+        "rank": 1,
+        "params": {
+          "alpha": 0.001,
+          "class_weight": null,
+          "penalty": "elasticnet",
+          "use_smote": true
+        },
+        "mean_cv_auc": 0.9378,
+        "std_cv_auc": 0.0062
+      },
+      {
+        "rank": 1,
+        "params": {
+          "alpha": 0.001,
+          "class_weight": "balanced",
+          "penalty": "elasticnet",
+          "use_smote": true
+        },
+        "mean_cv_auc": 0.9378,
+        "std_cv_auc": 0.0062
+      },
+      {
+        "rank": 3,
+        "params": {
+          "alpha": 0.001,
+          "class_weight": "balanced",
+          "penalty": "elasticnet",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.9376,
+        "std_cv_auc": 0.0065
+      },
+      {
+        "rank": 4,
+        "params": {
+          "alpha": 0.001,
+          "class_weight": "balanced",
+          "penalty": "l2",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.9376,
+        "std_cv_auc": 0.0062
+      },
+      {
+        "rank": 5,
+        "params": {
+          "alpha": 0.001,
+          "class_weight": null,
+          "penalty": "l2",
+          "use_smote": true
+        },
+        "mean_cv_auc": 0.9372,
+        "std_cv_auc": 0.0068
+      }
+    ],
+    "ridge": [
+      {
+        "rank": 1,
+        "params": {
+          "alpha": 10.0,
+          "class_weight": "balanced",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.9375,
+        "std_cv_auc": 0.0062
+      },
+      {
+        "rank": 2,
+        "params": {
+          "alpha": 1.0,
+          "class_weight": "balanced",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.9374,
+        "std_cv_auc": 0.0062
+      },
+      {
+        "rank": 3,
+        "params": {
+          "alpha": 0.1,
+          "class_weight": "balanced",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.9374,
+        "std_cv_auc": 0.0062
+      },
+      {
+        "rank": 4,
+        "params": {
+          "alpha": 50.0,
+          "class_weight": "balanced",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.9373,
+        "std_cv_auc": 0.0063
+      },
+      {
+        "rank": 5,
+        "params": {
+          "alpha": 50.0,
+          "class_weight": null,
+          "use_smote": true
+        },
+        "mean_cv_auc": 0.9367,
+        "std_cv_auc": 0.0063
+      }
+    ],
+    "knn": [
+      {
+        "rank": 1,
+        "params": {
+          "n_neighbors": 25,
+          "p": 2,
+          "weights": "distance",
+          "use_smote": true
+        },
+        "mean_cv_auc": 0.9633,
+        "std_cv_auc": 0.0087
+      },
+      {
+        "rank": 2,
+        "params": {
+          "n_neighbors": 25,
+          "p": 2,
+          "weights": "uniform",
+          "use_smote": true
+        },
+        "mean_cv_auc": 0.9628,
+        "std_cv_auc": 0.0089
+      },
+      {
+        "rank": 3,
+        "params": {
+          "n_neighbors": 25,
+          "p": 2,
+          "weights": "distance",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.9618,
+        "std_cv_auc": 0.0102
+      },
+      {
+        "rank": 4,
+        "params": {
+          "n_neighbors": 25,
+          "p": 2,
+          "weights": "uniform",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.9604,
+        "std_cv_auc": 0.0104
+      },
+      {
+        "rank": 5,
+        "params": {
+          "n_neighbors": 25,
+          "p": 1,
+          "weights": "distance",
+          "use_smote": true
+        },
+        "mean_cv_auc": 0.9604,
+        "std_cv_auc": 0.0078
+      }
+    ],
+    "decision_tree": [
+      {
+        "rank": 1,
+        "params": {
+          "class_weight": null,
+          "criterion": "entropy",
+          "max_depth": 6,
+          "min_samples_leaf": 15,
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.9614,
+        "std_cv_auc": 0.0074
+      },
+      {
+        "rank": 2,
+        "params": {
+          "class_weight": null,
+          "criterion": "entropy",
+          "max_depth": 6,
+          "min_samples_leaf": 30,
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.9614,
+        "std_cv_auc": 0.0062
+      },
+      {
+        "rank": 3,
+        "params": {
+          "class_weight": null,
+          "criterion": "gini",
+          "max_depth": 8,
+          "min_samples_leaf": 15,
+          "use_smote": true
+        },
+        "mean_cv_auc": 0.9613,
+        "std_cv_auc": 0.0071
+      },
+      {
+        "rank": 3,
+        "params": {
+          "class_weight": "balanced",
+          "criterion": "gini",
+          "max_depth": 8,
+          "min_samples_leaf": 15,
+          "use_smote": true
+        },
+        "mean_cv_auc": 0.9613,
+        "std_cv_auc": 0.0071
+      },
+      {
+        "rank": 5,
+        "params": {
+          "class_weight": "balanced",
+          "criterion": "entropy",
+          "max_depth": 6,
+          "min_samples_leaf": 15,
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.9612,
+        "std_cv_auc": 0.003
+      }
+    ]
+  },
+  "models": [
+    {
+      "model_id": "logreg",
+      "name": "Logistic Regression",
+      "family": "Linear Classifier",
+      "best_params": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "use_smote": false
+      },
+      "optimal_threshold": 0.73,
+      "cv_roc_auc_mean": 0.9385,
+      "cv_roc_auc_std": 0.0061,
+      "cv_f1_oof": 0.721,
+      "train_roc_auc": 0.9424,
+      "overfit_gap": 0.0044,
+      "test_metrics_default": {
+        "accuracy": 0.8727,
+        "precision": 0.5694,
+        "recall": 0.8462,
+        "f1": 0.6807,
+        "specificity": 0.8777,
+        "roc_auc": 0.938,
+        "pr_auc": 0.7752,
+        "brier_score": 0.0925,
+        "confusion_matrix": [
+          [
+            1493,
+            208
+          ],
+          [
+            50,
+            275
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.9087,
+        "precision": 0.7258,
+        "recall": 0.6923,
+        "f1": 0.7087,
+        "specificity": 0.95,
+        "roc_auc": 0.938,
+        "pr_auc": 0.7752,
+        "brier_score": 0.0925,
+        "confusion_matrix": [
+          [
+            1616,
+            85
+          ],
+          [
+            100,
+            225
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0006,
+          0.0012,
+          0.0029,
+          0.0041,
+          0.0053,
+          0.0059,
+          0.0071,
+          0.0082,
+          0.01,
+          0.0106,
+          0.0118,
+          0.0135,
+          0.0147,
+          0.0165,
+          0.0194,
+          0.0206,
+          0.0218,
+          0.0235,
+          0.0265,
+          0.0276,
+          0.0288,
+          0.0364,
+          0.0394,
+          0.0412,
+          0.0435,
+          0.047,
+          0.05,
+          0.0517,
+          0.0547,
+          0.0564,
+          0.0576,
+          0.0617,
+          0.0658,
+          0.0705,
+          0.0752,
+          0.0782,
+          0.0811,
+          0.0852,
+          0.087,
+          0.0982,
+          0.1011,
+          0.1017,
+          0.1058,
+          0.1099,
+          0.1146,
+          0.1193,
+          0.134,
+          0.1405,
+          0.1446,
+          0.1476,
+          0.1564,
+          0.1681,
+          0.174,
+          0.1775,
+          0.1822,
+          0.184,
+          0.2005,
+          0.2193,
+          0.2275,
+          0.2387,
+          0.2522,
+          0.2593,
+          0.2734,
+          0.2828,
+          0.3298,
+          0.3427,
+          0.3527,
+          0.3563,
+          0.4033,
+          0.4062,
+          0.4103,
+          0.4586,
+          0.5162,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0369,
+          0.0862,
+          0.1877,
+          0.2123,
+          0.2585,
+          0.2831,
+          0.3262,
+          0.3692,
+          0.3846,
+          0.3969,
+          0.4031,
+          0.4462,
+          0.4831,
+          0.5292,
+          0.5477,
+          0.5631,
+          0.5723,
+          0.5846,
+          0.5908,
+          0.6185,
+          0.6246,
+          0.6277,
+          0.6554,
+          0.6646,
+          0.6738,
+          0.6769,
+          0.6892,
+          0.6985,
+          0.7046,
+          0.7231,
+          0.7323,
+          0.7385,
+          0.7446,
+          0.7508,
+          0.7631,
+          0.7723,
+          0.7754,
+          0.7877,
+          0.8,
+          0.8031,
+          0.8092,
+          0.8154,
+          0.8215,
+          0.8277,
+          0.8338,
+          0.84,
+          0.8462,
+          0.8523,
+          0.8585,
+          0.8677,
+          0.8708,
+          0.8769,
+          0.8831,
+          0.8892,
+          0.8923,
+          0.8985,
+          0.9046,
+          0.9077,
+          0.9138,
+          0.9231,
+          0.9292,
+          0.9323,
+          0.9415,
+          0.9477,
+          0.9508,
+          0.9569,
+          0.9631,
+          0.9692,
+          0.9723,
+          0.9785,
+          0.9846,
+          0.9908,
+          0.9938,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "Total_Trans_Ct",
+          "importance": 0.6268
+        },
+        {
+          "feature": "Total_Trans_Amt",
+          "importance": 0.2085
+        },
+        {
+          "feature": "Total_Revolving_Bal",
+          "importance": 0.0479
+        },
+        {
+          "feature": "Total_Ct_Chng_Q4_Q1",
+          "importance": 0.0329
+        },
+        {
+          "feature": "Contacts_Count_12_mon",
+          "importance": 0.0209
+        },
+        {
+          "feature": "Total_Relationship_Count",
+          "importance": 0.0203
+        },
+        {
+          "feature": "Months_Inactive_12_mon",
+          "importance": 0.0192
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0104
+        },
+        {
+          "feature": "Total_Amt_Chng_Q4_Q1",
+          "importance": 0.0055
+        },
+        {
+          "feature": "Income_Category",
+          "importance": 0.0041
+        },
+        {
+          "feature": "Marital_Status",
+          "importance": 0.0022
+        },
+        {
+          "feature": "Months_on_book",
+          "importance": 0.0012
+        },
+        {
+          "feature": "Customer_Age",
+          "importance": 0.0
+        },
+        {
+          "feature": "Dependent_count",
+          "importance": 0.0
+        },
+        {
+          "feature": "Education_Level",
+          "importance": 0.0
+        },
+        {
+          "feature": "Card_Category",
+          "importance": 0.0
+        },
+        {
+          "feature": "Credit_Limit",
+          "importance": 0.0
+        },
+        {
+          "feature": "Avg_Open_To_Buy",
+          "importance": 0.0
+        },
+        {
+          "feature": "Avg_Utilization_Ratio",
+          "importance": 0.0
+        }
+      ],
+      "train_time_ms": 48.04,
+      "inference_time_ms": 10.0
+    },
+    {
+      "model_id": "sgd",
+      "name": "SGD Classifier",
+      "family": "Stochastic Linear SGD",
+      "best_params": {
+        "alpha": 0.001,
+        "class_weight": null,
+        "penalty": "elasticnet",
+        "use_smote": true
+      },
+      "optimal_threshold": 0.65,
+      "cv_roc_auc_mean": 0.9378,
+      "cv_roc_auc_std": 0.0062,
+      "cv_f1_oof": 0.7216,
+      "train_roc_auc": 0.941,
+      "overfit_gap": 0.0034,
+      "test_metrics_default": {
+        "accuracy": 0.8786,
+        "precision": 0.5864,
+        "recall": 0.8246,
+        "f1": 0.6854,
+        "specificity": 0.8889,
+        "roc_auc": 0.9376,
+        "pr_auc": 0.7806,
+        "brier_score": 0.0872,
+        "confusion_matrix": [
+          [
+            1512,
+            189
+          ],
+          [
+            57,
+            268
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.9028,
+        "precision": 0.6788,
+        "recall": 0.7477,
+        "f1": 0.7116,
+        "specificity": 0.9324,
+        "roc_auc": 0.9376,
+        "pr_auc": 0.7806,
+        "brier_score": 0.0872,
+        "confusion_matrix": [
+          [
+            1586,
+            115
+          ],
+          [
+            82,
+            243
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0006,
+          0.0018,
+          0.0024,
+          0.0059,
+          0.0071,
+          0.0082,
+          0.0094,
+          0.01,
+          0.0112,
+          0.0123,
+          0.0141,
+          0.0153,
+          0.0159,
+          0.017,
+          0.0194,
+          0.0206,
+          0.0218,
+          0.0223,
+          0.0294,
+          0.0317,
+          0.0329,
+          0.037,
+          0.04,
+          0.0429,
+          0.0441,
+          0.0464,
+          0.0476,
+          0.0511,
+          0.0529,
+          0.0564,
+          0.06,
+          0.0623,
+          0.0664,
+          0.067,
+          0.0694,
+          0.0723,
+          0.0794,
+          0.0817,
+          0.0823,
+          0.087,
+          0.0888,
+          0.0929,
+          0.0982,
+          0.0988,
+          0.1017,
+          0.1123,
+          0.1235,
+          0.1264,
+          0.1287,
+          0.1317,
+          0.1376,
+          0.1423,
+          0.1611,
+          0.1652,
+          0.1717,
+          0.1905,
+          0.1946,
+          0.2263,
+          0.2346,
+          0.2434,
+          0.2481,
+          0.2563,
+          0.2687,
+          0.2704,
+          0.2863,
+          0.3492,
+          0.3533,
+          0.3757,
+          0.4033,
+          0.4198,
+          0.4315,
+          0.4797,
+          0.5403,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0431,
+          0.0985,
+          0.2123,
+          0.24,
+          0.2585,
+          0.3785,
+          0.3969,
+          0.4092,
+          0.4615,
+          0.4769,
+          0.4862,
+          0.4954,
+          0.5169,
+          0.5446,
+          0.5631,
+          0.5662,
+          0.5877,
+          0.6123,
+          0.6215,
+          0.6338,
+          0.64,
+          0.6492,
+          0.6646,
+          0.6769,
+          0.6892,
+          0.6923,
+          0.6985,
+          0.7077,
+          0.7169,
+          0.7262,
+          0.7292,
+          0.7354,
+          0.7415,
+          0.7477,
+          0.76,
+          0.7631,
+          0.7723,
+          0.7785,
+          0.7846,
+          0.7908,
+          0.7938,
+          0.8,
+          0.8062,
+          0.8123,
+          0.8185,
+          0.8246,
+          0.8308,
+          0.8369,
+          0.8431,
+          0.8492,
+          0.8554,
+          0.8615,
+          0.8769,
+          0.8831,
+          0.8892,
+          0.8985,
+          0.9015,
+          0.9077,
+          0.9138,
+          0.92,
+          0.9262,
+          0.9292,
+          0.9354,
+          0.9415,
+          0.9477,
+          0.9569,
+          0.96,
+          0.9662,
+          0.9723,
+          0.9785,
+          0.9846,
+          0.9877,
+          0.9938,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "Total_Trans_Ct",
+          "importance": 0.6205
+        },
+        {
+          "feature": "Total_Trans_Amt",
+          "importance": 0.2086
+        },
+        {
+          "feature": "Total_Revolving_Bal",
+          "importance": 0.0477
+        },
+        {
+          "feature": "Total_Ct_Chng_Q4_Q1",
+          "importance": 0.0412
+        },
+        {
+          "feature": "Contacts_Count_12_mon",
+          "importance": 0.0247
+        },
+        {
+          "feature": "Months_Inactive_12_mon",
+          "importance": 0.0197
+        },
+        {
+          "feature": "Total_Relationship_Count",
+          "importance": 0.0192
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0084
+        },
+        {
+          "feature": "Total_Amt_Chng_Q4_Q1",
+          "importance": 0.0046
+        },
+        {
+          "feature": "Income_Category",
+          "importance": 0.0033
+        },
+        {
+          "feature": "Marital_Status",
+          "importance": 0.0009
+        },
+        {
+          "feature": "Months_on_book",
+          "importance": 0.0009
+        },
+        {
+          "feature": "Education_Level",
+          "importance": 0.0002
+        },
+        {
+          "feature": "Customer_Age",
+          "importance": 0.0001
+        },
+        {
+          "feature": "Dependent_count",
+          "importance": 0.0
+        },
+        {
+          "feature": "Card_Category",
+          "importance": 0.0
+        },
+        {
+          "feature": "Credit_Limit",
+          "importance": 0.0
+        },
+        {
+          "feature": "Avg_Open_To_Buy",
+          "importance": 0.0
+        },
+        {
+          "feature": "Avg_Utilization_Ratio",
+          "importance": 0.0
+        }
+      ],
+      "train_time_ms": 95.95,
+      "inference_time_ms": 7.71
+    },
+    {
+      "model_id": "ridge",
+      "name": "Ridge Linear (OLS)",
+      "family": "Regularized Linear Bridge",
+      "best_params": {
+        "alpha": 10.0,
+        "class_weight": "balanced",
+        "use_smote": false
+      },
+      "optimal_threshold": 0.34,
+      "cv_roc_auc_mean": 0.9375,
+      "cv_roc_auc_std": 0.0062,
+      "cv_f1_oof": 0.7212,
+      "train_roc_auc": 0.9407,
+      "overfit_gap": 0.0055,
+      "test_metrics_default": {
+        "accuracy": 0.9156,
+        "precision": 0.8291,
+        "recall": 0.5969,
+        "f1": 0.6941,
+        "specificity": 0.9765,
+        "roc_auc": 0.9352,
+        "pr_auc": 0.7746,
+        "brier_score": 0.0658,
+        "confusion_matrix": [
+          [
+            1661,
+            40
+          ],
+          [
+            131,
+            194
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.9097,
+        "precision": 0.7219,
+        "recall": 0.7108,
+        "f1": 0.7163,
+        "specificity": 0.9477,
+        "roc_auc": 0.9352,
+        "pr_auc": 0.7746,
+        "brier_score": 0.0658,
+        "confusion_matrix": [
+          [
+            1612,
+            89
+          ],
+          [
+            94,
+            231
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0006,
+          0.0018,
+          0.0024,
+          0.0041,
+          0.0053,
+          0.0065,
+          0.0076,
+          0.0088,
+          0.0094,
+          0.0106,
+          0.0129,
+          0.0141,
+          0.0159,
+          0.017,
+          0.0176,
+          0.0188,
+          0.0212,
+          0.0235,
+          0.0265,
+          0.0317,
+          0.0341,
+          0.037,
+          0.0388,
+          0.0406,
+          0.0447,
+          0.0464,
+          0.0482,
+          0.0494,
+          0.0506,
+          0.0523,
+          0.0547,
+          0.0611,
+          0.0617,
+          0.0647,
+          0.0705,
+          0.0747,
+          0.077,
+          0.0805,
+          0.0823,
+          0.0852,
+          0.0876,
+          0.1064,
+          0.1111,
+          0.1141,
+          0.117,
+          0.1217,
+          0.1235,
+          0.1293,
+          0.1411,
+          0.1534,
+          0.1634,
+          0.167,
+          0.1764,
+          0.1805,
+          0.1899,
+          0.194,
+          0.2011,
+          0.2022,
+          0.2199,
+          0.2581,
+          0.2681,
+          0.2751,
+          0.2769,
+          0.2951,
+          0.3069,
+          0.3304,
+          0.3915,
+          0.4098,
+          0.4233,
+          0.4362,
+          0.4685,
+          0.478,
+          0.572,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0369,
+          0.0954,
+          0.1846,
+          0.2277,
+          0.3077,
+          0.3108,
+          0.3262,
+          0.3385,
+          0.3938,
+          0.4215,
+          0.4677,
+          0.4923,
+          0.5292,
+          0.5354,
+          0.5538,
+          0.5631,
+          0.5815,
+          0.5938,
+          0.6031,
+          0.6092,
+          0.6308,
+          0.6462,
+          0.6523,
+          0.6554,
+          0.6615,
+          0.6738,
+          0.6831,
+          0.6985,
+          0.7077,
+          0.7108,
+          0.7231,
+          0.7323,
+          0.7385,
+          0.7477,
+          0.76,
+          0.7631,
+          0.7692,
+          0.7785,
+          0.7877,
+          0.7938,
+          0.8,
+          0.8031,
+          0.8092,
+          0.8154,
+          0.8215,
+          0.8277,
+          0.8369,
+          0.84,
+          0.8492,
+          0.8554,
+          0.8646,
+          0.8738,
+          0.88,
+          0.8862,
+          0.8923,
+          0.8985,
+          0.9046,
+          0.9108,
+          0.9169,
+          0.92,
+          0.9262,
+          0.9323,
+          0.9385,
+          0.9446,
+          0.9508,
+          0.9538,
+          0.96,
+          0.9662,
+          0.9723,
+          0.9785,
+          0.9846,
+          0.9877,
+          0.9938,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "Total_Trans_Ct",
+          "importance": 0.6377
+        },
+        {
+          "feature": "Total_Trans_Amt",
+          "importance": 0.2031
+        },
+        {
+          "feature": "Total_Revolving_Bal",
+          "importance": 0.0524
+        },
+        {
+          "feature": "Total_Ct_Chng_Q4_Q1",
+          "importance": 0.0305
+        },
+        {
+          "feature": "Total_Relationship_Count",
+          "importance": 0.0202
+        },
+        {
+          "feature": "Contacts_Count_12_mon",
+          "importance": 0.0196
+        },
+        {
+          "feature": "Months_Inactive_12_mon",
+          "importance": 0.0188
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0068
+        },
+        {
+          "feature": "Total_Amt_Chng_Q4_Q1",
+          "importance": 0.0036
+        },
+        {
+          "feature": "Income_Category",
+          "importance": 0.0033
+        },
+        {
+          "feature": "Marital_Status",
+          "importance": 0.0026
+        },
+        {
+          "feature": "Months_on_book",
+          "importance": 0.0009
+        },
+        {
+          "feature": "Education_Level",
+          "importance": 0.0002
+        },
+        {
+          "feature": "Avg_Open_To_Buy",
+          "importance": 0.0002
+        },
+        {
+          "feature": "Customer_Age",
+          "importance": 0.0001
+        },
+        {
+          "feature": "Credit_Limit",
+          "importance": 0.0001
+        },
+        {
+          "feature": "Dependent_count",
+          "importance": 0.0
+        },
+        {
+          "feature": "Card_Category",
+          "importance": 0.0
+        },
+        {
+          "feature": "Avg_Utilization_Ratio",
+          "importance": 0.0
+        }
+      ],
+      "train_time_ms": 72.1,
+      "inference_time_ms": 10.24
+    },
+    {
+      "model_id": "knn",
+      "name": "K-Nearest Neighbors",
+      "family": "Distance-Based",
+      "best_params": {
+        "n_neighbors": 25,
+        "p": 2,
+        "weights": "distance",
+        "use_smote": true
+      },
+      "optimal_threshold": 0.76,
+      "cv_roc_auc_mean": 0.9633,
+      "cv_roc_auc_std": 0.0087,
+      "cv_f1_oof": 0.7943,
+      "train_roc_auc": 1.0,
+      "overfit_gap": 0.0363,
+      "test_metrics_default": {
+        "accuracy": 0.8894,
+        "precision": 0.6004,
+        "recall": 0.9292,
+        "f1": 0.7295,
+        "specificity": 0.8818,
+        "roc_auc": 0.9637,
+        "pr_auc": 0.8467,
+        "brier_score": 0.0832,
+        "confusion_matrix": [
+          [
+            1500,
+            201
+          ],
+          [
+            23,
+            302
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.924,
+        "precision": 0.7568,
+        "recall": 0.7754,
+        "f1": 0.766,
+        "specificity": 0.9524,
+        "roc_auc": 0.9637,
+        "pr_auc": 0.8467,
+        "brier_score": 0.0832,
+        "confusion_matrix": [
+          [
+            1620,
+            81
+          ],
+          [
+            73,
+            252
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0047,
+          0.0059,
+          0.0065,
+          0.0071,
+          0.0076,
+          0.0088,
+          0.01,
+          0.0106,
+          0.0112,
+          0.0123,
+          0.0135,
+          0.0141,
+          0.0176,
+          0.0182,
+          0.0188,
+          0.0194,
+          0.0223,
+          0.0235,
+          0.0247,
+          0.0259,
+          0.027,
+          0.0276,
+          0.0282,
+          0.0288,
+          0.0364,
+          0.0376,
+          0.04,
+          0.0429,
+          0.0435,
+          0.0447,
+          0.0488,
+          0.0523,
+          0.0535,
+          0.0541,
+          0.0553,
+          0.057,
+          0.0576,
+          0.0617,
+          0.0635,
+          0.0705,
+          0.0711,
+          0.0723,
+          0.0747,
+          0.0752,
+          0.0758,
+          0.0776,
+          0.0788,
+          0.0823,
+          0.0841,
+          0.0876,
+          0.0882,
+          0.0894,
+          0.0905,
+          0.0917,
+          0.0982,
+          0.1064,
+          0.1135,
+          0.137,
+          0.1505,
+          0.1652,
+          0.1705,
+          0.1764,
+          0.1799,
+          0.184,
+          0.1905,
+          0.194,
+          0.2357,
+          0.2381,
+          0.2693,
+          0.3433,
+          0.4027,
+          0.4186,
+          0.4638,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.3908,
+          0.4062,
+          0.4462,
+          0.4738,
+          0.4892,
+          0.4954,
+          0.5046,
+          0.5262,
+          0.5569,
+          0.6092,
+          0.6246,
+          0.64,
+          0.6431,
+          0.6523,
+          0.6677,
+          0.6708,
+          0.6892,
+          0.6985,
+          0.7108,
+          0.72,
+          0.7231,
+          0.7262,
+          0.7415,
+          0.7446,
+          0.7477,
+          0.7569,
+          0.76,
+          0.7631,
+          0.7662,
+          0.7754,
+          0.7785,
+          0.7877,
+          0.7908,
+          0.8031,
+          0.8092,
+          0.8123,
+          0.8277,
+          0.8338,
+          0.8369,
+          0.8462,
+          0.8523,
+          0.8585,
+          0.8615,
+          0.8677,
+          0.8738,
+          0.8769,
+          0.88,
+          0.8831,
+          0.8923,
+          0.8954,
+          0.8985,
+          0.9077,
+          0.9108,
+          0.9138,
+          0.9169,
+          0.9262,
+          0.9292,
+          0.9323,
+          0.9354,
+          0.9446,
+          0.9477,
+          0.9508,
+          0.9569,
+          0.96,
+          0.9631,
+          0.9662,
+          0.9723,
+          0.9754,
+          0.9785,
+          0.9815,
+          0.9877,
+          0.9908,
+          0.9938,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "Total_Trans_Ct",
+          "importance": 0.513
+        },
+        {
+          "feature": "Total_Trans_Amt",
+          "importance": 0.1995
+        },
+        {
+          "feature": "Total_Revolving_Bal",
+          "importance": 0.0848
+        },
+        {
+          "feature": "Total_Ct_Chng_Q4_Q1",
+          "importance": 0.0408
+        },
+        {
+          "feature": "Total_Amt_Chng_Q4_Q1",
+          "importance": 0.0321
+        },
+        {
+          "feature": "Months_Inactive_12_mon",
+          "importance": 0.0277
+        },
+        {
+          "feature": "Total_Relationship_Count",
+          "importance": 0.0208
+        },
+        {
+          "feature": "Contacts_Count_12_mon",
+          "importance": 0.0178
+        },
+        {
+          "feature": "Customer_Age",
+          "importance": 0.0154
+        },
+        {
+          "feature": "Months_on_book",
+          "importance": 0.0137
+        },
+        {
+          "feature": "Dependent_count",
+          "importance": 0.009
+        },
+        {
+          "feature": "Credit_Limit",
+          "importance": 0.0075
+        },
+        {
+          "feature": "Marital_Status",
+          "importance": 0.0069
+        },
+        {
+          "feature": "Avg_Utilization_Ratio",
+          "importance": 0.0047
+        },
+        {
+          "feature": "Education_Level",
+          "importance": 0.0034
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0028
+        },
+        {
+          "feature": "Income_Category",
+          "importance": 0.0
+        },
+        {
+          "feature": "Card_Category",
+          "importance": 0.0
+        },
+        {
+          "feature": "Avg_Open_To_Buy",
+          "importance": 0.0
+        }
+      ],
+      "train_time_ms": 51.08,
+      "inference_time_ms": 57.0
+    },
+    {
+      "model_id": "decision_tree",
+      "name": "Decision Tree",
+      "family": "Single Decision Tree",
+      "best_params": {
+        "class_weight": null,
+        "criterion": "entropy",
+        "max_depth": 6,
+        "min_samples_leaf": 15,
+        "use_smote": false
+      },
+      "optimal_threshold": 0.51,
+      "cv_roc_auc_mean": 0.9614,
+      "cv_roc_auc_std": 0.0074,
+      "cv_f1_oof": 0.7961,
+      "train_roc_auc": 0.979,
+      "overfit_gap": 0.0146,
+      "test_metrics_default": {
+        "accuracy": 0.9319,
+        "precision": 0.7859,
+        "recall": 0.7908,
+        "f1": 0.7883,
+        "specificity": 0.9588,
+        "roc_auc": 0.9644,
+        "pr_auc": 0.837,
+        "brier_score": 0.0492,
+        "confusion_matrix": [
+          [
+            1631,
+            70
+          ],
+          [
+            68,
+            257
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.9319,
+        "precision": 0.7859,
+        "recall": 0.7908,
+        "f1": 0.7883,
+        "specificity": 0.9588,
+        "roc_auc": 0.9644,
+        "pr_auc": 0.837,
+        "brier_score": 0.0492,
+        "confusion_matrix": [
+          [
+            1631,
+            70
+          ],
+          [
+            68,
+            257
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0029,
+          0.0041,
+          0.0041,
+          0.0047,
+          0.0059,
+          0.0065,
+          0.0112,
+          0.0129,
+          0.0159,
+          0.0165,
+          0.0223,
+          0.0282,
+          0.0317,
+          0.0335,
+          0.0364,
+          0.0412,
+          0.0417,
+          0.0506,
+          0.0553,
+          0.0776,
+          0.0964,
+          0.1052,
+          0.1093,
+          0.1229,
+          0.1282,
+          0.1305,
+          0.147,
+          0.1499,
+          0.2922,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.1538,
+          0.3292,
+          0.3569,
+          0.3785,
+          0.4,
+          0.4215,
+          0.5077,
+          0.5385,
+          0.6092,
+          0.6154,
+          0.6923,
+          0.7262,
+          0.7754,
+          0.7877,
+          0.7877,
+          0.7908,
+          0.8092,
+          0.8369,
+          0.8492,
+          0.8862,
+          0.9077,
+          0.9169,
+          0.9262,
+          0.9323,
+          0.9385,
+          0.9415,
+          0.9569,
+          0.9569,
+          0.9877,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "Total_Trans_Ct",
+          "importance": 0.4795
+        },
+        {
+          "feature": "Total_Trans_Amt",
+          "importance": 0.325
+        },
+        {
+          "feature": "Total_Ct_Chng_Q4_Q1",
+          "importance": 0.0585
+        },
+        {
+          "feature": "Total_Revolving_Bal",
+          "importance": 0.057
+        },
+        {
+          "feature": "Total_Relationship_Count",
+          "importance": 0.049
+        },
+        {
+          "feature": "Credit_Limit",
+          "importance": 0.0204
+        },
+        {
+          "feature": "Total_Amt_Chng_Q4_Q1",
+          "importance": 0.0044
+        },
+        {
+          "feature": "Customer_Age",
+          "importance": 0.0032
+        },
+        {
+          "feature": "Months_on_book",
+          "importance": 0.0028
+        },
+        {
+          "feature": "Dependent_count",
+          "importance": 0.0002
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0
+        },
+        {
+          "feature": "Education_Level",
+          "importance": 0.0
+        },
+        {
+          "feature": "Marital_Status",
+          "importance": 0.0
+        },
+        {
+          "feature": "Income_Category",
+          "importance": 0.0
+        },
+        {
+          "feature": "Card_Category",
+          "importance": 0.0
+        },
+        {
+          "feature": "Months_Inactive_12_mon",
+          "importance": 0.0
+        },
+        {
+          "feature": "Contacts_Count_12_mon",
+          "importance": 0.0
+        },
+        {
+          "feature": "Avg_Open_To_Buy",
+          "importance": 0.0
+        },
+        {
+          "feature": "Avg_Utilization_Ratio",
+          "importance": 0.0
+        }
+      ],
+      "train_time_ms": 60.9,
+      "inference_time_ms": 7.72
+    },
+    {
+      "model_id": "svm",
+      "name": "SVM (RBF Kernel)",
+      "family": "Kernel Margin",
+      "best_params": {
+        "gamma": "scale",
+        "class_weight": null,
+        "C": 5.0
+      },
+      "optimal_threshold": 0.45,
+      "cv_roc_auc_mean": 0.9751,
+      "cv_roc_auc_std": 0.0029,
+      "cv_f1_oof": 0.8374,
+      "train_roc_auc": 0.9958,
+      "overfit_gap": 0.0265,
+      "test_metrics_default": {
+        "accuracy": 0.9437,
+        "precision": 0.8728,
+        "recall": 0.76,
+        "f1": 0.8125,
+        "specificity": 0.9788,
+        "roc_auc": 0.9693,
+        "pr_auc": 0.8913,
+        "brier_score": 0.0408,
+        "confusion_matrix": [
+          [
+            1665,
+            36
+          ],
+          [
+            78,
+            247
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.9457,
+        "precision": 0.8694,
+        "recall": 0.7785,
+        "f1": 0.8214,
+        "specificity": 0.9777,
+        "roc_auc": 0.9693,
+        "pr_auc": 0.8913,
+        "brier_score": 0.0408,
+        "confusion_matrix": [
+          [
+            1663,
+            38
+          ],
+          [
+            72,
+            253
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0006,
+          0.0018,
+          0.0024,
+          0.0029,
+          0.0035,
+          0.0047,
+          0.0053,
+          0.0059,
+          0.0065,
+          0.0076,
+          0.0082,
+          0.0088,
+          0.0094,
+          0.0106,
+          0.0112,
+          0.0118,
+          0.0123,
+          0.0129,
+          0.0147,
+          0.0153,
+          0.0159,
+          0.0176,
+          0.02,
+          0.0206,
+          0.0212,
+          0.0218,
+          0.0235,
+          0.0241,
+          0.0247,
+          0.027,
+          0.03,
+          0.0306,
+          0.0312,
+          0.0323,
+          0.0353,
+          0.0376,
+          0.0388,
+          0.04,
+          0.0447,
+          0.0488,
+          0.05,
+          0.0511,
+          0.0558,
+          0.0576,
+          0.06,
+          0.0606,
+          0.0611,
+          0.0747,
+          0.0758,
+          0.0788,
+          0.0847,
+          0.1076,
+          0.1135,
+          0.1182,
+          0.1211,
+          0.1246,
+          0.1276,
+          0.1299,
+          0.1317,
+          0.1405,
+          0.1623,
+          0.174,
+          0.1752,
+          0.1793,
+          0.1934,
+          0.2399,
+          0.2416,
+          0.351,
+          0.4086,
+          0.4339,
+          0.5614,
+          0.7772,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0277,
+          0.0492,
+          0.2892,
+          0.3231,
+          0.4862,
+          0.4892,
+          0.5569,
+          0.5754,
+          0.6031,
+          0.6123,
+          0.6215,
+          0.6308,
+          0.6923,
+          0.6954,
+          0.6985,
+          0.7046,
+          0.72,
+          0.7262,
+          0.7292,
+          0.7323,
+          0.7354,
+          0.7446,
+          0.7477,
+          0.7508,
+          0.7538,
+          0.7723,
+          0.7754,
+          0.7785,
+          0.7815,
+          0.7969,
+          0.8031,
+          0.8062,
+          0.8092,
+          0.8369,
+          0.84,
+          0.8431,
+          0.8492,
+          0.8523,
+          0.8646,
+          0.8677,
+          0.8708,
+          0.8738,
+          0.88,
+          0.8831,
+          0.8862,
+          0.8892,
+          0.8954,
+          0.8985,
+          0.9015,
+          0.9046,
+          0.9108,
+          0.9138,
+          0.9169,
+          0.92,
+          0.9262,
+          0.9292,
+          0.9323,
+          0.9354,
+          0.9385,
+          0.9446,
+          0.9477,
+          0.9508,
+          0.9538,
+          0.96,
+          0.9631,
+          0.9662,
+          0.9692,
+          0.9754,
+          0.9815,
+          0.9846,
+          0.9877,
+          0.9938,
+          0.9969,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "Total_Trans_Ct",
+          "importance": 0.5925
+        },
+        {
+          "feature": "Total_Trans_Amt",
+          "importance": 0.1913
+        },
+        {
+          "feature": "Total_Revolving_Bal",
+          "importance": 0.0511
+        },
+        {
+          "feature": "Total_Relationship_Count",
+          "importance": 0.0332
+        },
+        {
+          "feature": "Total_Ct_Chng_Q4_Q1",
+          "importance": 0.03
+        },
+        {
+          "feature": "Total_Amt_Chng_Q4_Q1",
+          "importance": 0.0227
+        },
+        {
+          "feature": "Months_Inactive_12_mon",
+          "importance": 0.0218
+        },
+        {
+          "feature": "Contacts_Count_12_mon",
+          "importance": 0.0129
+        },
+        {
+          "feature": "Months_on_book",
+          "importance": 0.0125
+        },
+        {
+          "feature": "Customer_Age",
+          "importance": 0.0072
+        },
+        {
+          "feature": "Credit_Limit",
+          "importance": 0.0044
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0043
+        },
+        {
+          "feature": "Marital_Status",
+          "importance": 0.0041
+        },
+        {
+          "feature": "Education_Level",
+          "importance": 0.0038
+        },
+        {
+          "feature": "Dependent_count",
+          "importance": 0.0024
+        },
+        {
+          "feature": "Income_Category",
+          "importance": 0.0023
+        },
+        {
+          "feature": "Avg_Utilization_Ratio",
+          "importance": 0.0019
+        },
+        {
+          "feature": "Avg_Open_To_Buy",
+          "importance": 0.0009
+        },
+        {
+          "feature": "Card_Category",
+          "importance": 0.0007
+        }
+      ],
+      "train_time_ms": 1566.72,
+      "inference_time_ms": 186.14
+    },
+    {
+      "model_id": "random_forest",
+      "name": "Random Forest",
+      "family": "Bagging Ensemble",
+      "best_params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 4,
+        "max_features": 0.5,
+        "max_depth": 10,
+        "class_weight": "balanced_subsample"
+      },
+      "optimal_threshold": 0.51,
+      "cv_roc_auc_mean": 0.9884,
+      "cv_roc_auc_std": 0.0025,
+      "cv_f1_oof": 0.877,
+      "train_roc_auc": 0.9983,
+      "overfit_gap": 0.0106,
+      "test_metrics_default": {
+        "accuracy": 0.9561,
+        "precision": 0.8471,
+        "recall": 0.8862,
+        "f1": 0.8662,
+        "specificity": 0.9694,
+        "roc_auc": 0.9877,
+        "pr_auc": 0.9447,
+        "brier_score": 0.0341,
+        "confusion_matrix": [
+          [
+            1649,
+            52
+          ],
+          [
+            37,
+            288
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.9561,
+        "precision": 0.8491,
+        "recall": 0.8831,
+        "f1": 0.8658,
+        "specificity": 0.97,
+        "roc_auc": 0.9877,
+        "pr_auc": 0.9447,
+        "brier_score": 0.0341,
+        "confusion_matrix": [
+          [
+            1650,
+            51
+          ],
+          [
+            38,
+            287
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0012,
+          0.0018,
+          0.0035,
+          0.0041,
+          0.0053,
+          0.0065,
+          0.0076,
+          0.0082,
+          0.0106,
+          0.0112,
+          0.0118,
+          0.0123,
+          0.0135,
+          0.0153,
+          0.0159,
+          0.0165,
+          0.0182,
+          0.02,
+          0.0223,
+          0.0241,
+          0.0265,
+          0.0282,
+          0.03,
+          0.0306,
+          0.0323,
+          0.0329,
+          0.0364,
+          0.037,
+          0.0388,
+          0.0406,
+          0.0435,
+          0.0453,
+          0.0476,
+          0.05,
+          0.0517,
+          0.0547,
+          0.0647,
+          0.0653,
+          0.0705,
+          0.0711,
+          0.0811,
+          0.0947,
+          0.0988,
+          0.1035,
+          0.1158,
+          0.1182,
+          0.1205,
+          0.1734,
+          0.5444,
+          0.5479,
+          0.5703,
+          0.575,
+          0.5826,
+          0.5908,
+          0.5955,
+          0.6079,
+          0.6273,
+          0.6379,
+          0.6502,
+          0.6549,
+          0.6608,
+          0.6943,
+          0.7019,
+          0.7037,
+          0.7155,
+          0.719,
+          0.7372,
+          0.739,
+          0.8207,
+          0.8277,
+          0.9253,
+          0.93,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.5046,
+          0.5292,
+          0.5538,
+          0.5908,
+          0.6,
+          0.6338,
+          0.6369,
+          0.6831,
+          0.6923,
+          0.7015,
+          0.7169,
+          0.7323,
+          0.7477,
+          0.7538,
+          0.7754,
+          0.8154,
+          0.8246,
+          0.8277,
+          0.8462,
+          0.8615,
+          0.8646,
+          0.8677,
+          0.8738,
+          0.8831,
+          0.8862,
+          0.8892,
+          0.8923,
+          0.8985,
+          0.9015,
+          0.9046,
+          0.9077,
+          0.9138,
+          0.9169,
+          0.92,
+          0.9262,
+          0.9354,
+          0.9385,
+          0.9415,
+          0.9477,
+          0.9569,
+          0.96,
+          0.9662,
+          0.9692,
+          0.9785,
+          0.9815,
+          0.9846,
+          0.9877,
+          0.9938,
+          0.9969,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "Total_Trans_Ct",
+          "importance": 0.5623
+        },
+        {
+          "feature": "Total_Trans_Amt",
+          "importance": 0.3284
+        },
+        {
+          "feature": "Total_Relationship_Count",
+          "importance": 0.0294
+        },
+        {
+          "feature": "Total_Revolving_Bal",
+          "importance": 0.0275
+        },
+        {
+          "feature": "Total_Ct_Chng_Q4_Q1",
+          "importance": 0.0182
+        },
+        {
+          "feature": "Total_Amt_Chng_Q4_Q1",
+          "importance": 0.0144
+        },
+        {
+          "feature": "Months_Inactive_12_mon",
+          "importance": 0.0063
+        },
+        {
+          "feature": "Customer_Age",
+          "importance": 0.0049
+        },
+        {
+          "feature": "Credit_Limit",
+          "importance": 0.0023
+        },
+        {
+          "feature": "Avg_Open_To_Buy",
+          "importance": 0.0018
+        },
+        {
+          "feature": "Months_on_book",
+          "importance": 0.0013
+        },
+        {
+          "feature": "Contacts_Count_12_mon",
+          "importance": 0.0012
+        },
+        {
+          "feature": "Marital_Status",
+          "importance": 0.0008
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0005
+        },
+        {
+          "feature": "Dependent_count",
+          "importance": 0.0004
+        },
+        {
+          "feature": "Education_Level",
+          "importance": 0.0003
+        },
+        {
+          "feature": "Income_Category",
+          "importance": 0.0
+        },
+        {
+          "feature": "Card_Category",
+          "importance": 0.0
+        },
+        {
+          "feature": "Avg_Utilization_Ratio",
+          "importance": 0.0
+        }
+      ],
+      "train_time_ms": 928.29,
+      "inference_time_ms": 54.85
+    },
+    {
+      "model_id": "gradient_boosting",
+      "name": "Gradient Boosting",
+      "family": "Boosting Ensemble",
+      "best_params": {
+        "use_smote": false,
+        "subsample": 1.0,
+        "n_estimators": 200,
+        "min_samples_leaf": 10,
+        "max_depth": 4,
+        "learning_rate": 0.07
+      },
+      "optimal_threshold": 0.29,
+      "cv_roc_auc_mean": 0.9925,
+      "cv_roc_auc_std": 0.0017,
+      "cv_f1_oof": 0.9075,
+      "train_roc_auc": 0.999,
+      "overfit_gap": 0.007,
+      "test_metrics_default": {
+        "accuracy": 0.9694,
+        "precision": 0.9582,
+        "recall": 0.8462,
+        "f1": 0.8987,
+        "specificity": 0.9929,
+        "roc_auc": 0.992,
+        "pr_auc": 0.9657,
+        "brier_score": 0.0239,
+        "confusion_matrix": [
+          [
+            1689,
+            12
+          ],
+          [
+            50,
+            275
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.9689,
+        "precision": 0.897,
+        "recall": 0.9108,
+        "f1": 0.9038,
+        "specificity": 0.98,
+        "roc_auc": 0.992,
+        "pr_auc": 0.9657,
+        "brier_score": 0.0239,
+        "confusion_matrix": [
+          [
+            1667,
+            34
+          ],
+          [
+            29,
+            296
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0006,
+          0.0006,
+          0.0018,
+          0.0024,
+          0.0024,
+          0.0029,
+          0.0035,
+          0.0035,
+          0.0047,
+          0.0047,
+          0.0059,
+          0.0065,
+          0.0065,
+          0.0071,
+          0.0071,
+          0.0076,
+          0.0082,
+          0.0082,
+          0.0088,
+          0.0094,
+          0.0094,
+          0.01,
+          0.01,
+          0.0106,
+          0.0153,
+          0.0153,
+          0.017,
+          0.017,
+          0.0176,
+          0.0182,
+          0.0182,
+          0.02,
+          0.0212,
+          0.0212,
+          0.0235,
+          0.0235,
+          0.0241,
+          0.0253,
+          0.0253,
+          0.027,
+          0.027,
+          0.0294,
+          0.03,
+          0.03,
+          0.0364,
+          0.0447,
+          0.0447,
+          0.0459,
+          0.0459,
+          0.0511,
+          0.0617,
+          0.0617,
+          0.0653,
+          0.0653,
+          0.0688,
+          0.0735,
+          0.0735,
+          0.0805,
+          0.0882,
+          0.0882,
+          0.0923,
+          0.0923,
+          0.0999,
+          0.1141,
+          0.1141,
+          0.1217,
+          0.1217,
+          0.1317,
+          0.167,
+          0.167,
+          0.1764,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0031,
+          0.2831,
+          0.2831,
+          0.6215,
+          0.7446,
+          0.7446,
+          0.76,
+          0.76,
+          0.7785,
+          0.7877,
+          0.7877,
+          0.7908,
+          0.7908,
+          0.8277,
+          0.8431,
+          0.8431,
+          0.8462,
+          0.8523,
+          0.8523,
+          0.8585,
+          0.8585,
+          0.8646,
+          0.8677,
+          0.8677,
+          0.8708,
+          0.8708,
+          0.8862,
+          0.8892,
+          0.8892,
+          0.8954,
+          0.9046,
+          0.9046,
+          0.9077,
+          0.9077,
+          0.9138,
+          0.9169,
+          0.9169,
+          0.92,
+          0.92,
+          0.9262,
+          0.9292,
+          0.9292,
+          0.9323,
+          0.9354,
+          0.9354,
+          0.9385,
+          0.9385,
+          0.9415,
+          0.9446,
+          0.9446,
+          0.9477,
+          0.9477,
+          0.9508,
+          0.9569,
+          0.9569,
+          0.96,
+          0.9631,
+          0.9631,
+          0.9692,
+          0.9692,
+          0.9723,
+          0.9754,
+          0.9754,
+          0.9785,
+          0.9785,
+          0.9815,
+          0.9846,
+          0.9846,
+          0.9877,
+          0.9908,
+          0.9908,
+          0.9938,
+          0.9938,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "Total_Trans_Ct",
+          "importance": 0.5136
+        },
+        {
+          "feature": "Total_Trans_Amt",
+          "importance": 0.3621
+        },
+        {
+          "feature": "Total_Revolving_Bal",
+          "importance": 0.0322
+        },
+        {
+          "feature": "Total_Amt_Chng_Q4_Q1",
+          "importance": 0.0276
+        },
+        {
+          "feature": "Total_Relationship_Count",
+          "importance": 0.024
+        },
+        {
+          "feature": "Total_Ct_Chng_Q4_Q1",
+          "importance": 0.0122
+        },
+        {
+          "feature": "Months_Inactive_12_mon",
+          "importance": 0.0084
+        },
+        {
+          "feature": "Customer_Age",
+          "importance": 0.0083
+        },
+        {
+          "feature": "Contacts_Count_12_mon",
+          "importance": 0.0045
+        },
+        {
+          "feature": "Months_on_book",
+          "importance": 0.0026
+        },
+        {
+          "feature": "Avg_Open_To_Buy",
+          "importance": 0.0016
+        },
+        {
+          "feature": "Marital_Status",
+          "importance": 0.001
+        },
+        {
+          "feature": "Credit_Limit",
+          "importance": 0.0009
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0007
+        },
+        {
+          "feature": "Dependent_count",
+          "importance": 0.0002
+        },
+        {
+          "feature": "Avg_Utilization_Ratio",
+          "importance": 0.0001
+        },
+        {
+          "feature": "Education_Level",
+          "importance": 0.0
+        },
+        {
+          "feature": "Income_Category",
+          "importance": 0.0
+        },
+        {
+          "feature": "Card_Category",
+          "importance": 0.0
+        }
+      ],
+      "train_time_ms": 5337.37,
+      "inference_time_ms": 12.26
+    }
+  ]
+}

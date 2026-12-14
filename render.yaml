@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: aegischurn-api
+    runtime: python
+    plan: free
+    buildCommand: >-
+      pip install --upgrade pip &&
+      pip install -r backend/requirements.txt -r ml/requirements.txt &&
+      python -c "import sys; sys.path.insert(0, '.'); import joblib; joblib.load('ml/artifacts/models.joblib'); joblib.load('ml/artifacts/us_credit/models.joblib')"
+      || python ml/train_and_export.py --dataset all
+    startCommand: uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHONPATH
+        value: .
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: ALLOWED_ORIGIN_REGEX
+        value: ^https://.*\.vercel\.app$

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python",
+      "config": {
+        "includeFiles": "../ml/artifacts/{models_portable.json,benchmark_metrics.json,test_cohort.json,us_credit/models_portable.json,us_credit/benchmark_metrics.json,us_credit/test_cohort.json}"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "api/index.py"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+.print-report {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print,
+  canvas,
+  .film-grain-overlay,
+  .blueprint-grid-backdrop {
+    display: none !important;
+  }
+
+  .print-report {
+    display: block !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-family: var(--font-body);
+  }
+}

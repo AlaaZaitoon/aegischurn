@@ -1,0 +1,2566 @@
+{
+  "generated_at": "2026-12-14T16:02:03.361197+00:00",
+  "dataset": {
+    "dataset_id": "eu_retail",
+    "name": "Churn_Modelling.csv",
+    "display_name": "EU Retail Bank (Churn_Modelling.csv)",
+    "raw_feature_count": 10,
+    "total_rows": 10000,
+    "train_rows": 8000,
+    "test_rows": 2000,
+    "churn_rate": 0.2037,
+    "missing_values": 0,
+    "geography_stats": [
+      {
+        "country": "France",
+        "count": 5014,
+        "churn_rate": 0.1615,
+        "inactive_churn_rate": 0.2113,
+        "active_churn_rate": 0.115,
+        "lat": 46.2276,
+        "lng": 2.2137
+      },
+      {
+        "country": "Germany",
+        "count": 2509,
+        "churn_rate": 0.3244,
+        "inactive_churn_rate": 0.4108,
+        "active_churn_rate": 0.2372,
+        "lat": 51.1657,
+        "lng": 10.4515
+      },
+      {
+        "country": "Spain",
+        "count": 2477,
+        "churn_rate": 0.1667,
+        "inactive_churn_rate": 0.2335,
+        "active_churn_rate": 0.1075,
+        "lat": 40.4637,
+        "lng": -3.7492
+      }
+    ],
+    "segment_stats": [
+      {
+        "key": "France",
+        "label": "France",
+        "count": 5014,
+        "churn_rate": 0.1615,
+        "inactive_churn_rate": 0.2113,
+        "active_churn_rate": 0.115,
+        "badge": "Stable market"
+      },
+      {
+        "key": "Germany",
+        "label": "Germany",
+        "count": 2509,
+        "churn_rate": 0.3244,
+        "inactive_churn_rate": 0.4108,
+        "active_churn_rate": 0.2372,
+        "badge": "High churn region"
+      },
+      {
+        "key": "Spain",
+        "label": "Spain",
+        "count": 2477,
+        "churn_rate": 0.1667,
+        "inactive_churn_rate": 0.2335,
+        "active_churn_rate": 0.1075,
+        "badge": "Moderate baseline"
+      }
+    ],
+    "product_stats": [
+      {
+        "products": 1,
+        "count": 5084,
+        "churn_rate": 0.2771
+      },
+      {
+        "products": 2,
+        "count": 4590,
+        "churn_rate": 0.0758
+      },
+      {
+        "products": 3,
+        "count": 266,
+        "churn_rate": 0.8271
+      },
+      {
+        "products": 4,
+        "count": 60,
+        "churn_rate": 1.0
+      }
+    ],
+    "age_band_stats": [
+      {
+        "band": "18-30",
+        "count": 1968,
+        "churn_rate": 0.0752
+      },
+      {
+        "band": "31-40",
+        "count": 4451,
+        "churn_rate": 0.1209
+      },
+      {
+        "band": "41-50",
+        "count": 2320,
+        "churn_rate": 0.3397
+      },
+      {
+        "band": "51-60",
+        "count": 797,
+        "churn_rate": 0.5621
+      },
+      {
+        "band": "61+",
+        "count": 464,
+        "churn_rate": 0.2478
+      }
+    ],
+    "activity_stats": {
+      "inactive_churn": 0.2685,
+      "active_churn": 0.1427
+    }
+  },
+  "champion_model_id": "gradient_boosting",
+  "ablation": {
+    "feature_set_selected": "raw_10",
+    "raw_10_best_cv_auc": 0.864,
+    "engineered_15_best_cv_auc": 0.8635
+  },
+  "imbalance_comparison": [
+    {
+      "model_id": "logreg",
+      "name": "Logistic Regression",
+      "unbalanced_recall": 0.1867,
+      "balanced_recall": 0.7002,
+      "unbalanced_f1": 0.2836,
+      "balanced_f1": 0.4987
+    },
+    {
+      "model_id": "sgd",
+      "name": "SGD Classifier",
+      "unbalanced_recall": 0.14,
+      "balanced_recall": 0.6634,
+      "unbalanced_f1": 0.2271,
+      "balanced_f1": 0.4775
+    },
+    {
+      "model_id": "ridge",
+      "name": "Ridge Linear (OLS)",
+      "unbalanced_recall": 0.1769,
+      "balanced_recall": 0.1794,
+      "unbalanced_f1": 0.2692,
+      "balanced_f1": 0.2734
+    },
+    {
+      "model_id": "knn",
+      "name": "K-Nearest Neighbors",
+      "unbalanced_recall": 0.3489,
+      "balanced_recall": 0.7174,
+      "unbalanced_f1": 0.4822,
+      "balanced_f1": 0.5348
+    },
+    {
+      "model_id": "decision_tree",
+      "name": "Decision Tree",
+      "unbalanced_recall": 0.4398,
+      "balanced_recall": 0.7838,
+      "unbalanced_f1": 0.562,
+      "balanced_f1": 0.5722
+    },
+    {
+      "model_id": "svm",
+      "name": "SVM (RBF Kernel)",
+      "unbalanced_recall": 0.4472,
+      "balanced_recall": 0.5184,
+      "unbalanced_f1": 0.575,
+      "balanced_f1": 0.5969
+    },
+    {
+      "model_id": "random_forest",
+      "name": "Random Forest",
+      "unbalanced_recall": 0.4324,
+      "balanced_recall": 0.7125,
+      "unbalanced_f1": 0.5668,
+      "balanced_f1": 0.617
+    },
+    {
+      "model_id": "gradient_boosting",
+      "name": "Gradient Boosting",
+      "unbalanced_recall": 0.4939,
+      "balanced_recall": 0.6462,
+      "unbalanced_f1": 0.6054,
+      "balanced_f1": 0.6353
+    }
+  ],
+  "dummy_baseline": {
+    "name": "Dummy Classifier (Most Frequent)",
+    "strategy": "most_frequent",
+    "accuracy": 0.7965,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "confusion_matrix": [
+      [
+        1593,
+        0
+      ],
+      [
+        407,
+        0
+      ]
+    ]
+  },
+  "scaling_ablation": [
+    {
+      "model_id": "logreg",
+      "model_name": "Logistic Regression (max_iter=100)",
+      "scaler": "none",
+      "cv_roc_auc": 0.6963,
+      "test_f1": 0.1226,
+      "converged": false,
+      "note": "ConvergenceWarning at 100 iters"
+    },
+    {
+      "model_id": "logreg",
+      "model_name": "Logistic Regression (max_iter=100)",
+      "scaler": "minmax",
+      "cv_roc_auc": 0.7622,
+      "test_f1": 0.277,
+      "converged": true,
+      "note": "Converged cleanly"
+    },
+    {
+      "model_id": "logreg",
+      "model_name": "Logistic Regression (max_iter=100)",
+      "scaler": "standard",
+      "cv_roc_auc": 0.7628,
+      "test_f1": 0.2836,
+      "converged": true,
+      "note": "Converged cleanly"
+    },
+    {
+      "model_id": "sgd",
+      "model_name": "SGD Classifier (max_iter=100)",
+      "scaler": "none",
+      "cv_roc_auc": 0.4686,
+      "test_f1": 0.0,
+      "converged": false,
+      "note": "ConvergenceWarning at 100 iters"
+    },
+    {
+      "model_id": "sgd",
+      "model_name": "SGD Classifier (max_iter=100)",
+      "scaler": "minmax",
+      "cv_roc_auc": 0.7591,
+      "test_f1": 0.397,
+      "converged": true,
+      "note": "Converged cleanly"
+    },
+    {
+      "model_id": "sgd",
+      "model_name": "SGD Classifier (max_iter=100)",
+      "scaler": "standard",
+      "cv_roc_auc": 0.7512,
+      "test_f1": 0.2271,
+      "converged": true,
+      "note": "Converged cleanly"
+    },
+    {
+      "model_id": "knn",
+      "model_name": "KNN (k=5)",
+      "scaler": "none",
+      "cv_roc_auc": 0.525,
+      "test_f1": 0.1259,
+      "converged": true,
+      "note": "Large dollar features dominate Euclidean distance"
+    },
+    {
+      "model_id": "knn",
+      "model_name": "KNN (k=5)",
+      "scaler": "minmax",
+      "cv_roc_auc": 0.7372,
+      "test_f1": 0.4147,
+      "converged": true,
+      "note": "Distance invariance restored"
+    },
+    {
+      "model_id": "knn",
+      "model_name": "KNN (k=5)",
+      "scaler": "standard",
+      "cv_roc_auc": 0.7858,
+      "test_f1": 0.5023,
+      "converged": true,
+      "note": "Distance invariance restored"
+    }
+  ],
+  "grid_search_rankings": {
+    "logreg": [
+      {
+        "rank": 1,
+        "params": {
+          "C": 0.05,
+          "class_weight": "balanced",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.7666,
+        "std_cv_auc": 0.0205
+      },
+      {
+        "rank": 2,
+        "params": {
+          "C": 0.2,
+          "class_weight": "balanced",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.7664,
+        "std_cv_auc": 0.0205
+      },
+      {
+        "rank": 3,
+        "params": {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.7662,
+        "std_cv_auc": 0.0205
+      },
+      {
+        "rank": 4,
+        "params": {
+          "C": 5.0,
+          "class_weight": "balanced",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.7662,
+        "std_cv_auc": 0.0205
+      },
+      {
+        "rank": 5,
+        "params": {
+          "C": 0.05,
+          "class_weight": null,
+          "use_smote": true
+        },
+        "mean_cv_auc": 0.7649,
+        "std_cv_auc": 0.0217
+      }
+    ],
+    "sgd": [
+      {
+        "rank": 1,
+        "params": {
+          "alpha": 0.01,
+          "class_weight": "balanced",
+          "penalty": "elasticnet",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.7671,
+        "std_cv_auc": 0.02
+      },
+      {
+        "rank": 2,
+        "params": {
+          "alpha": 0.01,
+          "class_weight": "balanced",
+          "penalty": "l2",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.767,
+        "std_cv_auc": 0.0202
+      },
+      {
+        "rank": 3,
+        "params": {
+          "alpha": 0.01,
+          "class_weight": null,
+          "penalty": "elasticnet",
+          "use_smote": true
+        },
+        "mean_cv_auc": 0.7666,
+        "std_cv_auc": 0.0211
+      },
+      {
+        "rank": 3,
+        "params": {
+          "alpha": 0.01,
+          "class_weight": "balanced",
+          "penalty": "elasticnet",
+          "use_smote": true
+        },
+        "mean_cv_auc": 0.7666,
+        "std_cv_auc": 0.0211
+      },
+      {
+        "rank": 5,
+        "params": {
+          "alpha": 0.01,
+          "class_weight": null,
+          "penalty": "l2",
+          "use_smote": true
+        },
+        "mean_cv_auc": 0.7664,
+        "std_cv_auc": 0.0213
+      }
+    ],
+    "ridge": [
+      {
+        "rank": 1,
+        "params": {
+          "alpha": 50.0,
+          "class_weight": "balanced",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.7664,
+        "std_cv_auc": 0.0204
+      },
+      {
+        "rank": 2,
+        "params": {
+          "alpha": 10.0,
+          "class_weight": "balanced",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.7662,
+        "std_cv_auc": 0.0204
+      },
+      {
+        "rank": 3,
+        "params": {
+          "alpha": 1.0,
+          "class_weight": "balanced",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.7661,
+        "std_cv_auc": 0.0204
+      },
+      {
+        "rank": 4,
+        "params": {
+          "alpha": 0.1,
+          "class_weight": "balanced",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.7661,
+        "std_cv_auc": 0.0204
+      },
+      {
+        "rank": 5,
+        "params": {
+          "alpha": 50.0,
+          "class_weight": null,
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.7655,
+        "std_cv_auc": 0.0198
+      }
+    ],
+    "knn": [
+      {
+        "rank": 1,
+        "params": {
+          "n_neighbors": 25,
+          "p": 2,
+          "weights": "distance",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.8342,
+        "std_cv_auc": 0.0162
+      },
+      {
+        "rank": 2,
+        "params": {
+          "n_neighbors": 25,
+          "p": 2,
+          "weights": "uniform",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.8323,
+        "std_cv_auc": 0.0167
+      },
+      {
+        "rank": 3,
+        "params": {
+          "n_neighbors": 25,
+          "p": 1,
+          "weights": "distance",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.8311,
+        "std_cv_auc": 0.016
+      },
+      {
+        "rank": 4,
+        "params": {
+          "n_neighbors": 25,
+          "p": 1,
+          "weights": "uniform",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.8288,
+        "std_cv_auc": 0.0161
+      },
+      {
+        "rank": 5,
+        "params": {
+          "n_neighbors": 15,
+          "p": 2,
+          "weights": "distance",
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.8249,
+        "std_cv_auc": 0.0145
+      }
+    ],
+    "decision_tree": [
+      {
+        "rank": 1,
+        "params": {
+          "class_weight": null,
+          "criterion": "entropy",
+          "max_depth": 6,
+          "min_samples_leaf": 15,
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.8393,
+        "std_cv_auc": 0.0133
+      },
+      {
+        "rank": 2,
+        "params": {
+          "class_weight": null,
+          "criterion": "gini",
+          "max_depth": 6,
+          "min_samples_leaf": 15,
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.8383,
+        "std_cv_auc": 0.0117
+      },
+      {
+        "rank": 3,
+        "params": {
+          "class_weight": "balanced",
+          "criterion": "entropy",
+          "max_depth": 6,
+          "min_samples_leaf": 15,
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.838,
+        "std_cv_auc": 0.0149
+      },
+      {
+        "rank": 4,
+        "params": {
+          "class_weight": null,
+          "criterion": "entropy",
+          "max_depth": 6,
+          "min_samples_leaf": 30,
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.8378,
+        "std_cv_auc": 0.0123
+      },
+      {
+        "rank": 5,
+        "params": {
+          "class_weight": "balanced",
+          "criterion": "entropy",
+          "max_depth": 6,
+          "min_samples_leaf": 30,
+          "use_smote": false
+        },
+        "mean_cv_auc": 0.8372,
+        "std_cv_auc": 0.0142
+      }
+    ]
+  },
+  "models": [
+    {
+      "model_id": "logreg",
+      "name": "Logistic Regression",
+      "family": "Linear Classifier",
+      "best_params": {
+        "C": 0.05,
+        "class_weight": "balanced",
+        "use_smote": false
+      },
+      "optimal_threshold": 0.54,
+      "cv_roc_auc_mean": 0.7666,
+      "cv_roc_auc_std": 0.0205,
+      "cv_f1_oof": 0.4991,
+      "train_roc_auc": 0.7692,
+      "overfit_gap": -0.008,
+      "test_metrics_default": {
+        "accuracy": 0.7165,
+        "precision": 0.3913,
+        "recall": 0.7076,
+        "f1": 0.5039,
+        "specificity": 0.7188,
+        "roc_auc": 0.7772,
+        "pr_auc": 0.4665,
+        "brier_score": 0.1943,
+        "confusion_matrix": [
+          [
+            1145,
+            448
+          ],
+          [
+            119,
+            288
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.743,
+        "precision": 0.4157,
+        "recall": 0.6486,
+        "f1": 0.5067,
+        "specificity": 0.7671,
+        "roc_auc": 0.7772,
+        "pr_auc": 0.4665,
+        "brier_score": 0.1943,
+        "confusion_matrix": [
+          [
+            1222,
+            371
+          ],
+          [
+            143,
+            264
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0044,
+          0.0075,
+          0.0113,
+          0.0144,
+          0.0176,
+          0.0201,
+          0.0245,
+          0.0301,
+          0.032,
+          0.0377,
+          0.0414,
+          0.0496,
+          0.0527,
+          0.0615,
+          0.0647,
+          0.0684,
+          0.0728,
+          0.0772,
+          0.0822,
+          0.0866,
+          0.091,
+          0.0954,
+          0.0998,
+          0.1042,
+          0.1092,
+          0.1142,
+          0.1193,
+          0.1243,
+          0.1337,
+          0.1387,
+          0.1494,
+          0.1557,
+          0.1582,
+          0.1701,
+          0.1802,
+          0.1846,
+          0.1927,
+          0.2078,
+          0.2103,
+          0.2298,
+          0.2379,
+          0.2498,
+          0.2561,
+          0.2674,
+          0.2775,
+          0.2812,
+          0.2963,
+          0.3045,
+          0.3164,
+          0.3371,
+          0.3471,
+          0.3616,
+          0.3679,
+          0.3766,
+          0.3842,
+          0.4112,
+          0.4275,
+          0.4488,
+          0.4727,
+          0.4802,
+          0.5091,
+          0.5625,
+          0.5769,
+          0.6014,
+          0.6347,
+          0.6824,
+          0.6981,
+          0.72,
+          0.7608,
+          0.7803,
+          0.8223,
+          0.8362,
+          0.9284,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0369,
+          0.0491,
+          0.0663,
+          0.086,
+          0.1032,
+          0.1278,
+          0.1474,
+          0.1572,
+          0.1744,
+          0.1916,
+          0.2039,
+          0.2236,
+          0.2457,
+          0.2555,
+          0.2826,
+          0.3047,
+          0.3342,
+          0.3489,
+          0.3587,
+          0.3661,
+          0.3931,
+          0.4079,
+          0.4201,
+          0.4349,
+          0.4496,
+          0.457,
+          0.4742,
+          0.4939,
+          0.5012,
+          0.516,
+          0.5332,
+          0.543,
+          0.5528,
+          0.5651,
+          0.5774,
+          0.5921,
+          0.602,
+          0.6143,
+          0.629,
+          0.6413,
+          0.6511,
+          0.6609,
+          0.6683,
+          0.6781,
+          0.6904,
+          0.7076,
+          0.7224,
+          0.7346,
+          0.742,
+          0.7568,
+          0.7666,
+          0.774,
+          0.7862,
+          0.7961,
+          0.8084,
+          0.8256,
+          0.8354,
+          0.8428,
+          0.855,
+          0.8649,
+          0.8722,
+          0.8845,
+          0.8943,
+          0.9042,
+          0.914,
+          0.9238,
+          0.9312,
+          0.9459,
+          0.9558,
+          0.9631,
+          0.973,
+          0.9828,
+          0.9902,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "Age",
+          "importance": 0.6575
+        },
+        {
+          "feature": "IsActiveMember",
+          "importance": 0.1822
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0758
+        },
+        {
+          "feature": "Geography",
+          "importance": 0.0735
+        },
+        {
+          "feature": "Balance",
+          "importance": 0.0085
+        },
+        {
+          "feature": "Tenure",
+          "importance": 0.0023
+        },
+        {
+          "feature": "HasCrCard",
+          "importance": 0.0002
+        },
+        {
+          "feature": "CreditScore",
+          "importance": 0.0
+        },
+        {
+          "feature": "NumOfProducts",
+          "importance": 0.0
+        },
+        {
+          "feature": "EstimatedSalary",
+          "importance": 0.0
+        }
+      ],
+      "train_time_ms": 22.54,
+      "inference_time_ms": 4.95
+    },
+    {
+      "model_id": "sgd",
+      "name": "SGD Classifier",
+      "family": "Stochastic Linear SGD",
+      "best_params": {
+        "alpha": 0.01,
+        "class_weight": "balanced",
+        "penalty": "elasticnet",
+        "use_smote": false
+      },
+      "optimal_threshold": 0.55,
+      "cv_roc_auc_mean": 0.7671,
+      "cv_roc_auc_std": 0.02,
+      "cv_f1_oof": 0.4969,
+      "train_roc_auc": 0.7695,
+      "overfit_gap": -0.0082,
+      "test_metrics_default": {
+        "accuracy": 0.7175,
+        "precision": 0.3932,
+        "recall": 0.715,
+        "f1": 0.5074,
+        "specificity": 0.7181,
+        "roc_auc": 0.7777,
+        "pr_auc": 0.4602,
+        "brier_score": 0.1959,
+        "confusion_matrix": [
+          [
+            1144,
+            449
+          ],
+          [
+            116,
+            291
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.7535,
+        "precision": 0.4281,
+        "recall": 0.629,
+        "f1": 0.5095,
+        "specificity": 0.7853,
+        "roc_auc": 0.7777,
+        "pr_auc": 0.4602,
+        "brier_score": 0.1959,
+        "confusion_matrix": [
+          [
+            1251,
+            342
+          ],
+          [
+            151,
+            256
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0038,
+          0.0075,
+          0.0107,
+          0.0151,
+          0.0201,
+          0.0264,
+          0.0308,
+          0.0358,
+          0.0402,
+          0.0433,
+          0.0471,
+          0.054,
+          0.0596,
+          0.0634,
+          0.0678,
+          0.0722,
+          0.0772,
+          0.0822,
+          0.0847,
+          0.0898,
+          0.0935,
+          0.0986,
+          0.1036,
+          0.1092,
+          0.1136,
+          0.123,
+          0.1293,
+          0.1394,
+          0.1481,
+          0.1513,
+          0.1576,
+          0.1651,
+          0.1695,
+          0.1745,
+          0.1871,
+          0.1952,
+          0.199,
+          0.2046,
+          0.2228,
+          0.2316,
+          0.248,
+          0.2599,
+          0.2649,
+          0.2718,
+          0.2762,
+          0.2844,
+          0.2938,
+          0.3151,
+          0.3227,
+          0.3402,
+          0.3453,
+          0.361,
+          0.3779,
+          0.3804,
+          0.4011,
+          0.4187,
+          0.4256,
+          0.4438,
+          0.4809,
+          0.4896,
+          0.5411,
+          0.5543,
+          0.5675,
+          0.5901,
+          0.6503,
+          0.6736,
+          0.6999,
+          0.7445,
+          0.7696,
+          0.7853,
+          0.8098,
+          0.8399,
+          0.9228,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.027,
+          0.0467,
+          0.0541,
+          0.0688,
+          0.113,
+          0.1327,
+          0.1548,
+          0.1818,
+          0.1941,
+          0.2138,
+          0.231,
+          0.2383,
+          0.2531,
+          0.2727,
+          0.3022,
+          0.317,
+          0.3292,
+          0.3464,
+          0.3636,
+          0.3735,
+          0.3882,
+          0.4103,
+          0.4324,
+          0.4447,
+          0.4668,
+          0.484,
+          0.4988,
+          0.5135,
+          0.5258,
+          0.5332,
+          0.543,
+          0.5528,
+          0.5676,
+          0.5774,
+          0.5872,
+          0.5971,
+          0.6167,
+          0.6265,
+          0.6364,
+          0.6462,
+          0.656,
+          0.6757,
+          0.6855,
+          0.6953,
+          0.7101,
+          0.7224,
+          0.7297,
+          0.7396,
+          0.7543,
+          0.7617,
+          0.7715,
+          0.7813,
+          0.7887,
+          0.801,
+          0.8157,
+          0.8256,
+          0.8403,
+          0.8526,
+          0.86,
+          0.8698,
+          0.8771,
+          0.887,
+          0.8968,
+          0.9066,
+          0.9165,
+          0.9263,
+          0.9337,
+          0.9459,
+          0.9558,
+          0.9631,
+          0.973,
+          0.9828,
+          0.9902,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "Age",
+          "importance": 0.6832
+        },
+        {
+          "feature": "IsActiveMember",
+          "importance": 0.1693
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0751
+        },
+        {
+          "feature": "Geography",
+          "importance": 0.062
+        },
+        {
+          "feature": "Balance",
+          "importance": 0.0103
+        },
+        {
+          "feature": "Tenure",
+          "importance": 0.0001
+        },
+        {
+          "feature": "CreditScore",
+          "importance": 0.0
+        },
+        {
+          "feature": "NumOfProducts",
+          "importance": 0.0
+        },
+        {
+          "feature": "HasCrCard",
+          "importance": 0.0
+        },
+        {
+          "feature": "EstimatedSalary",
+          "importance": 0.0
+        }
+      ],
+      "train_time_ms": 30.02,
+      "inference_time_ms": 5.96
+    },
+    {
+      "model_id": "ridge",
+      "name": "Ridge Linear (OLS)",
+      "family": "Regularized Linear Bridge",
+      "best_params": {
+        "alpha": 50.0,
+        "class_weight": "balanced",
+        "use_smote": false
+      },
+      "optimal_threshold": 0.23,
+      "cv_roc_auc_mean": 0.7664,
+      "cv_roc_auc_std": 0.0204,
+      "cv_f1_oof": 0.4975,
+      "train_roc_auc": 0.7689,
+      "overfit_gap": -0.0081,
+      "test_metrics_default": {
+        "accuracy": 0.8065,
+        "precision": 0.5794,
+        "recall": 0.1794,
+        "f1": 0.2739,
+        "specificity": 0.9667,
+        "roc_auc": 0.777,
+        "pr_auc": 0.4676,
+        "brier_score": 0.1354,
+        "confusion_matrix": [
+          [
+            1540,
+            53
+          ],
+          [
+            334,
+            73
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.7425,
+        "precision": 0.4148,
+        "recall": 0.6462,
+        "f1": 0.5053,
+        "specificity": 0.7671,
+        "roc_auc": 0.777,
+        "pr_auc": 0.4676,
+        "brier_score": 0.1354,
+        "confusion_matrix": [
+          [
+            1222,
+            371
+          ],
+          [
+            144,
+            263
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0038,
+          0.0069,
+          0.0119,
+          0.0138,
+          0.0163,
+          0.0195,
+          0.0245,
+          0.027,
+          0.0314,
+          0.037,
+          0.0408,
+          0.0439,
+          0.0508,
+          0.0578,
+          0.0621,
+          0.0665,
+          0.0697,
+          0.0734,
+          0.0785,
+          0.0835,
+          0.0885,
+          0.0917,
+          0.0967,
+          0.103,
+          0.1086,
+          0.1161,
+          0.1218,
+          0.1274,
+          0.1293,
+          0.1406,
+          0.1456,
+          0.1525,
+          0.1569,
+          0.1689,
+          0.1758,
+          0.1852,
+          0.1946,
+          0.2034,
+          0.2116,
+          0.2147,
+          0.2203,
+          0.2354,
+          0.2436,
+          0.2561,
+          0.2624,
+          0.2712,
+          0.2793,
+          0.29,
+          0.3057,
+          0.3158,
+          0.3252,
+          0.3396,
+          0.3559,
+          0.3622,
+          0.3754,
+          0.3848,
+          0.4187,
+          0.4401,
+          0.4526,
+          0.467,
+          0.4922,
+          0.5085,
+          0.5643,
+          0.575,
+          0.6108,
+          0.6246,
+          0.6962,
+          0.7087,
+          0.7163,
+          0.7646,
+          0.7815,
+          0.828,
+          0.919,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0344,
+          0.0418,
+          0.0663,
+          0.0835,
+          0.1007,
+          0.1106,
+          0.1425,
+          0.1548,
+          0.1695,
+          0.1818,
+          0.199,
+          0.2187,
+          0.2334,
+          0.2482,
+          0.2678,
+          0.2875,
+          0.2948,
+          0.3268,
+          0.3514,
+          0.3587,
+          0.3759,
+          0.398,
+          0.4201,
+          0.43,
+          0.4447,
+          0.4619,
+          0.4816,
+          0.4889,
+          0.4988,
+          0.5135,
+          0.5258,
+          0.5381,
+          0.5504,
+          0.5651,
+          0.5749,
+          0.5872,
+          0.5995,
+          0.6069,
+          0.6192,
+          0.6314,
+          0.6413,
+          0.6486,
+          0.6585,
+          0.6683,
+          0.6781,
+          0.688,
+          0.7002,
+          0.7174,
+          0.7273,
+          0.742,
+          0.7518,
+          0.7617,
+          0.769,
+          0.7789,
+          0.7961,
+          0.8034,
+          0.8256,
+          0.8378,
+          0.8477,
+          0.855,
+          0.8649,
+          0.8747,
+          0.887,
+          0.8943,
+          0.9042,
+          0.914,
+          0.9238,
+          0.9337,
+          0.9484,
+          0.9582,
+          0.9681,
+          0.9779,
+          0.9902,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "Age",
+          "importance": 0.6517
+        },
+        {
+          "feature": "IsActiveMember",
+          "importance": 0.1869
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0758
+        },
+        {
+          "feature": "Geography",
+          "importance": 0.0754
+        },
+        {
+          "feature": "Balance",
+          "importance": 0.0079
+        },
+        {
+          "feature": "Tenure",
+          "importance": 0.0022
+        },
+        {
+          "feature": "HasCrCard",
+          "importance": 0.0001
+        },
+        {
+          "feature": "CreditScore",
+          "importance": 0.0
+        },
+        {
+          "feature": "NumOfProducts",
+          "importance": 0.0
+        },
+        {
+          "feature": "EstimatedSalary",
+          "importance": 0.0
+        }
+      ],
+      "train_time_ms": 41.82,
+      "inference_time_ms": 6.72
+    },
+    {
+      "model_id": "knn",
+      "name": "K-Nearest Neighbors",
+      "family": "Distance-Based",
+      "best_params": {
+        "n_neighbors": 25,
+        "p": 2,
+        "weights": "distance",
+        "use_smote": false
+      },
+      "optimal_threshold": 0.27,
+      "cv_roc_auc_mean": 0.8342,
+      "cv_roc_auc_std": 0.0162,
+      "cv_f1_oof": 0.5863,
+      "train_roc_auc": 1.0,
+      "overfit_gap": 0.1604,
+      "test_metrics_default": {
+        "accuracy": 0.85,
+        "precision": 0.8057,
+        "recall": 0.3464,
+        "f1": 0.4845,
+        "specificity": 0.9787,
+        "roc_auc": 0.8396,
+        "pr_auc": 0.6605,
+        "brier_score": 0.1121,
+        "confusion_matrix": [
+          [
+            1559,
+            34
+          ],
+          [
+            266,
+            141
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.8235,
+        "precision": 0.5549,
+        "recall": 0.6708,
+        "f1": 0.6073,
+        "specificity": 0.8625,
+        "roc_auc": 0.8396,
+        "pr_auc": 0.6605,
+        "brier_score": 0.1121,
+        "confusion_matrix": [
+          [
+            1374,
+            219
+          ],
+          [
+            134,
+            273
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0013,
+          0.0044,
+          0.0056,
+          0.0075,
+          0.0107,
+          0.0138,
+          0.0169,
+          0.0201,
+          0.022,
+          0.0245,
+          0.0289,
+          0.0308,
+          0.0326,
+          0.0377,
+          0.0427,
+          0.0477,
+          0.0502,
+          0.0552,
+          0.0584,
+          0.0634,
+          0.0659,
+          0.0697,
+          0.0722,
+          0.0816,
+          0.0891,
+          0.0948,
+          0.1011,
+          0.1117,
+          0.1155,
+          0.1193,
+          0.1205,
+          0.1237,
+          0.1343,
+          0.1406,
+          0.1438,
+          0.1544,
+          0.1632,
+          0.1707,
+          0.1789,
+          0.1852,
+          0.1946,
+          0.2046,
+          0.221,
+          0.2254,
+          0.2411,
+          0.2524,
+          0.263,
+          0.2762,
+          0.2837,
+          0.3038,
+          0.3126,
+          0.322,
+          0.3333,
+          0.3453,
+          0.3729,
+          0.3886,
+          0.4225,
+          0.43,
+          0.4331,
+          0.4583,
+          0.4714,
+          0.4903,
+          0.4978,
+          0.5078,
+          0.5392,
+          0.5468,
+          0.5687,
+          0.5756,
+          0.6183,
+          0.6353,
+          0.6648,
+          0.6792,
+          0.7131,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0909,
+          0.1327,
+          0.2138,
+          0.2457,
+          0.2604,
+          0.2998,
+          0.312,
+          0.3391,
+          0.3514,
+          0.3661,
+          0.3833,
+          0.3931,
+          0.4128,
+          0.4275,
+          0.4373,
+          0.4717,
+          0.484,
+          0.5012,
+          0.5061,
+          0.5209,
+          0.5381,
+          0.5479,
+          0.5553,
+          0.5602,
+          0.5725,
+          0.5823,
+          0.5921,
+          0.5995,
+          0.6118,
+          0.6192,
+          0.6314,
+          0.6511,
+          0.6609,
+          0.6708,
+          0.6781,
+          0.6855,
+          0.6929,
+          0.6978,
+          0.7052,
+          0.715,
+          0.7248,
+          0.7322,
+          0.7445,
+          0.7518,
+          0.7592,
+          0.769,
+          0.774,
+          0.7838,
+          0.7936,
+          0.801,
+          0.8059,
+          0.8133,
+          0.8206,
+          0.8305,
+          0.8378,
+          0.8428,
+          0.8501,
+          0.8575,
+          0.8673,
+          0.8747,
+          0.8796,
+          0.887,
+          0.8943,
+          0.9017,
+          0.9066,
+          0.914,
+          0.9238,
+          0.9337,
+          0.941,
+          0.9459,
+          0.9533,
+          0.9607,
+          0.9681,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "NumOfProducts",
+          "importance": 0.4037
+        },
+        {
+          "feature": "Age",
+          "importance": 0.2733
+        },
+        {
+          "feature": "Balance",
+          "importance": 0.1074
+        },
+        {
+          "feature": "Geography",
+          "importance": 0.0862
+        },
+        {
+          "feature": "IsActiveMember",
+          "importance": 0.0519
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0426
+        },
+        {
+          "feature": "Tenure",
+          "importance": 0.0141
+        },
+        {
+          "feature": "EstimatedSalary",
+          "importance": 0.009
+        },
+        {
+          "feature": "HasCrCard",
+          "importance": 0.008
+        },
+        {
+          "feature": "CreditScore",
+          "importance": 0.0038
+        }
+      ],
+      "train_time_ms": 24.14,
+      "inference_time_ms": 121.46
+    },
+    {
+      "model_id": "decision_tree",
+      "name": "Decision Tree",
+      "family": "Single Decision Tree",
+      "best_params": {
+        "class_weight": null,
+        "criterion": "entropy",
+        "max_depth": 6,
+        "min_samples_leaf": 15,
+        "use_smote": false
+      },
+      "optimal_threshold": 0.27,
+      "cv_roc_auc_mean": 0.8393,
+      "cv_roc_auc_std": 0.0133,
+      "cv_f1_oof": 0.5873,
+      "train_roc_auc": 0.8644,
+      "overfit_gap": 0.0189,
+      "test_metrics_default": {
+        "accuracy": 0.855,
+        "precision": 0.797,
+        "recall": 0.3857,
+        "f1": 0.5199,
+        "specificity": 0.9749,
+        "roc_auc": 0.8455,
+        "pr_auc": 0.652,
+        "brier_score": 0.1072,
+        "confusion_matrix": [
+          [
+            1553,
+            40
+          ],
+          [
+            250,
+            157
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.7905,
+        "precision": 0.4896,
+        "recall": 0.6929,
+        "f1": 0.5738,
+        "specificity": 0.8154,
+        "roc_auc": 0.8455,
+        "pr_auc": 0.652,
+        "brier_score": 0.1072,
+        "confusion_matrix": [
+          [
+            1299,
+            294
+          ],
+          [
+            125,
+            282
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0006,
+          0.0006,
+          0.0038,
+          0.0044,
+          0.0044,
+          0.01,
+          0.0119,
+          0.0138,
+          0.0239,
+          0.0239,
+          0.0251,
+          0.0502,
+          0.0508,
+          0.0904,
+          0.103,
+          0.1488,
+          0.162,
+          0.1846,
+          0.2279,
+          0.2385,
+          0.2398,
+          0.2467,
+          0.2781,
+          0.2969,
+          0.3145,
+          0.3252,
+          0.5361,
+          0.5524,
+          0.6008,
+          0.6384,
+          0.7156,
+          0.7979,
+          0.8249,
+          0.8343,
+          0.8726,
+          0.9718,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0934,
+          0.0983,
+          0.1941,
+          0.2113,
+          0.2187,
+          0.2899,
+          0.317,
+          0.3342,
+          0.3833,
+          0.3857,
+          0.3857,
+          0.4963,
+          0.5061,
+          0.5749,
+          0.5848,
+          0.6609,
+          0.6708,
+          0.6929,
+          0.7617,
+          0.769,
+          0.7764,
+          0.7862,
+          0.8108,
+          0.828,
+          0.8403,
+          0.8501,
+          0.9115,
+          0.9287,
+          0.9484,
+          0.9533,
+          0.9681,
+          0.9779,
+          0.9779,
+          0.9803,
+          0.9803,
+          0.9902,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "NumOfProducts",
+          "importance": 0.3764
+        },
+        {
+          "feature": "Age",
+          "importance": 0.3507
+        },
+        {
+          "feature": "Balance",
+          "importance": 0.1085
+        },
+        {
+          "feature": "IsActiveMember",
+          "importance": 0.0854
+        },
+        {
+          "feature": "Geography",
+          "importance": 0.0737
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0052
+        },
+        {
+          "feature": "CreditScore",
+          "importance": 0.0
+        },
+        {
+          "feature": "Tenure",
+          "importance": 0.0
+        },
+        {
+          "feature": "HasCrCard",
+          "importance": 0.0
+        },
+        {
+          "feature": "EstimatedSalary",
+          "importance": 0.0
+        }
+      ],
+      "train_time_ms": 27.38,
+      "inference_time_ms": 5.17
+    },
+    {
+      "model_id": "svm",
+      "name": "SVM (RBF Kernel)",
+      "family": "Kernel Margin",
+      "best_params": {
+        "gamma": "scale",
+        "class_weight": "balanced",
+        "C": 0.8
+      },
+      "optimal_threshold": 0.33,
+      "cv_roc_auc_mean": 0.85,
+      "cv_roc_auc_std": 0.011,
+      "cv_f1_oof": 0.6052,
+      "train_roc_auc": 0.8885,
+      "overfit_gap": 0.032,
+      "test_metrics_default": {
+        "accuracy": 0.8575,
+        "precision": 0.7033,
+        "recall": 0.5184,
+        "f1": 0.5969,
+        "specificity": 0.9441,
+        "roc_auc": 0.8565,
+        "pr_auc": 0.6801,
+        "brier_score": 0.1061,
+        "confusion_matrix": [
+          [
+            1504,
+            89
+          ],
+          [
+            196,
+            211
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.836,
+        "precision": 0.5853,
+        "recall": 0.6658,
+        "f1": 0.623,
+        "specificity": 0.8795,
+        "roc_auc": 0.8565,
+        "pr_auc": 0.6801,
+        "brier_score": 0.1061,
+        "confusion_matrix": [
+          [
+            1401,
+            192
+          ],
+          [
+            136,
+            271
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0013,
+          0.0038,
+          0.0069,
+          0.0088,
+          0.0119,
+          0.0151,
+          0.0188,
+          0.022,
+          0.0232,
+          0.027,
+          0.032,
+          0.0364,
+          0.0408,
+          0.0427,
+          0.0439,
+          0.0477,
+          0.0515,
+          0.0559,
+          0.0609,
+          0.0634,
+          0.0653,
+          0.0684,
+          0.0722,
+          0.0753,
+          0.0854,
+          0.0879,
+          0.0935,
+          0.1011,
+          0.1061,
+          0.1086,
+          0.1155,
+          0.1193,
+          0.1255,
+          0.1331,
+          0.1412,
+          0.1488,
+          0.1576,
+          0.1645,
+          0.1777,
+          0.1908,
+          0.2046,
+          0.2109,
+          0.2191,
+          0.2323,
+          0.2367,
+          0.2473,
+          0.2567,
+          0.2743,
+          0.2812,
+          0.2875,
+          0.2919,
+          0.2994,
+          0.3183,
+          0.3296,
+          0.371,
+          0.3867,
+          0.3879,
+          0.3949,
+          0.4099,
+          0.4231,
+          0.4363,
+          0.4444,
+          0.447,
+          0.4576,
+          0.5091,
+          0.548,
+          0.6121,
+          0.6397,
+          0.6667,
+          0.7376,
+          0.8085,
+          0.8989,
+          0.9504,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.1032,
+          0.14,
+          0.2187,
+          0.2432,
+          0.2998,
+          0.3145,
+          0.3538,
+          0.3636,
+          0.3808,
+          0.4054,
+          0.4177,
+          0.4251,
+          0.4496,
+          0.4668,
+          0.4889,
+          0.5012,
+          0.5086,
+          0.5135,
+          0.5332,
+          0.543,
+          0.5528,
+          0.5651,
+          0.5749,
+          0.5823,
+          0.5946,
+          0.6069,
+          0.6241,
+          0.6314,
+          0.6413,
+          0.6462,
+          0.656,
+          0.6634,
+          0.6732,
+          0.683,
+          0.6929,
+          0.6978,
+          0.7101,
+          0.7199,
+          0.7273,
+          0.7346,
+          0.7445,
+          0.7494,
+          0.7592,
+          0.7666,
+          0.774,
+          0.7862,
+          0.7936,
+          0.7985,
+          0.8084,
+          0.8157,
+          0.8231,
+          0.8354,
+          0.8428,
+          0.8477,
+          0.855,
+          0.8624,
+          0.8747,
+          0.8821,
+          0.8894,
+          0.8943,
+          0.9042,
+          0.9115,
+          0.9189,
+          0.9263,
+          0.9337,
+          0.941,
+          0.9509,
+          0.9582,
+          0.9656,
+          0.973,
+          0.9803,
+          0.9853,
+          0.9926,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "NumOfProducts",
+          "importance": 0.3755
+        },
+        {
+          "feature": "Age",
+          "importance": 0.3645
+        },
+        {
+          "feature": "Balance",
+          "importance": 0.086
+        },
+        {
+          "feature": "Geography",
+          "importance": 0.0714
+        },
+        {
+          "feature": "IsActiveMember",
+          "importance": 0.0678
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0293
+        },
+        {
+          "feature": "HasCrCard",
+          "importance": 0.0055
+        },
+        {
+          "feature": "CreditScore",
+          "importance": 0.0
+        },
+        {
+          "feature": "Tenure",
+          "importance": 0.0
+        },
+        {
+          "feature": "EstimatedSalary",
+          "importance": 0.0
+        }
+      ],
+      "train_time_ms": 3260.89,
+      "inference_time_ms": 355.03
+    },
+    {
+      "model_id": "random_forest",
+      "name": "Random Forest",
+      "family": "Bagging Ensemble",
+      "best_params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 4,
+        "max_features": 0.5,
+        "max_depth": 10,
+        "class_weight": "balanced_subsample"
+      },
+      "optimal_threshold": 0.5,
+      "cv_roc_auc_mean": 0.861,
+      "cv_roc_auc_std": 0.0113,
+      "cv_f1_oof": 0.6213,
+      "train_roc_auc": 0.9565,
+      "overfit_gap": 0.0941,
+      "test_metrics_default": {
+        "accuracy": 0.8325,
+        "precision": 0.5753,
+        "recall": 0.6757,
+        "f1": 0.6215,
+        "specificity": 0.8726,
+        "roc_auc": 0.8624,
+        "pr_auc": 0.7016,
+        "brier_score": 0.1208,
+        "confusion_matrix": [
+          [
+            1390,
+            203
+          ],
+          [
+            132,
+            275
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.8325,
+        "precision": 0.5753,
+        "recall": 0.6757,
+        "f1": 0.6215,
+        "specificity": 0.8726,
+        "roc_auc": 0.8624,
+        "pr_auc": 0.7016,
+        "brier_score": 0.1208,
+        "confusion_matrix": [
+          [
+            1390,
+            203
+          ],
+          [
+            132,
+            275
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0013,
+          0.0031,
+          0.005,
+          0.0069,
+          0.0088,
+          0.0107,
+          0.0144,
+          0.0169,
+          0.022,
+          0.0257,
+          0.0295,
+          0.0314,
+          0.0345,
+          0.037,
+          0.0395,
+          0.0433,
+          0.0483,
+          0.0496,
+          0.0534,
+          0.0565,
+          0.0609,
+          0.0647,
+          0.0703,
+          0.0747,
+          0.0791,
+          0.0854,
+          0.0879,
+          0.0954,
+          0.1036,
+          0.1117,
+          0.1168,
+          0.1237,
+          0.1268,
+          0.1331,
+          0.1362,
+          0.1431,
+          0.1469,
+          0.1613,
+          0.1645,
+          0.1664,
+          0.1733,
+          0.1795,
+          0.1871,
+          0.1965,
+          0.2078,
+          0.2247,
+          0.2448,
+          0.2561,
+          0.2693,
+          0.2944,
+          0.3057,
+          0.307,
+          0.3227,
+          0.3371,
+          0.3497,
+          0.3829,
+          0.3974,
+          0.4087,
+          0.4262,
+          0.4388,
+          0.4539,
+          0.4821,
+          0.4984,
+          0.5323,
+          0.5581,
+          0.5882,
+          0.597,
+          0.624,
+          0.6704,
+          0.7395,
+          0.764,
+          0.7997,
+          0.9416,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0516,
+          0.1867,
+          0.285,
+          0.3022,
+          0.3145,
+          0.3366,
+          0.3636,
+          0.3784,
+          0.4079,
+          0.4177,
+          0.4251,
+          0.4472,
+          0.4595,
+          0.4693,
+          0.4865,
+          0.4963,
+          0.5184,
+          0.5381,
+          0.543,
+          0.5577,
+          0.57,
+          0.5848,
+          0.5921,
+          0.5995,
+          0.6143,
+          0.6216,
+          0.6265,
+          0.6339,
+          0.6462,
+          0.6536,
+          0.6585,
+          0.6658,
+          0.6757,
+          0.6855,
+          0.6904,
+          0.7052,
+          0.715,
+          0.7248,
+          0.7322,
+          0.742,
+          0.7494,
+          0.7568,
+          0.7641,
+          0.7764,
+          0.7838,
+          0.7887,
+          0.7961,
+          0.8034,
+          0.8108,
+          0.8157,
+          0.828,
+          0.8354,
+          0.8452,
+          0.8501,
+          0.8575,
+          0.8649,
+          0.8722,
+          0.8821,
+          0.8894,
+          0.9017,
+          0.9066,
+          0.914,
+          0.9238,
+          0.9312,
+          0.9361,
+          0.9459,
+          0.9533,
+          0.9607,
+          0.9656,
+          0.973,
+          0.9803,
+          0.9877,
+          0.9926,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "NumOfProducts",
+          "importance": 0.3542
+        },
+        {
+          "feature": "Age",
+          "importance": 0.3464
+        },
+        {
+          "feature": "Balance",
+          "importance": 0.1241
+        },
+        {
+          "feature": "IsActiveMember",
+          "importance": 0.0797
+        },
+        {
+          "feature": "Geography",
+          "importance": 0.079
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0166
+        },
+        {
+          "feature": "CreditScore",
+          "importance": 0.0
+        },
+        {
+          "feature": "Tenure",
+          "importance": 0.0
+        },
+        {
+          "feature": "HasCrCard",
+          "importance": 0.0
+        },
+        {
+          "feature": "EstimatedSalary",
+          "importance": 0.0
+        }
+      ],
+      "train_time_ms": 744.75,
+      "inference_time_ms": 72.29
+    },
+    {
+      "model_id": "gradient_boosting",
+      "name": "Gradient Boosting",
+      "family": "Boosting Ensemble",
+      "best_params": {
+        "use_smote": false,
+        "subsample": 0.85,
+        "n_estimators": 120,
+        "min_samples_leaf": 20,
+        "max_depth": 4,
+        "learning_rate": 0.1
+      },
+      "optimal_threshold": 0.29,
+      "cv_roc_auc_mean": 0.8652,
+      "cv_roc_auc_std": 0.0098,
+      "cv_f1_oof": 0.6264,
+      "train_roc_auc": 0.9126,
+      "overfit_gap": 0.0425,
+      "test_metrics_default": {
+        "accuracy": 0.872,
+        "precision": 0.7828,
+        "recall": 0.5135,
+        "f1": 0.6202,
+        "specificity": 0.9636,
+        "roc_auc": 0.8701,
+        "pr_auc": 0.7209,
+        "brier_score": 0.0987,
+        "confusion_matrix": [
+          [
+            1535,
+            58
+          ],
+          [
+            198,
+            209
+          ]
+        ]
+      },
+      "test_metrics_tuned": {
+        "accuracy": 0.8415,
+        "precision": 0.6023,
+        "recall": 0.6511,
+        "f1": 0.6257,
+        "specificity": 0.8901,
+        "roc_auc": 0.8701,
+        "pr_auc": 0.7209,
+        "brier_score": 0.0987,
+        "confusion_matrix": [
+          [
+            1418,
+            175
+          ],
+          [
+            142,
+            265
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0013,
+          0.0025,
+          0.0044,
+          0.0082,
+          0.01,
+          0.0126,
+          0.0163,
+          0.0182,
+          0.0213,
+          0.0251,
+          0.027,
+          0.0308,
+          0.0326,
+          0.0352,
+          0.037,
+          0.0402,
+          0.0427,
+          0.0477,
+          0.0496,
+          0.0565,
+          0.0596,
+          0.0634,
+          0.0678,
+          0.0785,
+          0.0804,
+          0.0841,
+          0.0885,
+          0.103,
+          0.1092,
+          0.1111,
+          0.1168,
+          0.1212,
+          0.1224,
+          0.1306,
+          0.1362,
+          0.1463,
+          0.15,
+          0.1551,
+          0.167,
+          0.1758,
+          0.1808,
+          0.1933,
+          0.2015,
+          0.2122,
+          0.2291,
+          0.2354,
+          0.2442,
+          0.2536,
+          0.2793,
+          0.2888,
+          0.2994,
+          0.3101,
+          0.3233,
+          0.344,
+          0.3522,
+          0.3641,
+          0.3679,
+          0.3886,
+          0.4118,
+          0.4269,
+          0.4363,
+          0.4501,
+          0.4852,
+          0.5066,
+          0.5286,
+          0.5524,
+          0.6309,
+          0.656,
+          0.6924,
+          0.7671,
+          0.7897,
+          0.8073,
+          0.9605,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.1622,
+          0.2285,
+          0.2432,
+          0.3391,
+          0.3636,
+          0.371,
+          0.398,
+          0.4103,
+          0.43,
+          0.4496,
+          0.4595,
+          0.4791,
+          0.4939,
+          0.5012,
+          0.5135,
+          0.5209,
+          0.5307,
+          0.5356,
+          0.5479,
+          0.5553,
+          0.5602,
+          0.5774,
+          0.5897,
+          0.5971,
+          0.6044,
+          0.6192,
+          0.629,
+          0.6364,
+          0.6437,
+          0.6609,
+          0.6658,
+          0.6757,
+          0.683,
+          0.6953,
+          0.7027,
+          0.7101,
+          0.7199,
+          0.7297,
+          0.7396,
+          0.7494,
+          0.7617,
+          0.769,
+          0.7764,
+          0.7838,
+          0.7887,
+          0.7961,
+          0.8034,
+          0.8133,
+          0.8256,
+          0.8378,
+          0.8452,
+          0.8501,
+          0.8575,
+          0.8649,
+          0.8722,
+          0.8771,
+          0.8845,
+          0.8919,
+          0.8968,
+          0.9091,
+          0.9165,
+          0.9214,
+          0.9287,
+          0.9361,
+          0.9435,
+          0.9484,
+          0.9582,
+          0.9656,
+          0.9705,
+          0.9779,
+          0.9853,
+          0.9926,
+          0.9951,
+          1.0
+        ]
+      },
+      "feature_importances": [
+        {
+          "feature": "Age",
+          "importance": 0.351
+        },
+        {
+          "feature": "NumOfProducts",
+          "importance": 0.3402
+        },
+        {
+          "feature": "Balance",
+          "importance": 0.1151
+        },
+        {
+          "feature": "IsActiveMember",
+          "importance": 0.0964
+        },
+        {
+          "feature": "Geography",
+          "importance": 0.0645
+        },
+        {
+          "feature": "Gender",
+          "importance": 0.0216
+        },
+        {
+          "feature": "CreditScore",
+          "importance": 0.0074
+        },
+        {
+          "feature": "Tenure",
+          "importance": 0.0039
+        },
+        {
+          "feature": "HasCrCard",
+          "importance": 0.0
+        },
+        {
+          "feature": "EstimatedSalary",
+          "importance": 0.0
+        }
+      ],
+      "train_time_ms": 1018.56,
+      "inference_time_ms": 7.68
+    }
+  ]
+}

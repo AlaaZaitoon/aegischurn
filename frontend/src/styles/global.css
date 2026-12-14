@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './typography.css';
+@import './print.css';
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+    background-color: var(--bg-void);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2B2B30 #0B0B0C;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #0B0B0C;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #2B2B30;
+    border-radius: 9999px;
+    border: 2px solid #0B0B0C;
+    transition: background-color 0.2s ease;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #C8A46E;
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: #0B0B0C;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  .aegis-custom-cursor,
+  .aegis-custom-cursor * {
+    cursor: none !important;
+  }
+
+  .aegis-custom-cursor input[type='text'],
+  .aegis-custom-cursor input[type='number'],
+  .aegis-custom-cursor textarea,
+  .aegis-custom-cursor [contenteditable='true'] {
+    cursor: text !important;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-void);
+    color: var(--ink-primary);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--metal-brass);
+    outline-offset: 2px;
+  }
+}
+
+.blueprint-grid-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(242, 240, 236, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 240, 236, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.vault-card {
+  background: var(--bg-vault);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--specular-top);
+}
+
+.vault-glass {
+  background: var(--bg-glass);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--specular-top);
+}
+
+@keyframes shiny-brass-sweep {
+  0% {
+    background-position: 140% center;
+  }
+  100% {
+    background-position: -40% center;
+  }
+}
+
+.shiny-brass-text {
+  background-image: linear-gradient(
+    115deg,
+    #F2F0EC 20%,
+    #C8A46E 42%,
+    #FFF2D8 50%,
+    #C8A46E 58%,
+    #F2F0EC 80%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiny-brass-sweep 5.5s linear infinite;
+}
+
+.glare-hover-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(223, 196, 152, 0.12) 50%,
+    transparent 65%
+  );
+  transform: translateX(-125%);
+  transition: transform 0.65s var(--ease-expo);
+}
+
+.glare-hover-surface:hover::after {
+  transform: translateX(125%);
+}
+
+@keyframes star-border-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.star-border-wrap {
+  overflow: hidden;
+  background: rgba(242, 240, 236, 0.08);
+}
+
+.star-border-beam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 290deg,
+    #C8A46E 325deg,
+    #FFF2D8 345deg,
+    transparent 360deg
+  );
+  animation: star-border-spin 3.8s linear infinite;
+  pointer-events: none;
+}

@@ -1,0 +1,35 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Frontend & Build
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# OS & Workspace Temp
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Course Handouts & Internal Planning Prompts (kept locally, excluded from public repo)
+Sections/
+Machine Learning Projects Ideas.pdf
+AGENTS.md
+.agents/
+docs/*.md
+docs/superpowers/
+
