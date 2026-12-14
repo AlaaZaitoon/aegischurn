@@ -2,7 +2,8 @@
 
 > **Horus University in Egypt (HUE) · Faculty of Artificial Intelligence · Intelligent Systems (IS) Department**  
 > **Course:** Machine Learning (Classification Track + Multi-Algorithm Bonus Comparison)  
-> **Live Demo:** `https://your-aegischurn-demo.vercel.app` *(update with your Vercel deployment URL)*
+> **Live Demo:** https://aegischurn-hue.vercel.app  
+> **API Health Check:** https://aegischurn-api.onrender.com/api/health
 
 A dual-dataset banking exit prediction benchmark and interactive 3D risk simulator built with **scikit-learn**, **FastAPI**, **React 19**, **Three.js / React Three Fiber**, and **GSAP ScrollTrigger**. Eight supervised classifier families are evaluated under strict fold-isolated preprocessing across two real retail and credit card banking cohorts, paired with live counterfactual explainability and a 100% offline-capable Viva presentation bundle.
 
