@@ -50,8 +50,9 @@ export function drawFrontSurface(
   if (!ctx) return;
   const isCredit = isCreditCustomer(customer);
 
-  const w = canvas.width;
-  const h = canvas.height;
+  const w = 1024;
+  const h = 640;
+  ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
   ctx.clearRect(0, 0, w, h);
 
   // Subtle brushed carbon metallic gradient
@@ -168,7 +169,7 @@ export function drawFrontSurface(
   }
 
   // Footer active algorithm + credit badge
-  ctx.fillStyle = '#5E5C56';
+  ctx.fillStyle = '#9A9891';
   ctx.font = '500 14px "JetBrains Mono", monospace';
   const cardBadge = isCredit
     ? `CREDIT LIMIT: $${Math.round(customer.Credit_Limit).toLocaleString('en-US')}`
@@ -187,8 +188,9 @@ export function drawBackSurface(
   if (!ctx) return;
   const isCredit = isCreditCustomer(customer);
 
-  const w = canvas.width;
-  const h = canvas.height;
+  const w = 1024;
+  const h = 640;
+  ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
   ctx.clearRect(0, 0, w, h);
 
   ctx.fillStyle = '#151518';

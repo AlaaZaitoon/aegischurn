@@ -81,7 +81,7 @@ export function ModelSwitcher() {
                   <span
                     className={
                       liveHit.risk_level === 'high'
-                        ? 'text-[var(--risk-high)]'
+                        ? 'text-[#EB685C]'
                         : liveHit.risk_level === 'moderate'
                           ? 'text-[var(--risk-mod)]'
                           : 'text-[var(--risk-low)]'

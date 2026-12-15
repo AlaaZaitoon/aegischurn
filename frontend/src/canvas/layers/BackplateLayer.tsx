@@ -10,9 +10,14 @@ import { CARD_HEIGHT, CARD_WIDTH, createBevelFrameGeometry, createRoundedCardSha
 interface BackplateLayerProps {
   riskColorTarget: React.MutableRefObject<THREE.Color>;
   riskIntensityRef: React.MutableRefObject<number>;
+  compactPerf?: boolean;
 }
 
-export function BackplateLayer({ riskColorTarget, riskIntensityRef }: BackplateLayerProps) {
+export function BackplateLayer({
+  riskColorTarget,
+  riskIntensityRef,
+  compactPerf = false,
+}: BackplateLayerProps) {
   const groupRef = useRef<THREE.Group>(null);
   const elapsedRef = useRef(0);
   const customer = useChurnStore((s) => s.customer);
@@ -25,12 +30,12 @@ export function BackplateLayer({ riskColorTarget, riskIntensityRef }: BackplateL
       bevelEnabled: true,
       bevelThickness: 0.004,
       bevelSize: 0.004,
-      bevelSegments: 2,
-      curveSegments: 24,
+      bevelSegments: compactPerf ? 1 : 2,
+      curveSegments: compactPerf ? 12 : 24,
     });
     geo.center();
     return geo;
-  }, []);
+  }, [compactPerf]);
 
   const rimGeo = useMemo(() => createBevelFrameGeometry(), []);
   const rimMaterial = useMemo(() => createIridescentRimMaterial(), []);
@@ -38,17 +43,17 @@ export function BackplateLayer({ riskColorTarget, riskIntensityRef }: BackplateL
 
   const backCanvas = useMemo(() => {
     const c = document.createElement('canvas');
-    c.width = 1024;
-    c.height = 640;
+    c.width = compactPerf ? 768 : 1024;
+    c.height = compactPerf ? 480 : 640;
     return c;
-  }, []);
+  }, [compactPerf]);
 
   const backTexture = useMemo(() => {
     const tex = new THREE.CanvasTexture(backCanvas);
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 8;
+    tex.anisotropy = compactPerf ? 2 : 8;
     return tex;
-  }, [backCanvas]);
+  }, [backCanvas, compactPerf]);
 
   useEffect(() => {
     drawBackSurface(backCanvas, customer, prediction);

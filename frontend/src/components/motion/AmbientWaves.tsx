@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { isCoarsePointerDevice } from '../../lib/deviceProfile';
 
 export function AmbientWaves() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -9,24 +10,18 @@ export function AmbientWaves() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const isTouchMobile = isCoarsePointerDevice() || window.innerWidth < 768;
+    const dpr = Math.min(window.devicePixelRatio || 1, isTouchMobile ? 1 : 1.5);
     let width = window.innerWidth;
     let height = window.innerHeight;
+    let sizedWidth = 0;
     let pointerRatioY = 0.5;
     let rafId = 0;
 
-    const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    const draw = (now: number) => {
+    const renderWaves = (now: number) => {
       ctx.clearRect(0, 0, width, height);
       const t = now * 0.00055;
-      const scrollPhase = window.scrollY * 0.0012;
+      const scrollPhase = isTouchMobile ? 0 : window.scrollY * 0.0012;
       const baseCenterY = height * (0.34 + (pointerRatioY - 0.5) * 0.12);
 
       for (let line = 0; line < 4; line += 1) {
@@ -36,7 +31,8 @@ export function AmbientWaves() {
         const yOffset = baseCenterY + (line - 1.5) * 34;
 
         ctx.beginPath();
-        for (let x = 0; x <= width; x += 28) {
+        const stepX = isTouchMobile ? 42 : 28;
+        for (let x = 0; x <= width; x += stepX) {
           const y =
             yOffset +
             Math.sin(x * freq + phase) * amp +
@@ -51,22 +47,63 @@ export function AmbientWaves() {
         ctx.lineWidth = 1;
         ctx.stroke();
       }
+    };
 
+    const resize = () => {
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      if (isTouchMobile && sizedWidth > 0 && Math.abs(nextW - sizedWidth) < 8) return;
+      sizedWidth = nextW;
+      width = nextW;
+      height = nextH;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (isTouchMobile) {
+        renderWaves(0);
+      }
+    };
+
+    resize();
+
+    if (isTouchMobile) {
+      renderWaves(0);
+      window.addEventListener('resize', resize, { passive: true });
+      return () => {
+        window.removeEventListener('resize', resize);
+      };
+    }
+
+    const shouldRun = () => !document.hidden && window.scrollY <= height * 2.6;
+
+    const draw = (now: number) => {
+      rafId = 0;
+      if (!shouldRun()) return;
+      renderWaves(now);
       rafId = requestAnimationFrame(draw);
+    };
+
+    const ensureLoop = () => {
+      if (!rafId && shouldRun()) {
+        rafId = requestAnimationFrame(draw);
+      }
     };
 
     const onMove = (e: PointerEvent) => {
       pointerRatioY = e.clientY / Math.max(1, height);
     };
 
-    resize();
-    rafId = requestAnimationFrame(draw);
+    ensureLoop();
     window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('scroll', ensureLoop, { passive: true });
     window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('visibilitychange', ensureLoop);
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('scroll', ensureLoop);
       window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('visibilitychange', ensureLoop);
     };
   }, []);
 

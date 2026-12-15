@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { isCoarsePointerDevice } from '../../lib/deviceProfile';
 import { playMouseClick, unlockAudioContext } from '../../lib/sfx';
 import { useChurnStore } from '../../stores/useChurnStore';
 
@@ -19,15 +20,20 @@ export function ClickSpark() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isTouchMobile = isCoarsePointerDevice() || window.innerWidth < 768;
+    const dpr = Math.min(window.devicePixelRatio || 1, isTouchMobile ? 1.15 : 2);
     const sparkCount = 8;
     const sparkRadius = 26;
     const sparkSize = 9;
     const duration = 380;
+    let lastWidth = 0;
     let rafId = 0;
 
     const resize = () => {
-      canvas.width = Math.round(window.innerWidth * dpr);
+      const nextW = window.innerWidth;
+      if (isTouchMobile && Math.abs(nextW - lastWidth) < 8 && canvas.width > 0) return;
+      lastWidth = nextW;
+      canvas.width = Math.round(nextW * dpr);
       canvas.height = Math.round(window.innerHeight * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };

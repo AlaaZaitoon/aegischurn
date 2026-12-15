@@ -9,9 +9,14 @@ import { CARD_HEIGHT, CARD_WIDTH, createBevelFrameGeometry, createRoundedCardSha
 interface FrontShellLayerProps {
   riskColorTarget: React.MutableRefObject<THREE.Color>;
   riskIntensityRef: React.MutableRefObject<number>;
+  compactPerf?: boolean;
 }
 
-export function FrontShellLayer({ riskColorTarget, riskIntensityRef }: FrontShellLayerProps) {
+export function FrontShellLayer({
+  riskColorTarget,
+  riskIntensityRef,
+  compactPerf = false,
+}: FrontShellLayerProps) {
   const groupRef = useRef<THREE.Group>(null);
   const elapsedRef = useRef(0);
   const customer = useChurnStore((s) => s.customer);
@@ -25,29 +30,29 @@ export function FrontShellLayer({ riskColorTarget, riskIntensityRef }: FrontShel
       bevelEnabled: true,
       bevelThickness: 0.005,
       bevelSize: 0.005,
-      bevelSegments: 2,
-      curveSegments: 24,
+      bevelSegments: compactPerf ? 1 : 2,
+      curveSegments: compactPerf ? 12 : 24,
     });
     geo.center();
     return geo;
-  }, []);
+  }, [compactPerf]);
 
   const rimGeo = useMemo(() => createBevelFrameGeometry(), []);
   const rimMaterial = useMemo(() => createIridescentRimMaterial(), []);
 
   const surfaceCanvas = useMemo(() => {
     const c = document.createElement('canvas');
-    c.width = 1024;
-    c.height = 640;
+    c.width = compactPerf ? 768 : 1024;
+    c.height = compactPerf ? 480 : 640;
     return c;
-  }, []);
+  }, [compactPerf]);
 
   const frontTexture = useMemo(() => {
     const tex = new THREE.CanvasTexture(surfaceCanvas);
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 8;
+    tex.anisotropy = compactPerf ? 2 : 8;
     return tex;
-  }, [surfaceCanvas]);
+  }, [surfaceCanvas, compactPerf]);
 
   useEffect(() => {
     drawFrontSurface(surfaceCanvas, customer, prediction, activeModelId);
@@ -81,13 +86,17 @@ export function FrontShellLayer({ riskColorTarget, riskIntensityRef }: FrontShel
   return (
     <group ref={groupRef}>
       <mesh geometry={plateGeo}>
-        <meshPhysicalMaterial
-          color="#121215"
-          metalness={0.82}
-          roughness={0.26}
-          clearcoat={0.35}
-          clearcoatRoughness={0.18}
-        />
+        {compactPerf ? (
+          <meshStandardMaterial color="#121215" metalness={0.82} roughness={0.28} />
+        ) : (
+          <meshPhysicalMaterial
+            color="#121215"
+            metalness={0.82}
+            roughness={0.26}
+            clearcoat={0.35}
+            clearcoatRoughness={0.18}
+          />
+        )}
       </mesh>
       <mesh position={[0, 0, 0.0155]}>
         <planeGeometry args={[CARD_WIDTH - 0.08, CARD_HEIGHT - 0.08]} />

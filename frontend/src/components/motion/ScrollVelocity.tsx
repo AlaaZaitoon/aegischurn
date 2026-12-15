@@ -6,11 +6,13 @@ interface ScrollVelocityProps {
 }
 
 export function ScrollVelocity({ items, baseSpeedPxPerSec = 36 }: ScrollVelocityProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const container = containerRef.current;
     const track = trackRef.current;
-    if (!track) return;
+    if (!container || !track) return;
 
     let offset = 0;
     let lastScrollY = window.scrollY;
@@ -18,8 +20,11 @@ export function ScrollVelocity({ items, baseSpeedPxPerSec = 36 }: ScrollVelocity
     let direction = 1;
     let lastTime = performance.now();
     let rafId = 0;
+    let inView = false;
 
     const tick = (now: number) => {
+      rafId = 0;
+      if (!inView) return;
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
@@ -44,14 +49,35 @@ export function ScrollVelocity({ items, baseSpeedPxPerSec = 36 }: ScrollVelocity
       rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const visible = entry?.isIntersecting ?? false;
+        if (visible === inView) return;
+        inView = visible;
+        if (inView) {
+          lastTime = performance.now();
+          lastScrollY = window.scrollY;
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { rootMargin: '120px 0px' },
+    );
+    observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [baseSpeedPxPerSec]);
 
   const phrase = items.join('  ·  ') + '  ·  ';
 
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
       className="no-print relative z-20 overflow-hidden border-y border-[var(--line-subtle)] bg-[var(--bg-vault)]/70 py-3"
     >

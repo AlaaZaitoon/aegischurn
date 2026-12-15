@@ -7,22 +7,40 @@ export function useActiveSection(targets: readonly string[], defaultTarget: stri
   const [activeTarget, setActiveTarget] = useState<string>(defaultTarget);
 
   useEffect(() => {
+    let rafId = 0;
+    const elements: { selector: string; el: Element | null }[] = targets.map((selector) => ({
+      selector,
+      el: document.querySelector(selector),
+    }));
+
     const updateActive = () => {
+      rafId = 0;
       const probeY = window.innerHeight * 0.35;
       let current = targets[0] ?? defaultTarget;
-      for (const selector of targets) {
-        const el = document.querySelector(selector);
-        if (!el) continue;
-        if (el.getBoundingClientRect().top <= probeY) {
-          current = selector;
+      for (const entry of elements) {
+        if (!entry.el || !entry.el.isConnected) {
+          entry.el = document.querySelector(entry.selector);
+        }
+        if (!entry.el) continue;
+        if (entry.el.getBoundingClientRect().top <= probeY) {
+          current = entry.selector;
         }
       }
       setActiveTarget((prev) => (prev === current ? prev : current));
     };
 
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateActive);
+      }
+    };
+
     updateActive();
-    window.addEventListener('scroll', updateActive, { passive: true });
-    return () => window.removeEventListener('scroll', updateActive);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, [targets, defaultTarget]);
 
   return [activeTarget, setActiveTarget];

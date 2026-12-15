@@ -6,7 +6,7 @@ import { useChurnStore } from '../../stores/useChurnStore';
 import { isCreditCustomer } from '../../types/api';
 import { CARD_HEIGHT, CARD_WIDTH, createBevelFrameGeometry, createRoundedCardShape } from './cardGeometry';
 
-export function NfcCoilLayer() {
+export function NfcCoilLayer({ compactPerf = false }: { compactPerf?: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
   const customer = useChurnStore((s) => s.customer);
   const isCredit = isCreditCustomer(customer);
@@ -18,10 +18,14 @@ export function NfcCoilLayer() {
 
   const substrateGeo = useMemo(() => {
     const shape = createRoundedCardShape(CARD_WIDTH - 0.18, CARD_HEIGHT - 0.18, 0.11);
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.006, bevelEnabled: false, curveSegments: 18 });
+    const geo = new THREE.ExtrudeGeometry(shape, {
+      depth: 0.006,
+      bevelEnabled: false,
+      curveSegments: compactPerf ? 10 : 18,
+    });
     geo.center();
     return geo;
-  }, []);
+  }, [compactPerf]);
 
   const coilRings = useMemo(
     () => [

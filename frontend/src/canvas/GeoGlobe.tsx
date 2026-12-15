@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import createGlobe from 'cobe';
+import { isCoarsePointerDevice } from '../lib/deviceProfile';
 import type { GeoStatItem, Geography } from '../types/api';
 
 const COUNTRY_COORDS: Record<Geography, { lat: number; lng: number }> = {
@@ -47,7 +48,8 @@ export function GeoGlobe({ activeCountry, geoStats }: GeoGlobeProps) {
     const container = containerRef.current;
     if (!canvas || !container) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobile = isCoarsePointerDevice() || window.innerWidth < 768;
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2);
     let width = Math.max(container.clientWidth, 300);
     let height = width;
     canvas.width = Math.round(width * dpr);
@@ -56,7 +58,7 @@ export function GeoGlobe({ activeCountry, geoStats }: GeoGlobeProps) {
     let globe: ReturnType<typeof createGlobe> | null = null;
     try {
       globe = createGlobe(canvas, {
-        devicePixelRatio: dpr,
+        devicePixelRatio: 1,
         width: canvas.width,
         height: canvas.height,
         phi: currentAnglesRef.current[0],
@@ -64,7 +66,7 @@ export function GeoGlobe({ activeCountry, geoStats }: GeoGlobeProps) {
         dark: 1,
         diffuse: 1.35,
         scale: 1.06,
-        mapSamples: 14000,
+        mapSamples: isMobile ? 8000 : 14000,
         mapBrightness: 5.8,
         baseColor: [0.16, 0.16, 0.18],
         markerColor: [0.78, 0.64, 0.43],
@@ -95,25 +97,30 @@ export function GeoGlobe({ activeCountry, geoStats }: GeoGlobeProps) {
       return;
     }
 
-    let inView = true;
+    let inView = false;
     let rafId = 0;
 
     const tick = (now: number) => {
-      if (inView && globe) {
-        const [tPhi, tTheta] = targetAnglesRef.current;
-        if (!draggingRef.current.active) {
-          const sway = Math.sin(now * 0.00055) * 0.06;
-          currentAnglesRef.current[0] += (tPhi + sway - currentAnglesRef.current[0]) * 0.08;
-          currentAnglesRef.current[1] += (tTheta - currentAnglesRef.current[1]) * 0.08;
-        }
-        globe.update({
-          phi: currentAnglesRef.current[0],
-          theta: currentAnglesRef.current[1],
-        });
+      rafId = 0;
+      if (!inView || !globe) return;
+      const [tPhi, tTheta] = targetAnglesRef.current;
+      if (!draggingRef.current.active) {
+        const sway = Math.sin(now * 0.00055) * 0.06;
+        currentAnglesRef.current[0] += (tPhi + sway - currentAnglesRef.current[0]) * 0.08;
+        currentAnglesRef.current[1] += (tTheta - currentAnglesRef.current[1]) * 0.08;
       }
+      globe.update({
+        phi: currentAnglesRef.current[0],
+        theta: currentAnglesRef.current[1],
+      });
       rafId = requestAnimationFrame(tick);
     };
-    rafId = requestAnimationFrame(tick);
+
+    const scheduleTick = () => {
+      if (inView && !rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
 
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
@@ -131,7 +138,16 @@ export function GeoGlobe({ activeCountry, geoStats }: GeoGlobeProps) {
 
     const intersectionObserver = new IntersectionObserver(
       ([entry]) => {
-        inView = entry?.isIntersecting ?? true;
+        const visible = entry?.isIntersecting ?? false;
+        if (visible !== inView) {
+          inView = visible;
+          if (inView) {
+            scheduleTick();
+          } else if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }
       },
       { threshold: 0.05 },
     );

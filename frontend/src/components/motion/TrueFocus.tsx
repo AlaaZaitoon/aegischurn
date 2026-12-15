@@ -12,18 +12,30 @@ interface TrueFocusProps {
 export function TrueFocus({ items, intervalMs = 2100, className = '' }: TrueFocusProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [manualHover, setManualHover] = useState(false);
+  const [inView, setInView] = useState(false);
   const [focusRect, setFocusRect] = useState({ x: 0, y: 0, width: 0, height: 0 });
   const containerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const sfxEnabled = useChurnStore((s) => s.sfxEnabled);
 
   useEffect(() => {
-    if (manualHover || items.length <= 1) return;
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setInView(entry?.isIntersecting ?? false),
+      { threshold: 0.05 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (manualHover || items.length <= 1 || !inView) return;
     const id = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % items.length);
     }, intervalMs);
     return () => window.clearInterval(id);
-  }, [manualHover, items.length, intervalMs]);
+  }, [manualHover, items.length, intervalMs, inView]);
 
   useEffect(() => {
     const updateRect = () => {
@@ -65,7 +77,7 @@ export function TrueFocus({ items, intervalMs = 2100, className = '' }: TrueFocu
             }}
             onMouseLeave={() => setManualHover(false)}
             className={`relative cursor-pointer px-2 py-1 font-mono-tabular text-xs font-semibold transition-all duration-300 ${
-              isFocused ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-secondary)] opacity-60'
+              isFocused ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-secondary)] opacity-85'
             }`}
             style={{ filter: isFocused ? 'blur(0px)' : 'blur(0.75px)' }}
           >

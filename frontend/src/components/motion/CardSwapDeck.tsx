@@ -97,6 +97,9 @@ export function CardSwapDeck({
             <motion.button
               key={item.key}
               type="button"
+              disabled={!isFront}
+              tabIndex={isFront ? 0 : -1}
+              aria-hidden={!isFront}
               data-cursor-label={isFront ? 'CYCLE DECK' : 'FOCUS SEGMENT'}
               onClick={() => {
                 if (isFront) {
@@ -116,7 +119,7 @@ export function CardSwapDeck({
               className={`absolute inset-x-0 top-0 flex min-h-[126px] flex-col justify-between gap-2 rounded-[var(--radius-card)] border p-4 text-left shadow-xl transition-colors ${
                 isFront
                   ? 'border-[var(--metal-brass)]/70 bg-[var(--bg-vault)]'
-                  : 'border-[var(--line-subtle)] bg-[var(--bg-plate)]'
+                  : 'pointer-events-none border-[var(--line-subtle)] bg-[var(--bg-plate)]'
               }`}
             >
               <div className="flex items-center justify-between gap-2">

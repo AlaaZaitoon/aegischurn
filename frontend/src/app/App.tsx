@@ -37,6 +37,7 @@ import { WhatIfPanel } from '../components/simulator/WhatIfPanel';
 import { ScrollStorySection } from '../components/story/ScrollStorySection';
 import { DATASET_UI_META, PROJECT_CREDIT_LINE } from '../config/datasets';
 import { getBenchmarkMetrics, getHealth, predictCustomer } from '../lib/api';
+import { isCoarsePointerDevice } from '../lib/deviceProfile';
 import { useChurnStore } from '../stores/useChurnStore';
 import { isCreditCustomer } from '../types/api';
 
@@ -68,39 +69,93 @@ export function App() {
   const setPredictError = useChurnStore((s) => s.setPredictError);
 
   useEffect(() => {
+    const touchMobile = isCoarsePointerDevice() || window.innerWidth < 768;
+    let cachedWrap: HTMLElement | null = null;
+    let cachedSlot: HTMLElement | null = null;
+    let cachedStory: HTMLElement | null = null;
+    let lastZ = '';
+    let lastOp = -1;
+    let lastClip = '';
+    let lastActive: boolean | null = null;
+    let syncRafId = 0;
+
+    const getEls = () => {
+      if (!cachedWrap || !cachedWrap.isConnected) {
+        cachedWrap = document.getElementById('persistent-stage-wrapper');
+      }
+      if (!cachedSlot || !cachedSlot.isConnected) {
+        cachedSlot = document.getElementById('card-slot');
+      }
+      if (!cachedStory || !cachedStory.isConnected) {
+        cachedStory = document.getElementById('story');
+      }
+    };
+
+    const applyStageWrapStyle = (nextZ: string, nextOp: number, nextClip: string) => {
+      if (!cachedWrap) return;
+      if (nextZ !== lastZ) {
+        cachedWrap.style.zIndex = nextZ;
+        lastZ = nextZ;
+      }
+      if (Math.abs(nextOp - lastOp) > 0.004 || (nextOp === 0 && lastOp !== 0) || (nextOp === 1 && lastOp !== 1)) {
+        cachedWrap.style.opacity = String(nextOp);
+        lastOp = nextOp;
+      }
+      if (nextClip !== lastClip) {
+        cachedWrap.style.clipPath = nextClip;
+        lastClip = nextClip;
+      }
+    };
+
     const syncStageVisibility = () => {
-      const transient = useChurnStore.getState().transient;
+      syncRafId = 0;
+      getEls();
+      const store = useChurnStore.getState();
+      const { transient } = store;
       const vw = window.innerWidth || 1280;
       const vh = window.innerHeight || 720;
-      const stageWrap = document.getElementById('persistent-stage-wrapper');
-      const cw = stageWrap?.clientWidth || vw;
-      const ch = stageWrap?.clientHeight || vh;
+      const cw = cachedWrap?.clientWidth || vw;
+      const ch = cachedWrap?.clientHeight || vh;
 
-      const slotEl = document.getElementById('card-slot');
-      if (slotEl) {
-        const sRect = slotEl.getBoundingClientRect();
-        if (sRect.top < ch - 12 && sRect.bottom > 68) {
+      if (cachedSlot) {
+        const sRect = cachedSlot.getBoundingClientRect();
+        if (sRect.top < ch - 12 && sRect.bottom > 68 && sRect.width > 0 && sRect.height > 0) {
           transient.stageMode = 'simulator';
           transient.storyExit = 0;
+          transient.slotRect = {
+            left: sRect.left,
+            top: sRect.top,
+            right: sRect.right,
+            bottom: sRect.bottom,
+            width: sRect.width,
+            height: sRect.height,
+            cw,
+            ch,
+          };
           const topFade = Math.min(1, Math.max(0, (sRect.bottom - 68) / 48));
           const botFade = Math.min(1, Math.max(0, (ch - sRect.top - 12) / 48));
           const slotAlpha = Math.min(topFade, botFade);
-          if (stageWrap) {
-            stageWrap.style.zIndex = '30';
-            stageWrap.style.opacity = String(slotAlpha);
-            const clipTop = Math.max(64, sRect.top + 1);
-            const clipRight = Math.max(0, cw - sRect.right + 1);
-            const clipBottom = Math.max(0, ch - sRect.bottom + 1);
-            const clipLeft = Math.max(0, sRect.left + 1);
-            stageWrap.style.clipPath = `inset(${clipTop}px ${clipRight}px ${clipBottom}px ${clipLeft}px round 8px)`;
+          const clipTop = Math.max(64, Math.round(sRect.top + 1));
+          const clipRight = Math.max(0, Math.round(cw - sRect.right + 1));
+          const clipBottom = Math.max(0, Math.round(ch - sRect.bottom + 1));
+          const clipLeft = Math.max(0, Math.round(sRect.left + 1));
+          applyStageWrapStyle(
+            '30',
+            slotAlpha,
+            `inset(${clipTop}px ${clipRight}px ${clipBottom}px ${clipLeft}px round 8px)`,
+          );
+          if (lastActive !== true) {
+            lastActive = true;
+            store.setStageActive(true);
           }
           return;
         }
       }
 
-      const storyEl = document.getElementById('story');
-      if (storyEl) {
-        const stRect = storyEl.getBoundingClientRect();
+      transient.slotRect = null;
+
+      if (cachedStory) {
+        const stRect = cachedStory.getBoundingClientRect();
         // Dive downward under #geo Cobe globe before vanishing cleanly behind z-20
         if (stRect.bottom > ch * 0.22 && stRect.top < ch * 0.85) {
           transient.stageMode = 'story';
@@ -108,10 +163,10 @@ export function App() {
           const easedExit = rawExit * rawExit * (3 - 2 * rawExit);
           transient.storyExit = easedExit;
           const fadeAlpha = rawExit < 0.56 ? 1 : Math.max(0, 1 - (rawExit - 0.56) / 0.42);
-          if (stageWrap) {
-            stageWrap.style.zIndex = '10';
-            stageWrap.style.clipPath = 'none';
-            stageWrap.style.opacity = String(fadeAlpha);
+          applyStageWrapStyle('10', fadeAlpha, 'none');
+          if (lastActive !== true) {
+            lastActive = true;
+            store.setStageActive(true);
           }
           return;
         }
@@ -119,44 +174,71 @@ export function App() {
 
       transient.stageMode = 'hidden';
       transient.storyExit = 0;
-      if (stageWrap) {
-        stageWrap.style.zIndex = '10';
-        stageWrap.style.clipPath = 'none';
-        stageWrap.style.opacity = '0';
+      applyStageWrapStyle('10', 0, 'none');
+      if (lastActive !== false) {
+        lastActive = false;
+        store.setStageActive(false);
       }
     };
+
+    const scheduleSync = () => {
+      if (!syncRafId) {
+        syncRafId = requestAnimationFrame(syncStageVisibility);
+      }
+    };
+
+    let slotObserver: ResizeObserver | null = null;
+    const attachSlotObserver = () => {
+      getEls();
+      if (cachedSlot && typeof ResizeObserver !== 'undefined') {
+        slotObserver = new ResizeObserver(scheduleSync);
+        slotObserver.observe(cachedSlot);
+      }
+    };
+    attachSlotObserver();
+
+    if (touchMobile) {
+      lenisRef.current = null;
+      window.addEventListener('scroll', scheduleSync, { passive: true });
+      window.addEventListener('resize', scheduleSync, { passive: true });
+      syncStageVisibility();
+
+      return () => {
+        if (syncRafId) cancelAnimationFrame(syncRafId);
+        slotObserver?.disconnect();
+        window.removeEventListener('scroll', scheduleSync);
+        window.removeEventListener('resize', scheduleSync);
+      };
+    }
 
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
     lenisRef.current = lenis;
 
     const onLenisScroll = () => {
       ScrollTrigger.update();
-      syncStageVisibility();
+      scheduleSync();
     };
     lenis.on('scroll', onLenisScroll);
 
-    let lastLenisNow = -1;
-    const stepScroll = (nowMs: number) => {
-      if (lastLenisNow >= 0 && nowMs - lastLenisNow < 2.5) return;
-      lastLenisNow = nowMs;
-      lenis.raf(nowMs);
-      ScrollTrigger.update();
-      syncStageVisibility();
-    };
-    useChurnStore.getState().transient.stepScroll = stepScroll;
-
     const rafCallback = () => {
-      stepScroll(performance.now());
+      lenis.raf(performance.now());
+      ScrollTrigger.update();
+      if (lenis.velocity !== 0) {
+        syncStageVisibility();
+      }
     };
     gsap.ticker.add(rafCallback);
     gsap.ticker.lagSmoothing(0);
-    window.addEventListener('scroll', syncStageVisibility, { passive: true });
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
     syncStageVisibility();
 
     return () => {
-      useChurnStore.getState().transient.stepScroll = null;
+      if (syncRafId) cancelAnimationFrame(syncRafId);
+      slotObserver?.disconnect();
       gsap.ticker.remove(rafCallback);
-      window.removeEventListener('scroll', syncStageVisibility);
+      window.removeEventListener('scroll', scheduleSync);
+      window.removeEventListener('resize', scheduleSync);
       lenis.off('scroll', onLenisScroll);
       lenis.destroy();
       lenisRef.current = null;
@@ -276,7 +358,11 @@ export function App() {
       lenisRef.current.start();
       lenisRef.current.scrollTo(target as HTMLElement, { offset: headerOffset, duration: 1.05 });
     } else {
-      target.scrollIntoView({ behavior: 'smooth' });
+      const top =
+        selector === '#story'
+          ? 0
+          : Math.max(0, target.getBoundingClientRect().top + window.scrollY + headerOffset);
+      window.scrollTo({ top, behavior: 'smooth' });
     }
   }, []);
 
@@ -411,7 +497,7 @@ export function App() {
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line-subtle)] pt-6 text-xs text-[var(--ink-secondary)]">
             <span>{PROJECT_CREDIT_LINE}</span>
-            <span className="font-mono-tabular text-[var(--ink-muted)]">
+            <span className="font-mono-tabular text-[var(--ink-secondary)]">
               Dataset: {dsMeta.csvFileName}{' '}
               <span className="whitespace-nowrap">
                 ({dsMeta.totalRows.toLocaleString('en-US')} rows, 0 nulls)

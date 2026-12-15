@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { isCoarsePointerDevice } from '../lib/deviceProfile';
 import { useChurnStore } from '../stores/useChurnStore';
 import { FrontShellLayer } from './layers/FrontShellLayer';
 import { EmvChipLayer } from './layers/EmvChipLayer';
@@ -15,9 +16,10 @@ const COLOR_VERMILION = new THREE.Color('#D94E41');
 
 interface ExplodedBankCardProps {
   lowPerf: boolean;
+  compactPerf?: boolean;
 }
 
-export function ExplodedBankCard({ lowPerf }: ExplodedBankCardProps) {
+export function ExplodedBankCard({ lowPerf, compactPerf = false }: ExplodedBankCardProps) {
   const rootRef = useRef<THREE.Group>(null);
   const elapsedRef = useRef(0);
   const riskColorTarget = useRef<THREE.Color>(COLOR_BRASS.clone());
@@ -50,13 +52,14 @@ export function ExplodedBankCard({ lowPerf }: ExplodedBankCardProps) {
     prevModeRef.current = transient.stageMode;
     group.visible = true;
 
-    const lerpRate = Math.min(1, delta * 9.0);
+    const vw = window.innerWidth || 1280;
+    const isSnappy = compactPerf || isCoarsePointerDevice() || vw < 768;
+    const lerpRate = Math.min(1, delta * (isSnappy ? 28.0 : 9.0));
 
     if (transient.stageMode === 'story') {
       riskColorTarget.current.copy(COLOR_BRASS);
       riskIntensityRef.current = 0.28;
 
-      const vw = window.innerWidth || 1280;
       const vh = window.innerHeight || 720;
       const isMobile = vw < 768;
       const isShortMobile = isMobile && vh < 720;
@@ -68,9 +71,10 @@ export function ExplodedBankCard({ lowPerf }: ExplodedBankCardProps) {
       const heroEase = heroBlend * heroBlend * (3 - 2 * heroBlend);
 
       const vp = state.viewport.getCurrentViewport(state.camera, [0, 0, 0]);
-      // Place hero card cleanly below mobile hero KPI pills and above bottom scroll cue;
-      // lift exploded beats upward so bottom callout cards never overlap 3D layers.
-      const mobileHeroTargetY = (isShortMobile ? -0.35 : -0.31) * (vp.height * 0.5);
+      // Scale mobile hero vertical center relative to stable stage canvas vs visible vh
+      const visibleFrac = Math.min(1, vh / Math.max(1, state.size.height || vh));
+      const heroScreenY = (isShortMobile ? 0.675 : 0.655) * visibleFrac;
+      const mobileHeroTargetY = (0.5 - heroScreenY) * vp.height;
       const mobileStoryLiftY = (isShortMobile ? 0.16 : 0.12) * (vp.height * 0.5);
 
       const heroX = isMobile ? 0 : (1 - heroEase) * 1.95;
@@ -119,15 +123,13 @@ export function ExplodedBankCard({ lowPerf }: ExplodedBankCardProps) {
       riskIntensityRef.current = 0.62;
     }
 
-    const slotEl = document.getElementById('card-slot');
-    const stageWrap = document.getElementById('persistent-stage-wrapper');
-    if (slotEl) {
-      const rect = slotEl.getBoundingClientRect();
-      const canvasRect = state.gl.domElement.getBoundingClientRect();
-      const cw = canvasRect.width || stageWrap?.clientWidth || window.innerWidth || 1280;
-      const ch = canvasRect.height || stageWrap?.clientHeight || window.innerHeight || 720;
-      const cx = rect.left + rect.width / 2 - canvasRect.left;
-      const cy = rect.top + rect.height / 2 - canvasRect.top;
+    // Read batched snapshot written by coalesced scroll/ResizeObserver (zero DOM reflow inside useFrame)
+    const sr = transient.slotRect;
+    if (sr) {
+      const cw = sr.cw || vw;
+      const ch = sr.ch || window.innerHeight || 720;
+      const cx = sr.left + sr.width * 0.5;
+      const cy = sr.top + sr.height * 0.5;
       const ndcX = (cx / cw) * 2 - 1;
       const ndcY = -((cy / ch) * 2 - 1);
 
@@ -135,8 +137,8 @@ export function ExplodedBankCard({ lowPerf }: ExplodedBankCardProps) {
       const worldX = ndcX * (vp.width / 2);
       const worldY = ndcY * (vp.height / 2);
 
-      const slotWorldW = (rect.width / cw) * vp.width;
-      const slotWorldH = (rect.height / ch) * vp.height;
+      const slotWorldW = (sr.width / cw) * vp.width;
+      const slotWorldH = (sr.height / ch) * vp.height;
       const fitScale = Math.min(
         Math.max(Math.min((slotWorldW * 0.74) / 3.48, (slotWorldH * 0.74) / 2.22), 0.28),
         0.64,
@@ -151,14 +153,6 @@ export function ExplodedBankCard({ lowPerf }: ExplodedBankCardProps) {
       // Exact lock to DOM slot rect avoids any vertical or horizontal drift on scroll
       group.position.set(worldX, worldY + idleFloatY, dockZ);
       group.scale.set(dockScale, dockScale, dockScale);
-
-      if (stageWrap) {
-        const clipTop = Math.max(64, rect.top + 1);
-        const clipRight = Math.max(0, cw - rect.right + 1);
-        const clipBottom = Math.max(0, ch - rect.bottom + 1);
-        const clipLeft = Math.max(0, rect.left + 1);
-        stageWrap.style.clipPath = `inset(${clipTop}px ${clipRight}px ${clipBottom}px ${clipLeft}px round 8px)`;
-      }
 
       const flipY = cardFlipped ? Math.PI : 0;
       const dockRotOffset = (1 - dockEase) * -0.22;
@@ -180,13 +174,23 @@ export function ExplodedBankCard({ lowPerf }: ExplodedBankCardProps) {
     group.rotation.z = THREE.MathUtils.lerp(group.rotation.z, 0, lerpRate);
   });
 
+  const effectiveCompact = lowPerf || compactPerf;
+
   return (
     <group ref={rootRef}>
-      <FrontShellLayer riskColorTarget={riskColorTarget} riskIntensityRef={riskIntensityRef} />
+      <FrontShellLayer
+        riskColorTarget={riskColorTarget}
+        riskIntensityRef={riskIntensityRef}
+        compactPerf={effectiveCompact}
+      />
       <EmvChipLayer riskColorTarget={riskColorTarget} />
-      <NfcCoilLayer />
-      <AiCoreLayer riskColorTarget={riskColorTarget} lowPerf={lowPerf} />
-      <BackplateLayer riskColorTarget={riskColorTarget} riskIntensityRef={riskIntensityRef} />
+      <NfcCoilLayer compactPerf={effectiveCompact} />
+      <AiCoreLayer riskColorTarget={riskColorTarget} lowPerf={effectiveCompact} />
+      <BackplateLayer
+        riskColorTarget={riskColorTarget}
+        riskIntensityRef={riskIntensityRef}
+        compactPerf={effectiveCompact}
+      />
     </group>
   );
 }

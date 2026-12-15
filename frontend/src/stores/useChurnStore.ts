@@ -17,6 +17,17 @@ import {
 
 export type { SavedScenario };
 
+export interface SlotRectSnapshot {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+  width: number;
+  height: number;
+  cw: number;
+  ch: number;
+}
+
 export interface TransientStageRefs {
   stageMode: 'story' | 'hidden' | 'simulator';
   storyProgress: number;
@@ -28,7 +39,7 @@ export interface TransientStageRefs {
   activeLayer: number;
   slotHover: [number, number];
   cardSlotHovered: boolean;
-  stepScroll: ((nowMs: number) => void) | null;
+  slotRect: SlotRectSnapshot | null;
 }
 
 export interface CustomerPersona {
@@ -113,6 +124,7 @@ export interface ChurnStoreState {
 
   bootReady: boolean;
   sceneCompiled: boolean;
+  stageActive: boolean;
   webglFailed: boolean;
   sfxEnabled: boolean;
   cardFlipped: boolean;
@@ -140,6 +152,7 @@ export interface ChurnStoreState {
 
   setBootReady: (ready: boolean) => void;
   setSceneCompiled: (compiled: boolean) => void;
+  setStageActive: (active: boolean) => void;
   setWebglFailed: (failed: boolean) => void;
   toggleSfx: () => void;
   toggleCardFlipped: () => void;
@@ -199,11 +212,12 @@ export const useChurnStore = create<ChurnStoreState>((set, get) => ({
     activeLayer: 0,
     slotHover: [0, 0],
     cardSlotHovered: false,
-    stepScroll: null,
+    slotRect: null,
   },
 
   bootReady: false,
   sceneCompiled: false,
+  stageActive: true,
   webglFailed: false,
   sfxEnabled: loadInitialSfx(),
   cardFlipped: false,
@@ -247,6 +261,7 @@ export const useChurnStore = create<ChurnStoreState>((set, get) => ({
 
   setBootReady: (ready) => set({ bootReady: ready }),
   setSceneCompiled: (compiled) => set({ sceneCompiled: compiled }),
+  setStageActive: (active) => set({ stageActive: active }),
   setWebglFailed: (failed) => set({ webglFailed: failed }),
   toggleSfx: () =>
     set((s) => {

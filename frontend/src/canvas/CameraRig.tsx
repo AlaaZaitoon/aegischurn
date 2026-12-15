@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { isCoarsePointerDevice } from '../lib/deviceProfile';
 import { useChurnStore } from '../stores/useChurnStore';
 
 export function CameraRig() {
@@ -8,13 +9,10 @@ export function CameraRig() {
   const desiredTarget = useRef(new THREE.Vector3(0, 0, 0));
   const currentLookAt = useRef(new THREE.Vector3(0, 0, 0));
 
-  useFrame(() => {
-    useChurnStore.getState().transient.stepScroll?.(performance.now());
-  }, -2);
-
   useFrame((state, delta) => {
     const { transient } = useChurnStore.getState();
-    const rate = Math.min(1, delta * 7.0);
+    const isSnappy = isCoarsePointerDevice() || window.innerWidth < 768;
+    const rate = Math.min(1, delta * (isSnappy ? 26.0 : 7.0));
 
     if (transient.stageMode === 'simulator') {
       // Lock camera deterministically on simulator entry so slot projection math never drifts

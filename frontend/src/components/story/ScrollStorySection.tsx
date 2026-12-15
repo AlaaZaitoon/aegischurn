@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ArrowDown } from 'lucide-react';
 import { DATASET_UI_META } from '../../config/datasets';
+import { isCoarsePointerDevice } from '../../lib/deviceProfile';
 import { playSwitch } from '../../lib/sfx';
 import { useChurnStore } from '../../stores/useChurnStore';
 import { BlurText } from '../motion/BlurText';
@@ -44,6 +45,7 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
 
       const transient = useChurnStore.getState().transient;
       const isCompact = window.innerWidth < 768;
+      const isTouchResponsive = isCompact || isCoarsePointerDevice();
       const trackDistance = isCompact ? 2600 : 4000;
 
       // Keep camera centered at scroll=0 while ExplodedBankCard shifts cleanly into its desktop/mobile Hero slot
@@ -74,7 +76,7 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
         scrollTrigger: {
           trigger: stageRef.current,
           pin: true,
-          scrub: 0.75,
+          scrub: isTouchResponsive ? 0.08 : 0.75,
           start: 'top top',
           end: `+=${trackDistance}`,
           anticipatePin: 1,
@@ -241,7 +243,7 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
 
   return (
     <section id="story" ref={sectionRef} className="relative z-20">
-      <div ref={stageRef} className="relative h-[100dvh] min-h-[600px] w-full overflow-hidden">
+      <div ref={stageRef} className="relative h-[100svh] min-h-[580px] w-full overflow-hidden md:h-[100dvh] md:min-h-[600px]">
         {/* Hero Arrival Overlay (0% -> 14%) */}
         <div
           ref={heroRef}
@@ -273,7 +275,7 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
               <div className="vault-glass glare-hover-surface relative overflow-hidden rounded-full px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[var(--metal-brass)]">
                 {championAuc.toFixed(4)} Champion AUC
               </div>
-              <div className="vault-glass glare-hover-surface relative overflow-hidden rounded-full px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[var(--ink-secondary)]">
+              <div className="vault-glass glare-hover-surface relative flex h-[28px] w-[228px] sm:h-[30px] sm:w-[244px] items-center justify-center overflow-hidden rounded-full px-2.5 sm:px-3.5 text-[var(--ink-secondary)]">
                 <RotatingText key={`rot-${activeDatasetId}`} texts={dsMeta.heroRotatingFacts} />
               </div>
             </div>

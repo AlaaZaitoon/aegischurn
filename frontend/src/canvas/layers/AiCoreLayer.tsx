@@ -61,20 +61,32 @@ export function AiCoreLayer({ riskColorTarget, lowPerf }: AiCoreLayerProps) {
 
   return (
     <group ref={groupRef}>
-      {/* Central glassmorphic prism */}
+      {/* Central glassmorphic prism: single-pass physical glass on mobile (zero extra FBO scene renders) */}
       <mesh ref={crystalRef} rotation={[0.4, 0.6, 0]}>
         <octahedronGeometry args={[0.38, 0]} />
-        <MeshTransmissionMaterial
-          backside
-          samples={lowPerf ? 3 : 6}
-          resolution={lowPerf ? 128 : 256}
-          transmission={0.92}
-          thickness={0.45}
-          ior={1.48}
-          chromaticAberration={0.04}
-          roughness={0.08}
-          color="#F2F0EC"
-        />
+        {lowPerf ? (
+          <meshPhysicalMaterial
+            color="#DFC498"
+            transparent
+            opacity={0.46}
+            metalness={0.18}
+            roughness={0.12}
+            ior={1.48}
+            reflectivity={0.9}
+          />
+        ) : (
+          <MeshTransmissionMaterial
+            backside
+            samples={6}
+            resolution={256}
+            transmission={0.92}
+            thickness={0.45}
+            ior={1.48}
+            chromaticAberration={0.04}
+            roughness={0.08}
+            color="#F2F0EC"
+          />
+        )}
       </mesh>
 
       {/* Inner illuminated ML nucleus */}

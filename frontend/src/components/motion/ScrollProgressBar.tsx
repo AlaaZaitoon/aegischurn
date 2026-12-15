@@ -4,20 +4,40 @@ export function ScrollProgressBar() {
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const update = () => {
+    let maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    let rafId = 0;
+
+    const recalcBounds = () => {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      paint();
+    };
+
+    const paint = () => {
+      rafId = 0;
       const el = barRef.current;
       if (!el) return;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const pct = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
       el.style.transform = `scaleX(${pct.toFixed(4)})`;
     };
 
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(paint);
+      }
+    };
+
+    const ro =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(recalcBounds) : null;
+    ro?.observe(document.documentElement);
+
+    paint();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', recalcBounds, { passive: true });
     return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      if (rafId) cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', recalcBounds);
     };
   }, []);
 

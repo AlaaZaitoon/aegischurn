@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { isCoarsePointerDevice } from '../../lib/deviceProfile';
 
 interface ClickPulse {
   x: number;
@@ -15,14 +16,16 @@ export function InteractiveDotGrid() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const gap = 42;
+    const isTouchMobile = isCoarsePointerDevice() || window.innerWidth < 768;
+    const dpr = Math.min(window.devicePixelRatio || 1, isTouchMobile ? 1.15 : 1.5);
+    const gap = isTouchMobile ? 52 : 42;
     const influenceRadius = 140;
     const pulseDuration = 560;
     const maxPulseRadius = 210;
 
     let width = window.innerWidth;
     let height = window.innerHeight;
+    let sizedWidth = 0;
     let pointerX = -9999;
     let pointerY = -9999;
     let activeUntil = 0;
@@ -30,8 +33,12 @@ export function InteractiveDotGrid() {
     let pulses: ClickPulse[] = [];
 
     const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      if (isTouchMobile && sizedWidth > 0 && Math.abs(nextW - sizedWidth) < 8) return;
+      sizedWidth = nextW;
+      width = nextW;
+      height = nextH;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -120,6 +127,12 @@ export function InteractiveDotGrid() {
 
     resize();
     window.addEventListener('resize', resize, { passive: true });
+    if (isTouchMobile) {
+      return () => {
+        window.removeEventListener('resize', resize);
+      };
+    }
+
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown, { passive: true });
     window.addEventListener('pointerleave', onLeave, { passive: true });
