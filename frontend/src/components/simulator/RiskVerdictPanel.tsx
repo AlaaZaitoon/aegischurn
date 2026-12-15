@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Bookmark, Check, Link2, Pin, Printer, RotateCcw, RotateCw } from 'lucide-react';
 import { CssCardFallback } from '../../canvas/CssCardFallback';
+import { SimulatorSlotCardCanvas } from '../../canvas/SimulatorSlotCardCanvas';
+import { isCoarsePointerDevice } from '../../lib/deviceProfile';
 import { playFlipWhoosh, playGlassChime, playPopDetent } from '../../lib/sfx';
 import { serializeStateToUrl } from '../../lib/urlState';
 import { useChurnStore } from '../../stores/useChurnStore';
 import { isCreditCustomer } from '../../types/api';
+import { WebGLErrorBoundary } from '../common/WebGLErrorBoundary';
 import { MechanicalCounter } from '../motion/MechanicalCounter';
 import { SloshGauge } from '../motion/SloshGauge';
 import { SplitFlapText } from '../motion/SplitFlapText';
@@ -22,6 +25,17 @@ const RISK_META = {
 export function RiskVerdictPanel() {
   const [copied, setCopied] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [useInlineMobileSlot, setUseInlineMobileSlot] = useState(
+    () => isCoarsePointerDevice() || (typeof window !== 'undefined' && window.innerWidth < 768),
+  );
+
+  useEffect(() => {
+    const syncSlotMode = () => {
+      setUseInlineMobileSlot(isCoarsePointerDevice() || window.innerWidth < 768);
+    };
+    window.addEventListener('resize', syncSlotMode, { passive: true });
+    return () => window.removeEventListener('resize', syncSlotMode);
+  }, []);
 
   const webglFailed = useChurnStore((s) => s.webglFailed);
   const cardFlipped = useChurnStore((s) => s.cardFlipped);
@@ -114,9 +128,17 @@ export function RiskVerdictPanel() {
           onPointerUp={() => {
             useChurnStore.getState().transient.slotHover = [0, 0];
           }}
-          className="relative mt-3 flex h-[230px] sm:h-[270px] w-full touch-pan-y items-center justify-center rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[#0E0E10]"
+          className="relative mt-3 flex h-[230px] sm:h-[270px] w-full touch-pan-y items-center justify-center overflow-hidden rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[#0E0E10]"
         >
-          {webglFailed && <CssCardFallback />}
+          {webglFailed ? (
+            <CssCardFallback />
+          ) : (
+            useInlineMobileSlot && (
+              <WebGLErrorBoundary fallback={<CssCardFallback />}>
+                <SimulatorSlotCardCanvas />
+              </WebGLErrorBoundary>
+            )
+          )}
         </div>
         <p className="mt-1.5 text-center text-[11px] font-mono-tabular text-[var(--ink-muted)]">
           Move or drag card to tilt · Tap Flip for 8 models

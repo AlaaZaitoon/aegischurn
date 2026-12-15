@@ -42,15 +42,15 @@ export function FrontShellLayer({
 
   const surfaceCanvas = useMemo(() => {
     const c = document.createElement('canvas');
-    c.width = compactPerf ? 768 : 1024;
-    c.height = compactPerf ? 480 : 640;
+    c.width = 1024;
+    c.height = 640;
     return c;
-  }, [compactPerf]);
+  }, []);
 
   const frontTexture = useMemo(() => {
     const tex = new THREE.CanvasTexture(surfaceCanvas);
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = compactPerf ? 2 : 8;
+    tex.anisotropy = compactPerf ? 4 : 8;
     return tex;
   }, [surfaceCanvas, compactPerf]);
 
@@ -74,8 +74,8 @@ export function FrontShellLayer({
     elapsedRef.current += delta;
     const t = useChurnStore.getState().transient;
     const ex = t.explodeFactor;
-    // Balanced staggered lift keeping Layer 1 safely inside viewport below TopUtilityBar
-    g.position.set(-ex * 0.36, ex * 0.84, 0.015 + ex * 1.04);
+    // Diagonal stepped fan keeps EMV chip, NFC coil, and AI core visible even on narrow mobile viewports
+    g.position.set(-ex * 0.44, ex * 0.9, 0.015 + ex * 1.08);
 
     rimMaterial.uniforms.uTime.value = elapsedRef.current;
     rimMaterial.uniforms.uRiskColor.value.lerp(riskColorTarget.current, 0.12);
@@ -87,7 +87,7 @@ export function FrontShellLayer({
     <group ref={groupRef}>
       <mesh geometry={plateGeo}>
         {compactPerf ? (
-          <meshStandardMaterial color="#121215" metalness={0.82} roughness={0.28} />
+          <meshStandardMaterial color="#19191E" metalness={0.68} roughness={0.3} />
         ) : (
           <meshPhysicalMaterial
             color="#121215"

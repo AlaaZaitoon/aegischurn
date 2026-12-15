@@ -117,7 +117,8 @@ export function App() {
       const cw = cachedWrap?.clientWidth || vw;
       const ch = cachedWrap?.clientHeight || vh;
 
-      if (cachedSlot) {
+      // Mobile renders an inline composited canvas inside #card-slot so touch scroll never jitters.
+      if (!touchMobile && cachedSlot) {
         const sRect = cachedSlot.getBoundingClientRect();
         if (sRect.top < ch - 12 && sRect.bottom > 68 && sRect.width > 0 && sRect.height > 0) {
           transient.stageMode = 'simulator';

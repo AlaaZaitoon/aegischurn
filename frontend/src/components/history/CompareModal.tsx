@@ -43,11 +43,11 @@ const EU_COMPARE_ROWS: CompareRowSpec<CustomerInput>[] = [
   },
   {
     key: 'NumOfProducts',
-    label: 'Products Held',
+    label: 'Products',
     numeric: (v) => Number(v),
     formatDiff: (d) => `${Math.round(d)} prod spread`,
   },
-  { key: 'IsActiveMember', label: 'Active Member', format: (v) => (v === 1 ? 'Yes' : 'No') },
+  { key: 'IsActiveMember', label: 'Active', format: (v) => (v === 1 ? 'Yes' : 'No') },
   { key: 'HasCrCard', label: 'Credit Card', format: (v) => (v === 1 ? 'Yes' : 'No') },
   {
     key: 'Balance',
@@ -96,41 +96,41 @@ const CREDIT_COMPARE_ROWS: CompareRowSpec<CreditCardCustomerInput>[] = [
   },
   {
     key: 'Total_Trans_Amt',
-    label: 'Annual Spend (12m)',
+    label: 'Annual Spend',
     format: (v) => `$${Math.round(Number(v)).toLocaleString('en-US')}`,
     numeric: (v) => Number(v),
     formatDiff: (d) => `$${Math.round(d).toLocaleString('en-US')} spread`,
   },
   {
     key: 'Total_Trans_Ct',
-    label: 'Annual Swipes',
+    label: 'Swipes (12m)',
     format: (v) => `${v} tx`,
     numeric: (v) => Number(v),
     formatDiff: (d) => `${Math.round(d)} tx spread`,
   },
   {
     key: 'Total_Revolving_Bal',
-    label: 'Revolving Balance',
+    label: 'Revolving Bal',
     format: (v) => `$${Math.round(Number(v)).toLocaleString('en-US')}`,
     numeric: (v) => Number(v),
     formatDiff: (d) => `$${Math.round(d).toLocaleString('en-US')} spread`,
   },
   {
     key: 'Months_Inactive_12_mon',
-    label: 'Inactive Months',
+    label: 'Inactive Mo',
     format: (v) => `${v} mo`,
     numeric: (v) => Number(v),
     formatDiff: (d) => `${Math.round(d)} mo spread`,
   },
   {
     key: 'Contacts_Count_12_mon',
-    label: 'Support Contacts',
+    label: 'Contacts',
     numeric: (v) => Number(v),
     formatDiff: (d) => `${Math.round(d)} calls spread`,
   },
   {
     key: 'Total_Relationship_Count',
-    label: 'Products Held',
+    label: 'Products',
     numeric: (v) => Number(v),
     formatDiff: (d) => `${Math.round(d)} prod spread`,
   },
@@ -362,18 +362,18 @@ export function CompareModal({ items, onClose, onLoadCustomer }: CompareModalPro
                 data-lenis-prevent
                 className="mt-1 sm:mt-4 overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line-subtle)]"
               >
-                <table className="w-full min-w-[540px] text-left text-xs font-mono-tabular">
+                <table className="w-full min-w-[360px] sm:min-w-[540px] text-left text-xs font-mono-tabular">
                   <thead className="sticky top-0 z-20 bg-[#1A1A1D] text-[11px] uppercase text-[var(--ink-secondary)]">
                     <tr>
-                      <th className="sticky left-0 z-30 bg-[#1A1A1D] px-3 py-2.5 shadow-[2px_0_8px_rgba(0,0,0,0.45)]">
+                      <th className="sticky left-0 z-30 w-[114px] min-w-[114px] max-w-[114px] sm:w-auto sm:min-w-[156px] sm:max-w-none bg-[#1A1A1D] px-2.5 sm:px-3 py-2.5 shadow-[2px_0_8px_rgba(0,0,0,0.45)]">
                         Attribute
                       </th>
                       {list.map((item, idx) => (
-                        <th key={item.id} className="whitespace-nowrap px-3 py-2.5">
+                        <th key={item.id} className="whitespace-nowrap px-2.5 sm:px-3 py-2.5">
                           Acct {String.fromCharCode(65 + idx)}
                         </th>
                       ))}
-                      <th className="px-3 py-2.5 text-right">Status</th>
+                      <th className="px-2.5 sm:px-3 py-2.5 text-right">Status</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--line-subtle)]">
@@ -395,19 +395,20 @@ export function CompareModal({ items, onClose, onLoadCustomer }: CompareModalPro
                           className={differed ? 'bg-[var(--brass-glow)]' : 'bg-[var(--bg-void)]'}
                         >
                           <td
-                            className={`sticky left-0 z-10 whitespace-nowrap px-3 py-2.5 text-[var(--ink-secondary)] shadow-[2px_0_8px_rgba(0,0,0,0.35)] ${stickyBg}`}
+                            className={`sticky left-0 z-10 w-[114px] min-w-[114px] max-w-[114px] sm:w-auto sm:max-w-none truncate sm:whitespace-nowrap px-2.5 sm:px-3 py-2.5 text-[var(--ink-secondary)] shadow-[2px_0_8px_rgba(0,0,0,0.35)] ${stickyBg}`}
+                            title={row.label}
                           >
                             {row.label}
                           </td>
                           {formatted.map((cellText, colIdx) => (
                             <td
                               key={`${row.key}-${colIdx}`}
-                              className="whitespace-nowrap px-3 py-2.5 font-semibold text-[var(--ink-primary)]"
+                              className="whitespace-nowrap px-2.5 sm:px-3 py-2.5 font-semibold text-[var(--ink-primary)]"
                             >
                               {cellText}
                             </td>
                           ))}
-                          <td className="px-3 py-2 text-right">
+                          <td className="px-2.5 sm:px-3 py-2 text-right">
                             {differed ? (
                               <BrassTooltip content={row.diffNote}>
                                 <span className="inline-flex min-h-[28px] cursor-help items-center rounded bg-[var(--metal-brass)] px-2 py-0.5 text-[11px] font-bold text-[#0B0B0C]">

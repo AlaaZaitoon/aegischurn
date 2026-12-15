@@ -11,8 +11,8 @@ export function CameraRig() {
 
   useFrame((state, delta) => {
     const { transient } = useChurnStore.getState();
-    const isSnappy = isCoarsePointerDevice() || window.innerWidth < 768;
-    const rate = Math.min(1, delta * (isSnappy ? 26.0 : 7.0));
+    const isMobile = isCoarsePointerDevice() || window.innerWidth < 768;
+    const rate = Math.min(1, delta * (isMobile ? 16.0 : 7.0));
 
     if (transient.stageMode === 'simulator') {
       // Lock camera deterministically on simulator entry so slot projection math never drifts

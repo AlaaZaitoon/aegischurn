@@ -43,15 +43,15 @@ export function BackplateLayer({
 
   const backCanvas = useMemo(() => {
     const c = document.createElement('canvas');
-    c.width = compactPerf ? 768 : 1024;
-    c.height = compactPerf ? 480 : 640;
+    c.width = 1024;
+    c.height = 640;
     return c;
-  }, [compactPerf]);
+  }, []);
 
   const backTexture = useMemo(() => {
     const tex = new THREE.CanvasTexture(backCanvas);
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = compactPerf ? 2 : 8;
+    tex.anisotropy = compactPerf ? 4 : 8;
     return tex;
   }, [backCanvas, compactPerf]);
 
@@ -76,7 +76,7 @@ export function BackplateLayer({
     elapsedRef.current += delta;
     const t = useChurnStore.getState().transient;
     const ex = t.explodeFactor;
-    g.position.set(ex * 0.36, -ex * 0.78, -0.015 - ex * 1.04);
+    g.position.set(ex * 0.44, -ex * 0.86, -0.015 - ex * 1.08);
 
     holoMat.uniforms.uTime.value = elapsedRef.current;
     holoMat.uniforms.uRiskColor.value.lerp(riskColorTarget.current, 0.1);
@@ -91,7 +91,13 @@ export function BackplateLayer({
   return (
     <group ref={groupRef}>
       <mesh geometry={chassisGeo}>
-        <meshStandardMaterial color="#18181C" metalness={0.88} roughness={0.28} />
+        <meshStandardMaterial
+          color="#2D2D35"
+          emissive="#191715"
+          emissiveIntensity={0.4}
+          metalness={0.6}
+          roughness={0.34}
+        />
       </mesh>
       <mesh geometry={rimGeo} material={rimMaterial} />
       {/* Back face rotated PI around Y so it reads cleanly when flipped */}

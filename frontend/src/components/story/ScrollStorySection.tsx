@@ -48,10 +48,10 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
       const isTouchResponsive = isCompact || isCoarsePointerDevice();
       const trackDistance = isCompact ? 2600 : 4000;
 
-      // Keep camera centered at scroll=0 while ExplodedBankCard shifts cleanly into its desktop/mobile Hero slot
+      // Keep camera centered at scroll=0 while ExplodedBankCard scales heroically in mobile/desktop viewport
       const initCamX = 0;
       const initCamY = 0;
-      const initCamZ = isCompact ? 8.4 : 7.25;
+      const initCamZ = isCompact ? 6.8 : 7.25;
 
       transient.camPos = [initCamX, initCamY, initCamZ];
       transient.camTarget = [0, 0, 0];
@@ -76,7 +76,7 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
         scrollTrigger: {
           trigger: stageRef.current,
           pin: true,
-          scrub: isTouchResponsive ? 0.08 : 0.75,
+          scrub: isTouchResponsive ? 0.16 : 0.75,
           start: 'top top',
           end: `+=${trackDistance}`,
           anticipatePin: 1,
@@ -104,26 +104,24 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
         },
       });
 
-      // Set initial callout DOM states hidden
+      // Set initial callout DOM states hidden with subtle recessed depth scale
       calloutRefs.current.forEach((el) => {
-        if (el) gsap.set(el, { opacity: 0, y: 24 });
+        if (el) gsap.set(el, { opacity: 0, y: 28, scale: 0.96 });
       });
 
-      const panScale = isCompact ? 0.2 : 1;
-
-      // Beat 0 -> 0.15: Hero exits & card tilts open along +X 3/4 gallery angle (never crossing center head-on)
+      // Beat 0 -> 0.15: Hero exits & card tilts open along true 3/4 oblique showcase corridor
       tl.to(
         rig,
         {
           explode: 0.28,
-          cx: 3.1 * panScale,
-          cy: isCompact ? 0.2 : 0.55,
-          cz: isCompact ? 8.1 : 6.5,
-          tx: -0.2 * panScale,
-          ty: 0.18,
+          cx: isCompact ? 1.85 : 3.1,
+          cy: isCompact ? 0.45 : 0.55,
+          cz: isCompact ? 7.5 : 6.5,
+          tx: isCompact ? -0.05 : -0.2,
+          ty: isCompact ? -0.22 : 0.18,
           tz: 0,
-          rx: 0.06,
-          ry: -0.38,
+          rx: isCompact ? 0.1 : 0.06,
+          ry: isCompact ? -0.44 : -0.38,
           rz: 0.01,
           duration: 15,
         },
@@ -136,106 +134,106 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
         tl.to(cueRef.current, { opacity: 0, duration: 7 }, 0);
       }
 
-      // Beat 0.15 -> 0.35 (Callout 1 Left): Full 5-layer staggered explosion
+      // Beat 0.15 -> 0.35 (Callout 1): Full 5-layer isometric stepped fan
       tl.to(
         rig,
         {
           explode: 1.0,
-          cx: 4.15 * panScale,
-          cy: isCompact ? 0.22 : 0.75,
-          cz: isCompact ? 8.6 : 6.25,
-          tx: -0.52 * panScale,
-          ty: isCompact ? -0.15 : 0.22,
+          cx: isCompact ? 2.55 : 4.15,
+          cy: isCompact ? 0.72 : 0.75,
+          cz: isCompact ? 7.95 : 6.25,
+          tx: isCompact ? 0.0 : -0.52,
+          ty: isCompact ? -0.28 : 0.22,
           tz: 0,
-          rx: 0.05,
-          ry: -0.46,
+          rx: isCompact ? 0.14 : 0.05,
+          ry: isCompact ? -0.56 : -0.46,
           rz: 0,
           duration: 20,
         },
         15,
       );
       if (calloutRefs.current[0]) {
-        tl.to(calloutRefs.current[0], { opacity: 1, y: 0, duration: 4 }, 11);
-        tl.to(calloutRefs.current[0], { opacity: 0, y: -14, duration: 4 }, 30);
+        tl.to(calloutRefs.current[0], { opacity: 1, y: 0, scale: 1, duration: 4.5, ease: 'power2.out' }, 11);
+        tl.to(calloutRefs.current[0], { opacity: 0, y: -16, scale: 0.98, duration: 4 }, 30);
       }
 
-      // Beat 0.35 -> 0.55 (Callout 2 Right): Layer 2 Brass EMV Chip, shift stack left (tx=+0.45) away from right callout
+      // Beat 0.35 -> 0.55 (Callout 2): Layer 2 Brass EMV Chip & conductive traces
       tl.to(
         rig,
         {
           explode: 1.0,
-          cx: 3.55 * panScale,
-          cy: isCompact ? 0.18 : 0.45,
-          cz: isCompact ? 8.35 : 5.35,
-          tx: 0.42 * panScale,
-          ty: isCompact ? -0.1 : 0.28,
+          cx: isCompact ? 2.35 : 3.55,
+          cy: isCompact ? 0.58 : 0.45,
+          cz: isCompact ? 7.75 : 5.35,
+          tx: isCompact ? 0.08 : 0.76,
+          ty: isCompact ? -0.24 : 0.28,
           tz: 0.42,
-          rx: 0.04,
-          ry: -0.36,
+          rx: isCompact ? 0.12 : 0.04,
+          ry: isCompact ? -0.52 : -0.36,
           rz: 0,
           duration: 20,
         },
         35,
       );
       if (calloutRefs.current[1]) {
-        tl.to(calloutRefs.current[1], { opacity: 1, y: 0, duration: 4 }, 32);
-        tl.to(calloutRefs.current[1], { opacity: 0, y: -14, duration: 4 }, 48);
+        tl.to(calloutRefs.current[1], { opacity: 1, y: 0, scale: 1, duration: 4.5, ease: 'power2.out' }, 32);
+        tl.to(calloutRefs.current[1], { opacity: 0, y: -16, scale: 0.98, duration: 4 }, 48);
       }
 
-      // Beat 0.55 -> 0.75 (Callout 3 Left): Layer 3 Copper NFC Coil & 4 Product Nodes, shift stack right (tx=-0.45)
+      // Beat 0.55 -> 0.75 (Callout 3): Layer 3 Copper NFC Coil & 4 Product Nodes
       tl.to(
         rig,
         {
           explode: 1.0,
-          cx: 3.45 * panScale,
-          cy: isCompact ? 0.1 : -0.05,
-          cz: isCompact ? 8.3 : 5.15,
-          tx: -0.42 * panScale,
-          ty: isCompact ? -0.12 : 0.15,
+          cx: isCompact ? 2.45 : 3.45,
+          cy: isCompact ? 0.48 : -0.05,
+          cz: isCompact ? 7.65 : 5.15,
+          tx: isCompact ? 0.02 : -0.42,
+          ty: isCompact ? -0.26 : 0.15,
           tz: 0,
-          rx: 0.03,
-          ry: -0.44,
+          rx: isCompact ? 0.14 : 0.03,
+          ry: isCompact ? -0.6 : -0.44,
           rz: 0,
           duration: 20,
         },
         55,
       );
       if (calloutRefs.current[2]) {
-        tl.to(calloutRefs.current[2], { opacity: 1, y: 0, duration: 4 }, 50);
-        tl.to(calloutRefs.current[2], { opacity: 0, y: -14, duration: 4 }, 71);
+        tl.to(calloutRefs.current[2], { opacity: 1, y: 0, scale: 1, duration: 4.5, ease: 'power2.out' }, 50);
+        tl.to(calloutRefs.current[2], { opacity: 0, y: -16, scale: 0.98, duration: 4 }, 71);
       }
 
-      // Beat 0.75 -> 0.90 (Callout 4 Right): Layer 4 Glass AI Prism & 8 Orbital Cubes, clear right view below TopBar
+      // Beat 0.75 -> 0.90 (Callout 4): Layer 4 AI Core Prism & 8 Orbital Cubes
       tl.to(
         rig,
         {
           explode: 1.0,
-          cx: 3.4 * panScale,
-          cy: isCompact ? 0.05 : -0.32,
-          cz: isCompact ? 8.2 : 4.85,
-          tx: 0.48 * panScale,
-          ty: isCompact ? -0.15 : 0.02,
+          cx: isCompact ? 2.25 : 3.4,
+          cy: isCompact ? 0.4 : -0.32,
+          cz: isCompact ? 7.55 : 4.85,
+          tx: isCompact ? 0.05 : 0.78,
+          ty: isCompact ? -0.25 : 0.02,
           tz: -0.48,
-          rx: 0.04,
-          ry: -0.5,
+          rx: isCompact ? 0.11 : 0.04,
+          ry: isCompact ? -0.58 : -0.5,
           rz: 0,
           duration: 15,
         },
         75,
       );
       if (calloutRefs.current[3]) {
-        tl.to(calloutRefs.current[3], { opacity: 1, y: 0, duration: 4 }, 73);
-        tl.to(calloutRefs.current[3], { opacity: 0, y: -14, duration: 4 }, 86);
+        tl.to(calloutRefs.current[3], { opacity: 1, y: 0, scale: 1, duration: 4.5, ease: 'power2.out' }, 73);
+        tl.to(calloutRefs.current[3], { opacity: 0, y: -16, scale: 0.98, duration: 4 }, 86);
       }
 
-      // Beat 0.90 -> 1.00 (Callout 5 Bottom): Snap Reassembly cleanly before entering Regions
+      // Beat 0.90 -> 1.00 (Callout 5): Crisp Reassembly before exiting #story
       tl.to(
         rig,
-        { explode: 0, cx: 0, cy: 0, cz: isCompact ? 8.4 : 5.9, tx: 0, ty: 0, tz: 0, rx: -0.05, ry: 0.16, rz: 0, duration: 10 },
+        { explode: 0, cx: 0, cy: 0, cz: isCompact ? 6.9 : 5.9, tx: 0, ty: 0, tz: 0, rx: -0.05, ry: 0.16, rz: 0, duration: 10 },
         90,
       );
       if (calloutRefs.current[4]) {
-        tl.to(calloutRefs.current[4], { opacity: 1, y: 0, duration: 4 }, 88);
+        tl.to(calloutRefs.current[4], { opacity: 1, y: 0, scale: 1, duration: 4.5, ease: 'power2.out' }, 88);
       }
     },
     { scope: sectionRef },
@@ -308,13 +306,21 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
               ref={(el) => {
                 calloutRefs.current[idx] = el;
               }}
-              className={`vault-glass glare-hover-surface pointer-events-auto absolute z-20 overflow-hidden p-3.5 sm:p-5 ${posClass}`}
+              className={`vault-glass glare-hover-surface pointer-events-auto absolute z-20 overflow-hidden p-4 sm:p-5 ${posClass}`}
+              style={{ boxShadow: 'inset 3px 0 0 0 #C8A46E, var(--specular-top)' }}
             >
-              <span className="eyebrow-tag text-[11px] text-[var(--metal-brass)]">{callout.layer}</span>
-              <h2 className="mt-1 font-display text-lg sm:text-xl font-bold text-[var(--ink-primary)]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="eyebrow-tag text-[11px] font-semibold text-[var(--metal-brass)]">
+                  {callout.layer}
+                </span>
+                <span className="shrink-0 whitespace-nowrap rounded-full border border-[var(--metal-brass)]/45 bg-[var(--bg-plate)] px-2.5 py-0.5 font-mono-tabular text-[11px] font-semibold text-[var(--metal-champagne)]">
+                  0{idx + 1} / 05
+                </span>
+              </div>
+              <h2 className="mt-2 font-display text-[19px] leading-snug sm:text-xl font-bold text-[var(--ink-primary)]">
                 {callout.title}
               </h2>
-              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[var(--ink-secondary)]">
+              <p className="mt-1.5 text-[13.5px] leading-relaxed sm:text-sm text-[var(--ink-primary)]/85">
                 {callout.body}
               </p>
               {callout.id === 'callout-5' && (

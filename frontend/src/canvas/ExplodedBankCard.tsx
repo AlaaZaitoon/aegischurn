@@ -54,7 +54,7 @@ export function ExplodedBankCard({ lowPerf, compactPerf = false }: ExplodedBankC
 
     const vw = window.innerWidth || 1280;
     const isSnappy = compactPerf || isCoarsePointerDevice() || vw < 768;
-    const lerpRate = Math.min(1, delta * (isSnappy ? 28.0 : 9.0));
+    const lerpRate = Math.min(1, delta * (isSnappy ? 16.0 : 9.0));
 
     if (transient.stageMode === 'story') {
       riskColorTarget.current.copy(COLOR_BRASS);
@@ -64,18 +64,19 @@ export function ExplodedBankCard({ lowPerf, compactPerf = false }: ExplodedBankC
       const isMobile = vw < 768;
       const isShortMobile = isMobile && vh < 720;
       const exit = transient.storyExit;
-      const baseScale = isShortMobile ? 0.36 : vw < 500 ? 0.43 : isMobile ? 0.48 : 0.86;
-      const storyScale = baseScale * (1 - exit * 0.34);
-
       const heroBlend = Math.min(1, transient.storyProgress / 0.13);
       const heroEase = heroBlend * heroBlend * (3 - 2 * heroBlend);
 
+      const heroBaseScale = isShortMobile ? 0.48 : vw < 500 ? 0.54 : isMobile ? 0.56 : 0.86;
+      const explodeTaper = isMobile ? 1 - 0.14 * heroEase : 1;
+      const storyScale = heroBaseScale * explodeTaper * (1 - exit * 0.34);
+
       const vp = state.viewport.getCurrentViewport(state.camera, [0, 0, 0]);
-      // Scale mobile hero vertical center relative to stable stage canvas vs visible vh
+      // Center Hero card generously below KPI chips (~290px) and well above scroll cue
       const visibleFrac = Math.min(1, vh / Math.max(1, state.size.height || vh));
-      const heroScreenY = (isShortMobile ? 0.675 : 0.655) * visibleFrac;
+      const heroScreenY = (isShortMobile ? 0.675 : 0.645) * visibleFrac;
       const mobileHeroTargetY = (0.5 - heroScreenY) * vp.height;
-      const mobileStoryLiftY = (isShortMobile ? 0.16 : 0.12) * (vp.height * 0.5);
+      const mobileStoryLiftY = (isShortMobile ? 0.19 : 0.17) * (vp.height * 0.5);
 
       const heroX = isMobile ? 0 : (1 - heroEase) * 1.95;
       const exitShiftX = isMobile ? 0 : exit * 1.15;
@@ -140,8 +141,8 @@ export function ExplodedBankCard({ lowPerf, compactPerf = false }: ExplodedBankC
       const slotWorldW = (sr.width / cw) * vp.width;
       const slotWorldH = (sr.height / ch) * vp.height;
       const fitScale = Math.min(
-        Math.max(Math.min((slotWorldW * 0.74) / 3.48, (slotWorldH * 0.74) / 2.22), 0.28),
-        0.64,
+        Math.max(Math.min((slotWorldW * 0.86) / 3.48, (slotWorldH * 0.86) / 2.22), 0.32),
+        0.74,
       );
       const dockScale = fitScale * (0.86 + 0.14 * dockEase);
       const dockZ = (1 - dockEase) * -0.45;

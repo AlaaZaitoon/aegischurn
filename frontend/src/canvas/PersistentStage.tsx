@@ -99,7 +99,7 @@ export function PersistentStage() {
     >
       <Canvas
         frameloop={stageActive ? 'always' : 'demand'}
-        dpr={isMobilePerf ? [1, 1.15] : lowPerf ? [1, 1.05] : [1, 1.5]}
+        dpr={isMobilePerf ? [1, 1.75] : lowPerf ? [1, 1.05] : [1, 1.5]}
         camera={{ position: [0, 0, 6.2], fov: 40, near: 0.1, far: 45 }}
         gl={{
           antialias: !useComposer,
@@ -109,42 +109,44 @@ export function PersistentStage() {
         }}
         style={{ width: '100%', height: '100%', pointerEvents: 'none' }}
       >
-        <ambientLight intensity={0.38} color="#F2F0EC" />
-        <directionalLight position={[4, 5, 6]} intensity={1.1} color="#FFF8EE" />
-        <directionalLight position={[-4, -2, 3]} intensity={0.45} color="#C8A46E" />
+        <ambientLight intensity={0.68} color="#F2F0EC" />
+        <directionalLight position={[4, 5, 6]} intensity={1.35} color="#FFF8EE" />
+        <directionalLight position={[-4, 1.5, 4]} intensity={0.75} color="#DFC498" />
+        <pointLight position={[0.4, 0.2, 2.8]} intensity={2.2} distance={10} color="#F2E2C4" />
+        <pointLight position={[2.2, -1.2, -2.4]} intensity={1.8} distance={9} color="#C8A46E" />
 
         {/* 100% offline procedural studio lighting via Lightformer panels (baked once) */}
-        <Environment frames={1} resolution={isMobilePerf || lowPerf ? 64 : 256}>
+        <Environment frames={1} resolution={isMobilePerf ? 128 : lowPerf ? 96 : 256}>
           <Lightformer
             form="rect"
-            intensity={2.4}
+            intensity={2.8}
             color="#F2F0EC"
-            scale={[10, 3, 1]}
+            scale={[10, 4, 1]}
             position={[0, 5, 3]}
             rotation={[Math.PI / 3, 0, 0]}
           />
           <Lightformer
             form="rect"
-            intensity={2.2}
+            intensity={2.6}
             color="#C8A46E"
-            scale={[5, 2.5, 1]}
+            scale={[6, 3, 1]}
             position={[-5, 1.5, 2]}
             rotation={[0, Math.PI / 2, 0]}
           />
           <Lightformer
             form="rect"
-            intensity={1.3}
-            color="#9A9891"
+            intensity={1.9}
+            color="#DFC498"
             scale={[6, 4, 1]}
-            position={[5, -1, 1]}
+            position={[5, -0.5, 2.5]}
             rotation={[0, -Math.PI / 2, 0]}
           />
           <Lightformer
             form="ring"
-            intensity={0.9}
+            intensity={1.3}
             color="#DFC498"
-            scale={[4, 4, 1]}
-            position={[0, -4, -3]}
+            scale={[5, 5, 1]}
+            position={[0, -4, -2]}
             rotation={[-Math.PI / 2, 0, 0]}
           />
         </Environment>

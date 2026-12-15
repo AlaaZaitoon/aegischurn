@@ -98,10 +98,10 @@ const FALLBACK_CREDIT_STATS: SegmentStatItem[] = [
   },
 ];
 
-const RISK_META: Record<Geography, { badge: string; color: string }> = {
-  France: { badge: 'Stable market', color: 'var(--risk-low)' },
-  Germany: { badge: 'High churn region', color: 'var(--risk-high)' },
-  Spain: { badge: 'Moderate baseline', color: 'var(--risk-mod)' },
+const RISK_META: Record<Geography, { badge: string; shortBadge: string; color: string }> = {
+  France: { badge: 'Stable market', shortBadge: 'Stable', color: 'var(--risk-low)' },
+  Germany: { badge: 'High churn region', shortBadge: 'High churn', color: 'var(--risk-high)' },
+  Spain: { badge: 'Moderate baseline', shortBadge: 'Moderate', color: 'var(--risk-mod)' },
 };
 
 const TIER_TONES: Record<CardCategory, string> = {
@@ -201,19 +201,19 @@ export function GeoSection() {
                             playSwitch(sfxEnabled);
                             setActiveSegmentKey(seg.key);
                           }}
-                          className={`relative flex w-full items-center justify-between p-4 text-left transition-colors ${
+                          className={`relative flex w-full items-center justify-between gap-3 p-4 text-left transition-colors ${
                             selected
                               ? 'bg-[var(--bg-plate)] ring-1 ring-[var(--metal-brass)]/50'
                               : 'hover:bg-[var(--bg-plate)]/40'
                           }`}
                         >
-                          <div>
-                            <div className="flex items-center gap-2.5">
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
                               <span className="font-display text-lg font-bold text-[var(--ink-primary)]">
                                 {seg.label}
                               </span>
                               <span
-                                className="rounded-full px-2 py-0.5 text-[11px] font-mono-tabular font-medium"
+                                className="whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-mono-tabular font-medium"
                                 style={{
                                   color: tone,
                                   border: `1px solid ${tone}`,
@@ -222,15 +222,15 @@ export function GeoSection() {
                                 {seg.badge}
                               </span>
                             </div>
-                            <div className="mt-1.5 flex flex-wrap gap-3 text-xs font-mono-tabular text-[var(--ink-secondary)]">
-                              <span>{seg.count.toLocaleString('en-US')} cardholders</span>
-                              <span>3+ mo idle: {(seg.inactive_churn_rate * 100).toFixed(1)}%</span>
-                              <span>Active: {(seg.active_churn_rate * 100).toFixed(1)}%</span>
+                            <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs font-mono-tabular text-[var(--ink-secondary)]">
+                              <span className="whitespace-nowrap">{seg.count.toLocaleString('en-US')} cardholders</span>
+                              <span className="whitespace-nowrap">3+ mo idle: {(seg.inactive_churn_rate * 100).toFixed(1)}%</span>
+                              <span className="whitespace-nowrap">Active: {(seg.active_churn_rate * 100).toFixed(1)}%</span>
                             </div>
                           </div>
 
                           <div
-                            className="font-mono-tabular text-2xl font-bold"
+                            className="shrink-0 font-mono-tabular text-xl sm:text-2xl font-bold"
                             style={{ color: tone }}
                           >
                             <TabularCountUp value={seg.churn_rate * 100} decimals={2} suffix="%" />
@@ -253,36 +253,37 @@ export function GeoSection() {
                             setActiveGeoCountry(item.country);
                             setActiveSegmentKey(item.country);
                           }}
-                          className={`relative flex w-full items-center justify-between p-4 text-left transition-colors ${
+                          className={`relative flex w-full items-center justify-between gap-3 p-4 text-left transition-colors ${
                             selected
                               ? 'bg-[var(--bg-plate)] ring-1 ring-[var(--metal-brass)]/50'
                               : 'hover:bg-[var(--bg-plate)]/40'
                           }`}
                         >
-                          <div>
-                            <div className="flex items-center gap-2.5">
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
                               <span className="font-display text-lg font-bold text-[var(--ink-primary)]">
                                 {item.country}
                               </span>
                               <span
-                                className="rounded-full px-2 py-0.5 text-[11px] font-mono-tabular font-medium"
+                                className="whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-mono-tabular font-medium"
                                 style={{
                                   color: meta.color,
                                   border: `1px solid ${meta.color}`,
                                 }}
                               >
-                                {meta.badge}
+                                <span className="sm:hidden">{meta.shortBadge}</span>
+                                <span className="hidden sm:inline">{meta.badge}</span>
                               </span>
                             </div>
-                            <div className="mt-1.5 flex gap-4 text-xs font-mono-tabular text-[var(--ink-secondary)]">
-                              <span>{item.count.toLocaleString('en-US')} customers</span>
-                              <span>Inactive: {(item.inactive_churn_rate * 100).toFixed(1)}%</span>
-                              <span>Active: {(item.active_churn_rate * 100).toFixed(1)}%</span>
+                            <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs font-mono-tabular text-[var(--ink-secondary)]">
+                              <span className="whitespace-nowrap">{item.count.toLocaleString('en-US')} customers</span>
+                              <span className="whitespace-nowrap">Inactive: {(item.inactive_churn_rate * 100).toFixed(1)}%</span>
+                              <span className="whitespace-nowrap">Active: {(item.active_churn_rate * 100).toFixed(1)}%</span>
                             </div>
                           </div>
 
                           <div
-                            className="font-mono-tabular text-2xl font-bold"
+                            className="shrink-0 font-mono-tabular text-xl sm:text-2xl font-bold"
                             style={{ color: meta.color }}
                           >
                             <TabularCountUp value={item.churn_rate * 100} decimals={2} suffix="%" />

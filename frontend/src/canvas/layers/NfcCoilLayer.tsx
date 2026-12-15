@@ -56,17 +56,17 @@ export function NfcCoilLayer({ compactPerf = false }: { compactPerf?: boolean })
   return (
     <group ref={groupRef}>
       <mesh geometry={substrateGeo}>
-        <meshStandardMaterial color="#141418" metalness={0.4} roughness={0.45} transparent opacity={0.55} />
+        <meshStandardMaterial color="#23232B" metalness={0.45} roughness={0.4} transparent opacity={0.76} />
       </mesh>
 
       {coilRings.map((ringGeo, idx) => (
         <mesh key={idx} geometry={ringGeo} scale={[1, 1, 0.25]}>
           <meshStandardMaterial
-            color={isActive === 1 ? '#C8A46E' : '#6A655D'}
-            emissive={isActive === 1 ? '#C8A46E' : '#2C2A27'}
-            emissiveIntensity={isActive === 1 ? 0.45 : 0.12}
-            metalness={0.92}
-            roughness={0.2}
+            color={isActive === 1 ? '#DFC498' : '#8A8378'}
+            emissive={isActive === 1 ? '#C8A46E' : '#4A453F'}
+            emissiveIntensity={isActive === 1 ? 0.88 : 0.28}
+            metalness={0.88}
+            roughness={0.22}
           />
         </mesh>
       ))}
