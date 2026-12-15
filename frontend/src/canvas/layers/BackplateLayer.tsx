@@ -11,12 +11,14 @@ interface BackplateLayerProps {
   riskColorTarget: React.MutableRefObject<THREE.Color>;
   riskIntensityRef: React.MutableRefObject<number>;
   compactPerf?: boolean;
+  sealed?: boolean;
 }
 
 export function BackplateLayer({
   riskColorTarget,
   riskIntensityRef,
   compactPerf = false,
+  sealed = false,
 }: BackplateLayerProps) {
   const groupRef = useRef<THREE.Group>(null);
   const elapsedRef = useRef(0);
@@ -75,7 +77,7 @@ export function BackplateLayer({
     if (!g) return;
     elapsedRef.current += delta;
     const t = useChurnStore.getState().transient;
-    const ex = t.explodeFactor;
+    const ex = sealed ? 0 : t.explodeFactor;
     g.position.set(ex * 0.44, -ex * 0.86, -0.015 - ex * 1.08);
 
     holoMat.uniforms.uTime.value = elapsedRef.current;

@@ -10,12 +10,14 @@ interface FrontShellLayerProps {
   riskColorTarget: React.MutableRefObject<THREE.Color>;
   riskIntensityRef: React.MutableRefObject<number>;
   compactPerf?: boolean;
+  sealed?: boolean;
 }
 
 export function FrontShellLayer({
   riskColorTarget,
   riskIntensityRef,
   compactPerf = false,
+  sealed = false,
 }: FrontShellLayerProps) {
   const groupRef = useRef<THREE.Group>(null);
   const elapsedRef = useRef(0);
@@ -73,7 +75,7 @@ export function FrontShellLayer({
     if (!g) return;
     elapsedRef.current += delta;
     const t = useChurnStore.getState().transient;
-    const ex = t.explodeFactor;
+    const ex = sealed ? 0 : t.explodeFactor;
     // Diagonal stepped fan keeps EMV chip, NFC coil, and AI core visible even on narrow mobile viewports
     g.position.set(-ex * 0.44, ex * 0.9, 0.015 + ex * 1.08);
 

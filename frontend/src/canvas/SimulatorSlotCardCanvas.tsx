@@ -55,8 +55,8 @@ function InlineSlotCardMesh() {
 
   return (
     <group ref={rootRef}>
-      <FrontShellLayer riskColorTarget={riskColorTarget} riskIntensityRef={riskIntensityRef} />
-      <BackplateLayer riskColorTarget={riskColorTarget} riskIntensityRef={riskIntensityRef} />
+      <FrontShellLayer riskColorTarget={riskColorTarget} riskIntensityRef={riskIntensityRef} sealed />
+      <BackplateLayer riskColorTarget={riskColorTarget} riskIntensityRef={riskIntensityRef} sealed />
     </group>
   );
 }
