@@ -88,7 +88,7 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
             transient.camTarget = [rig.tx, rig.ty, rig.tz];
             transient.cardRot = [rig.rx, rig.ry, rig.rz];
 
-            const activeIdx = p < 0.16 ? 0 : p < 0.36 ? 1 : p < 0.52 ? 2 : p < 0.74 ? 3 : p < 0.89 ? 4 : 5;
+            const activeIdx = p < 0.11 ? 0 : p < 0.32 ? 1 : p < 0.50 ? 2 : p < 0.73 ? 3 : p < 0.88 ? 4 : 5;
             transient.activeLayer = activeIdx;
 
             if (progressFillRef.current) {
@@ -233,7 +233,7 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
         90,
       );
       if (calloutRefs.current[4]) {
-        tl.to(calloutRefs.current[4], { opacity: 1, y: 0, scale: 1, duration: 4.5, ease: 'power2.out' }, 88);
+        tl.to(calloutRefs.current[4], { opacity: 1, y: 0, scale: 1, duration: 3.5, ease: 'power2.out' }, 86);
       }
     },
     { scope: sectionRef },

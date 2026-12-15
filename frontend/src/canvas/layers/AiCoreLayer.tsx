@@ -1,9 +1,15 @@
-import { useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { MeshTransmissionMaterial, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 import { useChurnStore } from '../../stores/useChurnStore';
 import type { ModelId } from '../../types/api';
+import { CARD_HEIGHT, CARD_WIDTH, createBevelFrameGeometry } from './cardGeometry';
+import { createLayerFocusState, stepLayerFocus } from './layerFocus';
+
+const CORE_RIM_BASE = new THREE.Color('#6F5836');
+const CORE_RIM_GLOW = new THREE.Color('#FFE09A');
+const CRYSTAL_GLOW = new THREE.Color('#DFC498');
 
 const ORBIT_MODELS: ModelId[] = [
   'logreg',
@@ -24,12 +30,29 @@ interface AiCoreLayerProps {
 export function AiCoreLayer({ riskColorTarget, lowPerf }: AiCoreLayerProps) {
   const groupRef = useRef<THREE.Group>(null);
   const crystalRef = useRef<THREE.Mesh>(null);
+  const crystalMatRef = useRef<THREE.MeshPhysicalMaterial>(null);
   const orbitRef = useRef<THREE.Group>(null);
   const coreLightMatRef = useRef<THREE.MeshStandardMaterial>(null);
+  const coreFrameMatRef = useRef<THREE.MeshStandardMaterial>(null);
+  const trackMatRef = useRef<THREE.MeshStandardMaterial>(null);
+  const satMeshRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const satMatRefs = useRef<(THREE.MeshStandardMaterial | null)[]>([]);
+  const focusStateRef = useRef(createLayerFocusState());
   const elapsedRef = useRef(0);
 
   const activeModelId = useChurnStore((s) => s.activeModelId);
   const consensus = useChurnStore((s) => s.prediction?.model_consensus);
+
+  const coreFrameGeo = useMemo(
+    () => createBevelFrameGeometry(CARD_WIDTH - 0.24, CARD_HEIGHT - 0.24, 0.022, 0.11, 0.012),
+    [],
+  );
+
+  useEffect(() => {
+    return () => {
+      coreFrameGeo.dispose();
+    };
+  }, [coreFrameGeo]);
 
   useFrame((_state, delta) => {
     const g = groupRef.current;
@@ -40,32 +63,94 @@ export function AiCoreLayer({ riskColorTarget, lowPerf }: AiCoreLayerProps) {
     // Hide internal crystal/satellites cleanly when card is sealed so nothing clips front/back plates
     g.visible = ex > 0.04;
     if (!g.visible) return;
-    g.position.set(0.18 * ex, -ex * 0.34, -0.012 - ex * 0.52);
+
+    const { focus, dim } = stepLayerFocus(focusStateRef.current, delta, 4, t, false);
+    const pulse = Math.sin(elapsedRef.current * 3.0) * 0.25 * focus;
+    const layerScale = 1 + focus * 0.085 - dim * 0.05;
+    const zLift = Math.min(1, ex * 2) * focus * 0.11;
+
+    g.position.set(0.18 * ex, -ex * 0.34, -0.012 - ex * 0.52 + zLift);
+    g.scale.set(layerScale, layerScale, layerScale);
 
     if (crystalRef.current) {
-      const s = Math.min(1, 0.35 + ex * 0.72);
+      const s = Math.min(1.15, (0.35 + ex * 0.72) * (1 + focus * 0.14));
       crystalRef.current.scale.set(s, s, s);
+    }
+    if (crystalMatRef.current) {
+      crystalMatRef.current.emissive.copy(CRYSTAL_GLOW);
+      crystalMatRef.current.emissiveIntensity = focus * 0.75;
+      crystalMatRef.current.opacity = THREE.MathUtils.clamp(0.46 + focus * 0.28 - dim * 0.2, 0.22, 0.85);
     }
 
     if (orbitRef.current) {
-      const os = Math.min(1, 0.4 + ex * 0.65);
+      const os = Math.min(1.15, (0.4 + ex * 0.65) * (1 + focus * 0.1));
       orbitRef.current.scale.set(os, os, os);
-      orbitRef.current.rotation.z += delta * 0.42;
+      orbitRef.current.rotation.z += delta * (0.42 + focus * 0.85);
     }
     if (coreLightMatRef.current) {
       coreLightMatRef.current.emissive.lerp(riskColorTarget.current, 0.12);
       coreLightMatRef.current.color.lerp(riskColorTarget.current, 0.12);
-      coreLightMatRef.current.emissiveIntensity = 1.2 + Math.sin(elapsedRef.current * 3.0) * 0.25;
+      coreLightMatRef.current.emissiveIntensity = Math.max(
+        0.35,
+        (1.2 + focus * 2.1 + Math.sin(elapsedRef.current * 3.0) * 0.25) * (1 - 0.65 * dim),
+      );
     }
+    if (coreFrameMatRef.current) {
+      coreFrameMatRef.current.emissive.lerpColors(CORE_RIM_BASE, CORE_RIM_GLOW, focus);
+      coreFrameMatRef.current.emissiveIntensity = Math.max(0.1, (0.26 + focus * 2.2 + pulse) * (1 - 0.72 * dim));
+    }
+    if (trackMatRef.current) {
+      trackMatRef.current.emissive.lerpColors(CORE_RIM_BASE, CORE_RIM_GLOW, focus);
+      trackMatRef.current.emissiveIntensity = Math.max(0.1, (0.32 + focus * 1.9 + pulse) * (1 - 0.72 * dim));
+    }
+    ORBIT_MODELS.forEach((mid, idx) => {
+      const isSelected = mid === activeModelId;
+      const sat = satMeshRefs.current[idx];
+      if (sat) {
+        const baseS = isSelected ? 1.45 : 1.0;
+        const nextS = baseS * (1 + focus * 0.24 - dim * 0.1);
+        sat.scale.set(nextS, nextS, nextS);
+      }
+      const mat = satMatRefs.current[idx];
+      if (mat) {
+        const baseE = isSelected ? 1.5 : 0.75;
+        mat.emissiveIntensity = Math.max(0.2, (baseE + focus * 1.35 + pulse * 0.5) * (1 - 0.68 * dim));
+      }
+    });
   });
 
   return (
     <group ref={groupRef}>
+      <mesh geometry={coreFrameGeo}>
+        <meshStandardMaterial
+          ref={coreFrameMatRef}
+          color="#C8A46E"
+          emissive="#6F5836"
+          emissiveIntensity={0.26}
+          metalness={0.86}
+          roughness={0.22}
+        />
+      </mesh>
+
+      {/* Elliptical track linking the 8 orbital algorithm satellites */}
+      <mesh scale={[1, 0.62, 1]}>
+        <torusGeometry args={[0.72, 0.012, 10, 48]} />
+        <meshStandardMaterial
+          ref={trackMatRef}
+          color="#DFC498"
+          emissive="#6F5836"
+          emissiveIntensity={0.32}
+          metalness={0.88}
+          roughness={0.2}
+        />
+      </mesh>
+
       {/* Central glassmorphic prism: single-pass physical glass on mobile (zero extra FBO scene renders) */}
       <mesh ref={crystalRef} rotation={[0.4, 0.6, 0]}>
         <octahedronGeometry args={[0.38, 0]} />
         {lowPerf ? (
           <meshPhysicalMaterial
+            ref={crystalMatRef}
             color="#DFC498"
             transparent
             opacity={0.46}
@@ -120,9 +205,19 @@ export function AiCoreLayer({ riskColorTarget, lowPerf }: AiCoreLayerProps) {
             : '#C8A46E';
 
           return (
-            <mesh key={mid} position={[x, y, 0]} scale={isSelected ? 1.45 : 1.0}>
+            <mesh
+              key={mid}
+              ref={(el) => {
+                satMeshRefs.current[idx] = el;
+              }}
+              position={[x, y, 0]}
+              scale={isSelected ? 1.45 : 1.0}
+            >
               <boxGeometry args={[0.09, 0.09, 0.09]} />
               <meshStandardMaterial
+                ref={(el) => {
+                  satMatRefs.current[idx] = el;
+                }}
                 color={isSelected ? '#DFC498' : color}
                 emissive={isSelected ? '#C8A46E' : color}
                 emissiveIntensity={isSelected ? 1.5 : 0.75}

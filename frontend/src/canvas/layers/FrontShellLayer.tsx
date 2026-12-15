@@ -5,6 +5,13 @@ import { useChurnStore } from '../../stores/useChurnStore';
 import { createIridescentRimMaterial } from '../shaders/IridescentRimMaterial';
 import { drawFrontSurface } from '../textures/cardSurfaceTexture';
 import { CARD_HEIGHT, CARD_WIDTH, createBevelFrameGeometry, createRoundedCardShape } from './cardGeometry';
+import { createLayerFocusState, stepLayerFocus } from './layerFocus';
+
+const COLOR_FULL = new THREE.Color('#FFFFFF');
+const COLOR_DIM = new THREE.Color('#706D68');
+const COLOR_PLATE_DARK = new THREE.Color('#121215');
+const COLOR_PLATE_DIM = new THREE.Color('#0B0B0D');
+const COLOR_PLATE_GLOW = new THREE.Color('#A88346');
 
 interface FrontShellLayerProps {
   riskColorTarget: React.MutableRefObject<THREE.Color>;
@@ -20,6 +27,9 @@ export function FrontShellLayer({
   sealed = false,
 }: FrontShellLayerProps) {
   const groupRef = useRef<THREE.Group>(null);
+  const plateMatRef = useRef<THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial | null>(null);
+  const decalMatRef = useRef<THREE.MeshBasicMaterial | null>(null);
+  const focusStateRef = useRef(createLayerFocusState());
   const elapsedRef = useRef(0);
   const customer = useChurnStore((s) => s.customer);
   const prediction = useChurnStore((s) => s.prediction);
@@ -88,22 +98,38 @@ export function FrontShellLayer({
     elapsedRef.current += delta;
     const t = useChurnStore.getState().transient;
     const ex = sealed ? 0 : t.explodeFactor;
+    const { focus, dim } = stepLayerFocus(focusStateRef.current, delta, 1, t, sealed);
+
+    const layerScale = sealed ? 1 : 1 + focus * 0.036 - dim * 0.015;
+    const zLift = sealed ? 0 : Math.min(1, ex * 2) * focus * 0.08;
     // Diagonal stepped fan keeps EMV chip, NFC coil, and AI core visible even on narrow mobile viewports
-    g.position.set(-ex * 0.44, ex * 0.9, 0.015 + ex * 1.08);
+    g.position.set(-ex * 0.44, ex * 0.9, 0.015 + ex * 1.08 + zLift);
+    g.scale.set(layerScale, layerScale, sealed ? 1 : 1 + focus * 0.22);
 
     rimMaterial.uniforms.uTime.value = elapsedRef.current;
     rimMaterial.uniforms.uRiskColor.value.lerp(riskColorTarget.current, 0.12);
     rimMaterial.uniforms.uRiskIntensity.value = riskIntensityRef.current;
     rimMaterial.uniforms.uPointer.value.set(t.slotHover[0], t.slotHover[1]);
+    rimMaterial.uniforms.uFocus.value = sealed ? 0 : focus - dim;
+
+    if (decalMatRef.current) {
+      decalMatRef.current.color.lerpColors(COLOR_FULL, COLOR_DIM, sealed ? 0 : dim);
+    }
+    if (plateMatRef.current) {
+      plateMatRef.current.color.lerpColors(COLOR_PLATE_DARK, COLOR_PLATE_DIM, sealed ? 0 : dim);
+      plateMatRef.current.emissive.copy(COLOR_PLATE_GLOW);
+      plateMatRef.current.emissiveIntensity = sealed ? 0 : focus * 0.22;
+    }
   });
 
   return (
     <group ref={groupRef}>
       <mesh geometry={plateGeo}>
         {compactPerf ? (
-          <meshStandardMaterial color="#19191E" metalness={0.68} roughness={0.3} />
+          <meshStandardMaterial ref={plateMatRef} color="#19191E" metalness={0.68} roughness={0.3} />
         ) : (
           <meshPhysicalMaterial
+            ref={plateMatRef}
             color="#121215"
             metalness={0.82}
             roughness={0.26}
@@ -114,7 +140,7 @@ export function FrontShellLayer({
       </mesh>
       <mesh position={[0, 0, 0.0155]}>
         <planeGeometry args={[CARD_WIDTH - 0.08, CARD_HEIGHT - 0.08]} />
-        <meshBasicMaterial map={frontTexture} toneMapped={false} />
+        <meshBasicMaterial ref={decalMatRef} map={frontTexture} toneMapped={false} />
       </mesh>
       <mesh geometry={rimGeo} material={rimMaterial} />
     </group>
