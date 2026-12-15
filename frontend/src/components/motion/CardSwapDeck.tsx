@@ -73,22 +73,24 @@ export function CardSwapDeck({
     handleSelect(next.key);
   };
 
+  const stackWrapperHeight = 134 + Math.max(0, ordered.length - 1) * 9 + 12;
+
   return (
-    <div className="mx-auto mt-5 w-full max-w-[460px]">
-      <div className="mb-2 flex items-center justify-between text-[11px] font-mono-tabular text-[var(--ink-secondary)]">
+    <div className="mx-auto mt-5 w-full max-w-[min(100%,460px)]">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tabular text-[var(--ink-secondary)]">
         <span>{headerLabel}</span>
         <button
           type="button"
           data-cursor-label="NEXT CARD"
           onClick={cycleNext}
-          className="inline-flex items-center gap-1 rounded-full border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-2.5 py-0.5 text-[10px] text-[var(--metal-brass)] transition-colors hover:border-[var(--metal-brass)]"
+          className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-1 text-[11px] text-[var(--metal-brass)] transition-colors hover:border-[var(--metal-brass)]"
         >
           Swap card
-          <ChevronRight className="h-3 w-3" />
+          <ChevronRight className="h-3.5 w-3.5" />
         </button>
       </div>
 
-      <div className="relative h-[132px] w-full">
+      <div className="relative w-full" style={{ minHeight: `${stackWrapperHeight}px` }}>
         {ordered.map((item, depth) => {
           const isFront = depth === 0;
           return (
@@ -111,7 +113,7 @@ export function CardSwapDeck({
               }}
               transition={{ type: 'spring', stiffness: 300, damping: 26 }}
               style={{ zIndex: deckItems.length - depth }}
-              className={`absolute inset-x-0 top-0 flex h-[112px] flex-col justify-between rounded-[var(--radius-card)] border p-4 text-left shadow-xl transition-colors ${
+              className={`absolute inset-x-0 top-0 flex min-h-[126px] flex-col justify-between gap-2 rounded-[var(--radius-card)] border p-4 text-left shadow-xl transition-colors ${
                 isFront
                   ? 'border-[var(--metal-brass)]/70 bg-[var(--bg-vault)]'
                   : 'border-[var(--line-subtle)] bg-[var(--bg-plate)]'
@@ -134,7 +136,7 @@ export function CardSwapDeck({
 
               <div>
                 <p className="text-xs font-medium text-[var(--ink-primary)]">{item.headline}</p>
-                <p className="mt-0.5 line-clamp-1 text-[11px] text-[var(--ink-secondary)]">
+                <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[var(--ink-secondary)]">
                   {item.action}
                 </p>
               </div>

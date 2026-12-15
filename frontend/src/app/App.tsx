@@ -41,6 +41,7 @@ import { useChurnStore } from '../stores/useChurnStore';
 import { isCreditCustomer } from '../types/api';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export function App() {
   const lenisRef = useRef<Lenis | null>(null);
@@ -309,7 +310,7 @@ export function App() {
         {/* Act 3: Account Analyzer, 8-Model Switcher, Live 3D Card Dock & What-If */}
         <section
           id="simulator"
-          className="relative z-20 mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6 lg:py-24"
+          className="relative z-20 mx-auto max-w-7xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20 lg:py-24"
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -328,10 +329,10 @@ export function App() {
           </div>
 
           <div className="mt-8 grid items-start gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <CustomerForm />
             </div>
-            <div className="lg:sticky lg:top-20 lg:col-span-5">
+            <div className="min-w-0 lg:sticky lg:top-20 lg:col-span-5">
               <RiskVerdictPanel />
             </div>
           </div>
@@ -411,7 +412,10 @@ export function App() {
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line-subtle)] pt-6 text-xs text-[var(--ink-secondary)]">
             <span>{PROJECT_CREDIT_LINE}</span>
             <span className="font-mono-tabular text-[var(--ink-muted)]">
-              Dataset: {dsMeta.csvFileName} ({dsMeta.totalRows.toLocaleString('en-US')} rows, 0 nulls)
+              Dataset: {dsMeta.csvFileName}{' '}
+              <span className="whitespace-nowrap">
+                ({dsMeta.totalRows.toLocaleString('en-US')} rows, 0 nulls)
+              </span>
             </span>
           </div>
         </footer>

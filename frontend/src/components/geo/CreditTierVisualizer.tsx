@@ -110,20 +110,23 @@ export function CreditTierVisualizer({
 
       {active && (
         <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[var(--line-subtle)] pt-3 font-mono-tabular text-[11px]">
-          <div className="rounded bg-[var(--bg-void)] p-2.5">
+          <div className="min-w-0 rounded bg-[var(--bg-void)] p-2.5">
             <div className="text-[var(--ink-muted)]">ACTIVE &lt;=1M</div>
             <div className="mt-0.5 text-sm font-bold text-[var(--risk-low)]">
               {(active.active_churn_rate * 100).toFixed(1)}% exit
             </div>
           </div>
-          <div className="rounded bg-[var(--bg-void)] p-2.5">
+          <div className="min-w-0 rounded bg-[var(--bg-void)] p-2.5">
             <div className="text-[var(--ink-muted)]">IDLE 3+M</div>
             <div className="mt-0.5 text-sm font-bold text-[var(--risk-high)]">
               {(active.inactive_churn_rate * 100).toFixed(1)}% exit
             </div>
           </div>
-          <div className="rounded bg-[var(--bg-void)] p-2.5">
-            <div className="text-[var(--ink-muted)]">AVG UTILIZATION</div>
+          <div className="min-w-0 rounded bg-[var(--bg-void)] p-2.5">
+            <div className="text-[var(--ink-muted)]">
+              <span className="sm:hidden">AVG UTIL</span>
+              <span className="hidden sm:inline">AVG UTILIZATION</span>
+            </div>
             <div className="mt-0.5 text-sm font-bold text-[var(--metal-brass)]">
               {((active.mean_utilization ?? 0) * 100).toFixed(1)}%
             </div>

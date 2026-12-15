@@ -16,7 +16,7 @@ export function AnimatedContent({
   direction = 'vertical',
   distance = 22,
   delay = 0,
-  initialScale = 0.985,
+  initialScale = 1,
 }: AnimatedContentProps) {
   const initialOffset =
     direction === 'horizontal' ? { x: distance, y: 0 } : { x: 0, y: distance };
@@ -25,7 +25,7 @@ export function AnimatedContent({
     <motion.div
       initial={{ opacity: 0, scale: initialScale, ...initialOffset }}
       whileInView={{ opacity: 1, scale: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.52, delay, ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >

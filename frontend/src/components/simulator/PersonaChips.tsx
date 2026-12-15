@@ -40,13 +40,19 @@ export function PersonaChips() {
                   actualExited: persona.actualExited,
                 });
               }}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-mono-tabular transition-colors ${
+              className={`inline-flex min-h-[38px] items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-mono-tabular transition-colors ${
                 active
                   ? 'border-[var(--metal-brass)] bg-[var(--brass-glow)] text-[var(--ink-primary)]'
                   : 'border-[var(--line-subtle)] bg-[var(--bg-vault)] text-[var(--ink-secondary)] hover:border-[var(--line-active)] hover:text-[var(--ink-primary)]'
               }`}
               title={persona.tag}
             >
+              <span
+                aria-hidden="true"
+                className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                  persona.actualExited === 1 ? 'bg-[var(--risk-high)]' : 'bg-[var(--risk-low)]'
+                }`}
+              />
               {persona.label}
             </button>
           </MagneticAction>

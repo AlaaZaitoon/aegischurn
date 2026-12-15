@@ -7,9 +7,9 @@ interface BlurTextProps {
   delayStep?: number;
 }
 
-export function BlurText({ text, className = '', delayStep = 0.025 }: BlurTextProps) {
+export function BlurText({ text, className = '', delayStep = 0.012 }: BlurTextProps) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.15 });
+  const inView = useInView(ref, { once: true, amount: 'some' });
   const words = text.split(' ');
 
   return (
@@ -18,11 +18,11 @@ export function BlurText({ text, className = '', delayStep = 0.025 }: BlurTextPr
         <motion.span
           key={`${idx}-${word}`}
           className="inline-block"
-          initial={{ opacity: 0, y: 8, filter: 'blur(7px)' }}
+          initial={{ opacity: 0, y: 6, filter: 'blur(4px)' }}
           animate={inView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : undefined}
           transition={{
-            duration: 0.42,
-            delay: Math.min(0.45, idx * delayStep),
+            duration: 0.24,
+            delay: Math.min(0.18, idx * delayStep),
             ease: [0.16, 1, 0.3, 1],
           }}
         >

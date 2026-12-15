@@ -46,7 +46,9 @@ export function DatasetSwitcherPill({
               setActiveDatasetId(id);
             }}
             className={`relative whitespace-nowrap rounded-full transition-colors ${
-              compact ? 'px-2 py-1 text-[10px]' : 'px-2.5 py-1 text-[11px]'
+              compact
+                ? 'min-h-[36px] min-w-[40px] px-2.5 py-1 text-[11px]'
+                : 'min-h-[36px] min-w-[40px] px-3 py-1 text-[11px]'
             } ${
               selected
                 ? 'font-semibold text-[var(--ink-primary)]'

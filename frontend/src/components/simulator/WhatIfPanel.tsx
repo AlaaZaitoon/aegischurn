@@ -77,20 +77,20 @@ export function WhatIfPanel() {
           </div>
 
           <div className="mt-5 grid grid-cols-3 gap-2 border-t border-[var(--line-subtle)] pt-4 font-mono-tabular">
-            <div className="rounded-[var(--radius-control)] bg-[var(--bg-void)] p-2.5">
-              <div className="text-[10px] text-[var(--ink-muted)]">INCENTIVE</div>
+            <div className="min-w-0 rounded-[var(--radius-control)] bg-[var(--bg-void)] p-2.5">
+              <div className="text-[11px] text-[var(--ink-muted)]">INCENTIVE</div>
               <div className="mt-0.5 text-sm font-bold text-[var(--ink-primary)]">
                 {fin ? `$${Math.round(fin.recommended_incentive_cost_usd).toLocaleString('en-US')}` : '--'}
               </div>
             </div>
-            <div className="rounded-[var(--radius-control)] bg-[var(--bg-void)] p-2.5">
-              <div className="text-[10px] text-[var(--ink-muted)]">EST. SAVED</div>
+            <div className="min-w-0 rounded-[var(--radius-control)] bg-[var(--bg-void)] p-2.5">
+              <div className="text-[11px] text-[var(--ink-muted)]">EST. SAVED</div>
               <div className="mt-0.5 text-sm font-bold text-[var(--risk-low)]">
                 {fin ? `$${Math.round(fin.expected_saved_capital_usd).toLocaleString('en-US')}` : '--'}
               </div>
             </div>
-            <div className="rounded-[var(--radius-control)] bg-[var(--bg-void)] p-2.5">
-              <div className="text-[10px] text-[var(--ink-muted)]">NET ROI</div>
+            <div className="min-w-0 rounded-[var(--radius-control)] bg-[var(--bg-void)] p-2.5">
+              <div className="text-[11px] text-[var(--ink-muted)]">NET ROI</div>
               <div className="mt-0.5 text-sm font-bold text-[var(--metal-brass)]">
                 {fin && fin.net_roi_multiple > 0 ? `${fin.net_roi_multiple.toFixed(1)}x` : '--'}
               </div>
@@ -137,7 +137,7 @@ export function WhatIfPanel() {
                         </p>
                       </div>
 
-                      <div className="mt-4 flex items-center justify-between border-t border-[var(--line-subtle)] pt-3">
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[var(--line-subtle)] pt-3">
                         <span className="text-xs font-mono-tabular text-[var(--ink-secondary)]">
                           New risk:{' '}
                           <strong className="text-[var(--ink-primary)]">
@@ -153,10 +153,10 @@ export function WhatIfPanel() {
                               playScanPing(sfxEnabled, false);
                               updateCustomer(act.changes);
                             }}
-                            className="inline-flex items-center gap-1 rounded-[9px] bg-[var(--metal-brass)] px-3 py-1 text-xs font-semibold text-[#0B0B0C] transition-colors hover:bg-[var(--metal-champagne)]"
+                            className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-[9px] bg-[var(--metal-brass)] px-3.5 py-2 text-xs font-semibold text-[#0B0B0C] transition-colors hover:bg-[var(--metal-champagne)]"
                           >
                             Apply change
-                            <ArrowRight className="h-3 w-3" />
+                            <ArrowRight className="h-3.5 w-3.5" />
                           </button>
                         </StarBorder>
                       </div>

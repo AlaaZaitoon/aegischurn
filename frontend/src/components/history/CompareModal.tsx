@@ -256,12 +256,15 @@ export function CompareModal({ items, onClose, onLoadCustomer }: CompareModalPro
             className="flex max-h-[90dvh] w-[min(96vw,1120px)] flex-col overflow-hidden rounded-[var(--radius-card)] border border-[var(--line-active)] bg-[var(--bg-vault)] text-[var(--ink-primary)] shadow-2xl"
           >
             {/* Fixed Modal Header */}
-            <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--line-subtle)] px-4 py-3.5 sm:px-6 sm:py-4">
-              <div>
-                <span className="eyebrow-tag text-[var(--metal-brass)]">
+            <div className="flex shrink-0 items-start justify-between gap-3 border-b border-[var(--line-subtle)] px-4 py-3 sm:px-6 sm:py-4">
+              <div className="min-w-0">
+                <span className="eyebrow-tag text-[11px] text-[var(--metal-brass)]">
                   Side-by-Side Comparison · {list.length} {dsLabel} Accounts
                 </span>
-                <h3 id="compare-modal-title" className="mt-1 font-display text-lg font-bold sm:text-xl">
+                <h3
+                  id="compare-modal-title"
+                  className="mt-1 font-display text-base leading-snug font-bold line-clamp-2 sm:line-clamp-none sm:text-xl"
+                >
                   {list.map((item, idx) => `${String.fromCharCode(65 + idx)}: ${item.label}`).join('  vs  ')}
                 </h3>
               </div>
@@ -271,7 +274,7 @@ export function CompareModal({ items, onClose, onLoadCustomer }: CompareModalPro
                 onClick={onClose}
                 aria-label="Close comparison modal"
                 data-cursor-label="CLOSE"
-                className="shrink-0 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] p-2 text-[var(--ink-secondary)] transition-colors hover:border-[var(--metal-brass)] hover:text-[var(--ink-primary)]"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--metal-brass)] hover:text-[var(--ink-primary)]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -283,10 +286,10 @@ export function CompareModal({ items, onClose, onLoadCustomer }: CompareModalPro
               data-lenis-prevent
               data-lenis-prevent-wheel
               data-lenis-prevent-touch
-              className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-4 pb-2 sm:px-6"
+              className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-3.5 pb-2 sm:px-6 sm:pt-4"
             >
               {/* Summary Risk Grid (2 to 4 Cards) */}
-              <div className={`grid grid-cols-1 gap-3 ${gridColsClass}`}>
+              <div className={`grid grid-cols-2 gap-2.5 sm:gap-3 ${gridColsClass}`}>
                 {list.map((item, idx) => {
                   const slot = String.fromCharCode(65 + idx);
                   const isSafest = hasSpread && item.id === safestId;
@@ -302,17 +305,19 @@ export function CompareModal({ items, onClose, onLoadCustomer }: CompareModalPro
                   return (
                     <BorderGlowCard key={item.id} highlighted={isSafest || isPeak}>
                       <div className="glare-hover-surface relative flex h-full flex-col justify-between overflow-hidden rounded-[var(--radius-card)] bg-[var(--bg-void)] p-3.5 font-mono-tabular">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-bold text-[var(--ink-muted)]">
-                            ACCOUNT {slot}
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <span className="text-[11px] font-bold whitespace-nowrap text-[var(--ink-muted)]">
+                            <span className="sm:hidden">ACCT </span>
+                            <span className="hidden sm:inline">ACCOUNT </span>
+                            {slot}
                           </span>
                           {isSafest && (
-                            <span className="rounded-full border border-[var(--risk-low)] bg-[var(--risk-low-bg)] px-2 py-0.5 text-[10px] font-bold text-[var(--risk-low)]">
+                            <span className="whitespace-nowrap rounded-full border border-[var(--risk-low)] bg-[var(--risk-low-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--risk-low)]">
                               SAFEST
                             </span>
                           )}
                           {isPeak && (
-                            <span className="rounded-full border border-[var(--risk-high)] bg-[var(--risk-high-bg)] px-2 py-0.5 text-[10px] font-bold text-[var(--risk-high)]">
+                            <span className="whitespace-nowrap rounded-full border border-[var(--risk-high)] bg-[var(--risk-high-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--risk-high)]">
                               PEAK RISK
                             </span>
                           )}
@@ -322,11 +327,11 @@ export function CompareModal({ items, onClose, onLoadCustomer }: CompareModalPro
                           {item.label}
                         </div>
 
-                        <div className="mt-2 flex items-baseline justify-between gap-2">
-                          <span className="text-2xl font-bold" style={{ color: riskColor }}>
+                        <div className="mt-2 flex flex-wrap items-baseline justify-between gap-1.5">
+                          <span className="text-lg font-bold sm:text-2xl" style={{ color: riskColor }}>
                             {item.prediction.probability.toFixed(1)}%
                           </span>
-                          <span className="text-xs font-semibold text-[var(--metal-brass)]">
+                          <span className="text-[11px] font-semibold text-[var(--metal-brass)] sm:text-xs">
                             <MechanicalCounter
                               value={item.prediction.financial_impact.capital_at_risk_usd}
                               prefix="$"
@@ -337,7 +342,7 @@ export function CompareModal({ items, onClose, onLoadCustomer }: CompareModalPro
                         <div className="mt-1 text-[11px] text-[var(--ink-muted)]">
                           {deltaSafe < 0.05
                             ? 'Lowest churn baseline'
-                            : `+${deltaSafe.toFixed(1)} pts vs Account ${String.fromCharCode(
+                            : `+${deltaSafe.toFixed(1)} pts vs Acct ${String.fromCharCode(
                                 65 + Math.max(0, list.findIndex((x) => x.id === safestId)),
                               )}`}
                         </div>
@@ -347,10 +352,15 @@ export function CompareModal({ items, onClose, onLoadCustomer }: CompareModalPro
                 })}
               </div>
 
+              <div className="mt-3.5 mb-1.5 flex items-center justify-between text-[11px] font-mono-tabular text-[var(--ink-muted)] sm:hidden">
+                <span>Attribute Matrix</span>
+                <span>Swipe columns &lt;-&gt; · Tap DIFF</span>
+              </div>
+
               {/* Horizontally Scrollable Attribute Matrix with Sticky First Column */}
               <div
                 data-lenis-prevent
-                className="mt-4 overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line-subtle)]"
+                className="mt-1 sm:mt-4 overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line-subtle)]"
               >
                 <table className="w-full min-w-[540px] text-left text-xs font-mono-tabular">
                   <thead className="sticky top-0 z-20 bg-[#1A1A1D] text-[11px] uppercase text-[var(--ink-secondary)]">
@@ -397,15 +407,15 @@ export function CompareModal({ items, onClose, onLoadCustomer }: CompareModalPro
                               {cellText}
                             </td>
                           ))}
-                          <td className="px-3 py-2.5 text-right">
+                          <td className="px-3 py-2 text-right">
                             {differed ? (
                               <BrassTooltip content={row.diffNote}>
-                                <span className="cursor-help rounded bg-[var(--metal-brass)] px-1.5 py-0.5 text-[10px] font-bold text-[#0B0B0C]">
+                                <span className="inline-flex min-h-[28px] cursor-help items-center rounded bg-[var(--metal-brass)] px-2 py-0.5 text-[11px] font-bold text-[#0B0B0C]">
                                   DIFF
                                 </span>
                               </BrassTooltip>
                             ) : (
-                              <span className="text-[10px] text-[var(--ink-muted)]">Same</span>
+                              <span className="text-[11px] text-[var(--ink-muted)]">Same</span>
                             )}
                           </td>
                         </motion.tr>
@@ -419,11 +429,19 @@ export function CompareModal({ items, onClose, onLoadCustomer }: CompareModalPro
             </div>
 
             {/* Fixed Bottom Quick-Load Actions */}
-            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[var(--line-subtle)] bg-[var(--bg-plate)]/35 px-4 py-3 sm:px-6">
-              <span className="text-[11px] font-mono-tabular text-[var(--ink-muted)]">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[var(--line-subtle)] bg-[var(--bg-plate)]/35 px-4 py-2.5 sm:px-6 sm:py-3">
+              <span className="hidden text-[11px] font-mono-tabular text-[var(--ink-muted)] sm:inline">
                 Jump directly into 3D Analyzer:
               </span>
-              <div className="flex flex-wrap gap-2">
+              <div
+                className={`grid w-full gap-1.5 sm:flex sm:w-auto sm:flex-wrap sm:gap-2 ${
+                  list.length === 2
+                    ? 'grid-cols-2'
+                    : list.length === 3
+                      ? 'grid-cols-3'
+                      : 'grid-cols-4'
+                }`}
+              >
                 {list.map((item, idx) => {
                   const slot = String.fromCharCode(65 + idx);
                   const isPrimary = idx === list.length - 1;
@@ -437,14 +455,15 @@ export function CompareModal({ items, onClose, onLoadCustomer }: CompareModalPro
                         onLoadCustomer(item.customer, item.datasetId);
                         onClose();
                       }}
-                      className={`inline-flex items-center gap-1 rounded-[var(--radius-control)] px-3 py-1.5 text-xs font-medium transition-colors ${
+                      className={`inline-flex min-h-[38px] items-center justify-center gap-1 whitespace-nowrap rounded-[var(--radius-control)] px-2 py-1.5 text-xs font-medium transition-colors sm:px-3 ${
                         isPrimary
                           ? 'bg-[var(--metal-brass)] font-semibold text-[#0B0B0C] hover:bg-[var(--metal-champagne)]'
                           : 'border border-[var(--line-subtle)] bg-[var(--bg-plate)] text-[var(--ink-primary)] hover:border-[var(--metal-brass)]'
                       }`}
                     >
-                      Load Acct {slot}
-                      <ArrowRight className="h-3 w-3" />
+                      <span className="sm:hidden">Load {slot}</span>
+                      <span className="hidden sm:inline">Load Acct {slot}</span>
+                      <ArrowRight className="h-3 w-3 shrink-0" />
                     </button>
                   );
                 })}

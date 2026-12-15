@@ -14,12 +14,12 @@ const CURVE_COLORS: Record<ModelId, string> = {
   ridge: '#9D6B7D',
 };
 
-const PAD_L = 48;
-const PAD_R = 18;
+const PAD_L = 58;
+const PAD_R = 16;
 const PAD_T = 20;
-const PAD_B = 40;
+const PAD_B = 48;
 const W = 440;
-const H = 360;
+const H = 370;
 const PLOT_W = W - PAD_L - PAD_R;
 const PLOT_H = H - PAD_T - PAD_B;
 
@@ -87,24 +87,26 @@ export function MultiRocChart() {
               />
               <text
                 x={PAD_L - 8}
-                y={y + 3}
+                y={y + 4}
                 textAnchor="end"
                 fill="#9A9891"
-                fontSize="10"
+                fontSize="12.5"
                 fontFamily="JetBrains Mono, monospace"
               >
                 {t.toFixed(1)}
               </text>
-              <text
-                x={x}
-                y={H - PAD_B + 16}
-                textAnchor="middle"
-                fill="#9A9891"
-                fontSize="10"
-                fontFamily="JetBrains Mono, monospace"
-              >
-                {t.toFixed(1)}
-              </text>
+              {t > 0 && (
+                <text
+                  x={x}
+                  y={H - PAD_B + 20}
+                  textAnchor="middle"
+                  fill="#9A9891"
+                  fontSize="12.5"
+                  fontFamily="JetBrains Mono, monospace"
+                >
+                  {t.toFixed(1)}
+                </text>
+              )}
             </g>
           );
         })}
@@ -112,21 +114,21 @@ export function MultiRocChart() {
         {/* Axis labels */}
         <text
           x={PAD_L + PLOT_W / 2}
-          y={H - 6}
+          y={H - 8}
           textAnchor="middle"
           fill="#9A9891"
-          fontSize="11"
+          fontSize="13"
           fontFamily="JetBrains Mono, monospace"
         >
           False Positive Rate
         </text>
         <text
-          x={14}
+          x={16}
           y={PAD_T + PLOT_H / 2}
           textAnchor="middle"
-          transform={`rotate(-90 14 ${PAD_T + PLOT_H / 2})`}
+          transform={`rotate(-90 16 ${PAD_T + PLOT_H / 2})`}
           fill="#9A9891"
-          fontSize="11"
+          fontSize="13"
           fontFamily="JetBrains Mono, monospace"
         >
           True Positive Rate
@@ -168,8 +170,8 @@ export function MultiRocChart() {
         })}
       </svg>
 
-      {/* Interactive Legend (2-col on desktop keeps full algorithm names unclipped) */}
-      <div className="mt-3 grid grid-cols-1 gap-1.5 font-mono-tabular text-[11px] sm:grid-cols-2">
+      {/* Interactive Legend */}
+      <div className="mt-3 grid grid-cols-1 gap-2 font-mono-tabular text-xs sm:grid-cols-2">
         {modelsSorted.map((m) => {
           const active = m.model_id === focusId;
           return (
@@ -179,7 +181,7 @@ export function MultiRocChart() {
               onMouseEnter={() => setHoveredId(m.model_id)}
               onMouseLeave={() => setHoveredId(null)}
               onClick={() => setSelectedModelId(m.model_id)}
-              className={`flex items-center justify-between rounded-[6px] border px-2 py-1 text-left transition-colors ${
+              className={`flex min-h-[40px] items-center justify-between rounded-[6px] border px-3 py-2 text-left transition-colors ${
                 active
                   ? 'border-[var(--metal-brass)] bg-[var(--bg-plate)] text-[var(--ink-primary)]'
                   : 'border-[var(--line-subtle)] bg-[var(--bg-void)] text-[var(--ink-secondary)]'

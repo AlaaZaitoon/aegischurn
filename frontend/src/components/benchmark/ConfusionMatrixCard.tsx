@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useChurnStore } from '../../stores/useChurnStore';
+import { BrassTooltip } from '../motion/BrassTooltip';
 import { SpotlightVaultCard } from '../motion/SpotlightVaultCard';
 import { TabularCountUp } from '../motion/TabularCountUp';
 
@@ -52,34 +53,35 @@ export function ConfusionMatrixCard() {
             Inspecting · {model.name} (tau* = {model.optimal_threshold.toFixed(2)})
           </span>
           {model.overfit_gap !== undefined && (
-            <span
-              className={`rounded-full border px-2 py-0.5 text-[10px] font-mono-tabular ${
-                model.overfit_gap > 0.08
-                  ? 'border-[var(--risk-mod)]/60 bg-[var(--risk-mod-bg)] text-[var(--risk-mod)]'
-                  : 'border-[var(--line-subtle)] bg-[var(--bg-void)] text-[var(--ink-secondary)]'
-              }`}
-              title="Train AUC minus Holdout Test AUC"
-            >
-              Gap {model.overfit_gap >= 0 ? `+${model.overfit_gap.toFixed(4)}` : model.overfit_gap.toFixed(4)}
-            </span>
+            <BrassTooltip content="Train ROC-AUC minus Holdout Test ROC-AUC (lower gap shows less overfitting).">
+              <span
+                className={`inline-flex min-h-[36px] items-center rounded-full border px-3 py-1 text-[11px] font-mono-tabular cursor-help ${
+                  model.overfit_gap > 0.08
+                    ? 'border-[var(--risk-mod)]/60 bg-[var(--risk-mod-bg)] text-[var(--risk-mod)]'
+                    : 'border-[var(--line-subtle)] bg-[var(--bg-void)] text-[var(--ink-secondary)]'
+                }`}
+              >
+                Gap {model.overfit_gap >= 0 ? `+${model.overfit_gap.toFixed(4)}` : model.overfit_gap.toFixed(4)}
+              </span>
+            </BrassTooltip>
           )}
         </div>
         <h3 className="mt-1 font-display text-lg font-bold text-[var(--ink-primary)]">
           Confusion matrix and feature importance
         </h3>
 
-        <div className="mt-4 grid grid-cols-2 gap-3 font-mono-tabular">
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3 font-mono-tabular">
           {cells.map((c) => (
             <div
               key={c.label}
-              className={`glare-hover-surface relative overflow-hidden rounded-[var(--radius-control)] border p-3.5 ${c.tone}`}
+              className={`glare-hover-surface relative min-w-0 overflow-hidden rounded-[var(--radius-control)] border p-3 sm:p-3.5 ${c.tone}`}
             >
-              <div className="text-[11px] uppercase opacity-90">{c.label}</div>
-              <div className="mt-1 flex items-baseline justify-between">
-                <span className="text-2xl font-bold text-[var(--ink-primary)]">
+              <div className="text-[11px] uppercase leading-snug opacity-90">{c.label}</div>
+              <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                <span className="text-xl leading-none font-bold text-[var(--ink-primary)] sm:text-2xl">
                   <TabularCountUp value={c.count} decimals={0} />
                 </span>
-                <span className="text-xs font-semibold">{c.pct}%</span>
+                <span className="shrink-0 text-xs font-semibold">{c.pct}%</span>
               </div>
             </div>
           ))}

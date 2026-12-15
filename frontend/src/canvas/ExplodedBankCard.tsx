@@ -57,18 +57,27 @@ export function ExplodedBankCard({ lowPerf }: ExplodedBankCardProps) {
       riskIntensityRef.current = 0.28;
 
       const vw = window.innerWidth || 1280;
+      const vh = window.innerHeight || 720;
       const isMobile = vw < 768;
+      const isShortMobile = isMobile && vh < 720;
       const exit = transient.storyExit;
-      const baseScale = vw < 500 ? 0.42 : isMobile ? 0.50 : 0.86;
+      const baseScale = isShortMobile ? 0.36 : vw < 500 ? 0.43 : isMobile ? 0.48 : 0.86;
       const storyScale = baseScale * (1 - exit * 0.34);
 
       const heroBlend = Math.min(1, transient.storyProgress / 0.13);
       const heroEase = heroBlend * heroBlend * (3 - 2 * heroBlend);
 
-      // Dive downward and right so the card tucks underneath the z-20 Cobe Globe in #geo
+      const vp = state.viewport.getCurrentViewport(state.camera, [0, 0, 0]);
+      // Place hero card cleanly below mobile hero KPI pills and above bottom scroll cue;
+      // lift exploded beats upward so bottom callout cards never overlap 3D layers.
+      const mobileHeroTargetY = (isShortMobile ? -0.35 : -0.31) * (vp.height * 0.5);
+      const mobileStoryLiftY = (isShortMobile ? 0.16 : 0.12) * (vp.height * 0.5);
+
       const heroX = isMobile ? 0 : (1 - heroEase) * 1.95;
       const exitShiftX = isMobile ? 0 : exit * 1.15;
-      const heroY = isMobile ? (1 - heroEase) * -0.68 : 0;
+      const heroY = isMobile
+        ? (1 - heroEase) * mobileHeroTargetY + heroEase * mobileStoryLiftY
+        : 0;
       const exitDropY = -exit * 1.75;
 
       const floatY = Math.sin(elapsedRef.current * 1.15) * 0.03;

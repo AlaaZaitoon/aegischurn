@@ -18,8 +18,17 @@ function SceneCompileNotifier() {
 export function PersistentStage() {
   const [lowPerf, setLowPerf] = useState(false);
   const [webglSupported, setWebglSupported] = useState(true);
+  const [isMobileView, setIsMobileView] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 768,
+  );
   const setSceneCompiled = useChurnStore((s) => s.setSceneCompiled);
   const setWebglFailed = useChurnStore((s) => s.setWebglFailed);
+
+  useEffect(() => {
+    const syncWidth = () => setIsMobileView(window.innerWidth < 768);
+    window.addEventListener('resize', syncWidth, { passive: true });
+    return () => window.removeEventListener('resize', syncWidth);
+  }, []);
 
   useEffect(() => {
     try {
@@ -48,7 +57,7 @@ export function PersistentStage() {
       aria-hidden="true"
     >
       <Canvas
-        dpr={lowPerf ? [1, 1.1] : [1, 1.5]}
+        dpr={lowPerf ? [1, 1.05] : isMobileView ? [1, 1.3] : [1, 1.5]}
         camera={{ position: [0, 0, 6.2], fov: 40, near: 0.1, far: 45 }}
         gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}
         style={{ width: '100%', height: '100%', pointerEvents: 'none' }}

@@ -132,7 +132,7 @@ export function HistoryStrip({ onJumpTo }: HistoryStripProps) {
           <div
             role="group"
             aria-label="Filter saved scenarios by dataset"
-            className="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] p-1 font-mono-tabular text-[11px]"
+            className="inline-flex flex-wrap items-center gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] p-1 font-mono-tabular text-xs"
           >
             {(
               [
@@ -150,7 +150,7 @@ export function HistoryStrip({ onJumpTo }: HistoryStripProps) {
                     playSwitch(sfxEnabled);
                     setDatasetFilter(id);
                   }}
-                  className={`rounded-[6px] px-2.5 py-1 transition-colors ${
+                  className={`min-h-[36px] rounded-[6px] px-3 py-1.5 transition-colors ${
                     selected
                       ? 'border border-[var(--metal-brass)] bg-[var(--bg-plate)] text-[var(--metal-brass)]'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -166,7 +166,7 @@ export function HistoryStrip({ onJumpTo }: HistoryStripProps) {
             <button
               type="button"
               onClick={handleSelectFour}
-              className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-1.5 text-xs font-mono-tabular text-[var(--ink-secondary)] transition-colors hover:border-[var(--metal-brass)] hover:text-[var(--ink-primary)]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3.5 py-2 text-xs font-mono-tabular text-[var(--ink-secondary)] transition-colors hover:border-[var(--metal-brass)] hover:text-[var(--ink-primary)]"
             >
               <CheckSquare className="h-3.5 w-3.5 text-[var(--metal-brass)]" />
               Select {quickSelectableIds.length} {DATASET_UI_META[targetQuickDataset].shortLabel}
@@ -177,7 +177,7 @@ export function HistoryStrip({ onJumpTo }: HistoryStripProps) {
             type="button"
             disabled={selectedIds.length < 2}
             onClick={handleOpenCompare}
-            className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] bg-[var(--metal-brass)] px-3.5 py-1.5 text-xs font-semibold text-[#0B0B0C] transition-colors hover:bg-[var(--metal-champagne)] disabled:opacity-40"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[var(--radius-control)] bg-[var(--metal-brass)] px-3.5 py-2 text-xs font-semibold text-[#0B0B0C] transition-colors hover:bg-[var(--metal-champagne)] disabled:opacity-40"
           >
             <GitCompare className="h-3.5 w-3.5" />
             Compare ({selectedIds.length}/{MAX_COMPARE})
@@ -194,7 +194,7 @@ export function HistoryStrip({ onJumpTo }: HistoryStripProps) {
                 setCompareNotice(null);
                 requestAnimationFrame(() => ScrollTrigger.refresh());
               }}
-              className="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-1.5 text-xs text-[var(--metal-brass)] hover:border-[var(--metal-brass)]"
+              className="inline-flex min-h-[38px] items-center gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-2 text-xs text-[var(--metal-brass)] hover:border-[var(--metal-brass)]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Restore defaults
@@ -210,7 +210,7 @@ export function HistoryStrip({ onJumpTo }: HistoryStripProps) {
                 setCompareNotice(null);
                 requestAnimationFrame(() => ScrollTrigger.refresh());
               }}
-              className="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-1.5 text-xs text-[var(--ink-secondary)] hover:border-[var(--risk-high)] hover:text-[var(--ink-primary)]"
+              className="inline-flex min-h-[38px] items-center gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-2 text-xs text-[var(--ink-secondary)] hover:border-[var(--risk-high)] hover:text-[var(--ink-primary)]"
             >
               <Trash2 className="h-3.5 w-3.5" />
               Clear all
@@ -256,7 +256,7 @@ export function HistoryStrip({ onJumpTo }: HistoryStripProps) {
                     <div className="flex items-start justify-between gap-2">
                       <label
                         htmlFor={`compare-chk-${item.id}`}
-                        className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[var(--ink-primary)]"
+                        className="flex min-h-[38px] cursor-pointer items-center gap-2.5 pr-2 text-xs font-semibold text-[var(--ink-primary)]"
                       >
                         <input
                           id={`compare-chk-${item.id}`}
@@ -264,17 +264,17 @@ export function HistoryStrip({ onJumpTo }: HistoryStripProps) {
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleSelect(item.id)}
-                          className="h-3.5 w-3.5 accent-[#C8A46E]"
+                          className="h-4 w-4 shrink-0 accent-[#C8A46E]"
                         />
                         <span>{item.label}</span>
                       </label>
-                      <div className="flex shrink-0 items-center gap-1.5">
+                      <div className="flex shrink-0 items-center gap-1">
                         {slotLetter && (
-                          <span className="flex h-4 w-4 items-center justify-center rounded bg-[var(--metal-brass)] font-mono-tabular text-[10px] font-bold text-[#0B0B0C]">
+                          <span className="flex h-5 w-5 items-center justify-center rounded bg-[var(--metal-brass)] font-mono-tabular text-[11px] font-bold text-[#0B0B0C]">
                             {slotLetter}
                           </span>
                         )}
-                        <span className="rounded-full border border-[var(--line-subtle)] bg-[var(--bg-void)] px-2 py-0.5 text-[10px] font-mono-tabular text-[var(--metal-brass)]">
+                        <span className="rounded-full border border-[var(--line-subtle)] bg-[var(--bg-void)] px-2.5 py-0.5 text-[11px] font-mono-tabular text-[var(--metal-brass)]">
                           {DATASET_UI_META[item.datasetId].shortLabel}
                         </span>
                         <button
@@ -284,14 +284,14 @@ export function HistoryStrip({ onJumpTo }: HistoryStripProps) {
                             deleteSavedScenario(item.id);
                             setSelectedIds((prev) => prev.filter((x) => x !== item.id));
                           }}
-                          className="text-[var(--ink-muted)] hover:text-[var(--risk-high)]"
+                          className="inline-flex h-9 w-10 sm:w-9 items-center justify-center rounded-[var(--radius-control)] text-[var(--ink-muted)] transition-colors hover:bg-[var(--bg-void)] hover:text-[var(--risk-high)]"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
                     </div>
 
-                    <div className="mt-3 flex items-baseline justify-between font-mono-tabular">
+                    <div className="mt-2 flex items-baseline justify-between font-mono-tabular">
                       <span className="text-xl font-bold" style={{ color: riskColor }}>
                         {item.prediction.probability.toFixed(1)}%
                       </span>
@@ -303,7 +303,7 @@ export function HistoryStrip({ onJumpTo }: HistoryStripProps) {
                       </span>
                     </div>
 
-                    <div className="mt-3 flex items-center justify-between border-t border-[var(--line-subtle)] pt-2.5 text-[11px] font-mono-tabular text-[var(--ink-muted)]">
+                    <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--line-subtle)] pt-3 text-[11px] font-mono-tabular text-[var(--ink-muted)]">
                       <span>{item.savedAt}</span>
                       <button
                         type="button"
@@ -311,7 +311,7 @@ export function HistoryStrip({ onJumpTo }: HistoryStripProps) {
                           playSwitch(sfxEnabled);
                           loadScenario(item.customer, item.datasetId);
                         }}
-                        className="font-semibold text-[var(--ink-primary)] hover:text-[var(--metal-brass)]"
+                        className="inline-flex min-h-[36px] items-center rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] px-3 py-1.5 text-[11px] font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--metal-brass)] hover:text-[var(--metal-brass)]"
                       >
                         Load into analyzer
                       </button>

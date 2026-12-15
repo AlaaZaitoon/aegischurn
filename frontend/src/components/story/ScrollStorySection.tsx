@@ -86,7 +86,7 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
             transient.camTarget = [rig.tx, rig.ty, rig.tz];
             transient.cardRot = [rig.rx, rig.ry, rig.rz];
 
-            const activeIdx = p < 0.16 ? 0 : p < 0.36 ? 1 : p < 0.56 ? 2 : p < 0.76 ? 3 : p < 0.9 ? 4 : 5;
+            const activeIdx = p < 0.16 ? 0 : p < 0.36 ? 1 : p < 0.52 ? 2 : p < 0.74 ? 3 : p < 0.89 ? 4 : 5;
             transient.activeLayer = activeIdx;
 
             if (progressFillRef.current) {
@@ -128,10 +128,10 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
         0,
       );
       if (heroRef.current) {
-        tl.to(heroRef.current, { opacity: 0, y: -48, duration: 12, ease: 'power2.out' }, 0);
+        tl.to(heroRef.current, { opacity: 0, y: -40, duration: 10, ease: 'power2.out' }, 0);
       }
       if (cueRef.current) {
-        tl.to(cueRef.current, { opacity: 0, duration: 8 }, 0);
+        tl.to(cueRef.current, { opacity: 0, duration: 7 }, 0);
       }
 
       // Beat 0.15 -> 0.35 (Callout 1 Left): Full 5-layer staggered explosion
@@ -140,10 +140,10 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
         {
           explode: 1.0,
           cx: 4.15 * panScale,
-          cy: isCompact ? 0.28 : 0.75,
-          cz: isCompact ? 8.2 : 6.25,
+          cy: isCompact ? 0.22 : 0.75,
+          cz: isCompact ? 8.6 : 6.25,
           tx: -0.52 * panScale,
-          ty: 0.22,
+          ty: isCompact ? -0.15 : 0.22,
           tz: 0,
           rx: 0.05,
           ry: -0.46,
@@ -153,8 +153,8 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
         15,
       );
       if (calloutRefs.current[0]) {
-        tl.to(calloutRefs.current[0], { opacity: 1, y: 0, duration: 5 }, 16);
-        tl.to(calloutRefs.current[0], { opacity: 0, y: -18, duration: 5 }, 31);
+        tl.to(calloutRefs.current[0], { opacity: 1, y: 0, duration: 4 }, 11);
+        tl.to(calloutRefs.current[0], { opacity: 0, y: -14, duration: 4 }, 30);
       }
 
       // Beat 0.35 -> 0.55 (Callout 2 Right): Layer 2 Brass EMV Chip, shift stack left (tx=+0.45) away from right callout
@@ -163,10 +163,10 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
         {
           explode: 1.0,
           cx: 3.55 * panScale,
-          cy: isCompact ? 0.2 : 0.45,
-          cz: isCompact ? 7.9 : 5.35,
+          cy: isCompact ? 0.18 : 0.45,
+          cz: isCompact ? 8.35 : 5.35,
           tx: 0.42 * panScale,
-          ty: 0.28,
+          ty: isCompact ? -0.1 : 0.28,
           tz: 0.42,
           rx: 0.04,
           ry: -0.36,
@@ -176,8 +176,8 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
         35,
       );
       if (calloutRefs.current[1]) {
-        tl.to(calloutRefs.current[1], { opacity: 1, y: 0, duration: 5 }, 37);
-        tl.to(calloutRefs.current[1], { opacity: 0, y: -18, duration: 5 }, 51);
+        tl.to(calloutRefs.current[1], { opacity: 1, y: 0, duration: 4 }, 32);
+        tl.to(calloutRefs.current[1], { opacity: 0, y: -14, duration: 4 }, 48);
       }
 
       // Beat 0.55 -> 0.75 (Callout 3 Left): Layer 3 Copper NFC Coil & 4 Product Nodes, shift stack right (tx=-0.45)
@@ -186,10 +186,10 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
         {
           explode: 1.0,
           cx: 3.45 * panScale,
-          cy: isCompact ? 0.08 : -0.05,
-          cz: isCompact ? 7.8 : 5.15,
+          cy: isCompact ? 0.1 : -0.05,
+          cz: isCompact ? 8.3 : 5.15,
           tx: -0.42 * panScale,
-          ty: 0.15,
+          ty: isCompact ? -0.12 : 0.15,
           tz: 0,
           rx: 0.03,
           ry: -0.44,
@@ -199,8 +199,8 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
         55,
       );
       if (calloutRefs.current[2]) {
-        tl.to(calloutRefs.current[2], { opacity: 1, y: 0, duration: 5 }, 57);
-        tl.to(calloutRefs.current[2], { opacity: 0, y: -18, duration: 5 }, 71);
+        tl.to(calloutRefs.current[2], { opacity: 1, y: 0, duration: 4 }, 50);
+        tl.to(calloutRefs.current[2], { opacity: 0, y: -14, duration: 4 }, 71);
       }
 
       // Beat 0.75 -> 0.90 (Callout 4 Right): Layer 4 Glass AI Prism & 8 Orbital Cubes, clear right view below TopBar
@@ -209,10 +209,10 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
         {
           explode: 1.0,
           cx: 3.4 * panScale,
-          cy: isCompact ? 0.0 : -0.32,
-          cz: isCompact ? 7.7 : 4.85,
+          cy: isCompact ? 0.05 : -0.32,
+          cz: isCompact ? 8.2 : 4.85,
           tx: 0.48 * panScale,
-          ty: 0.02,
+          ty: isCompact ? -0.15 : 0.02,
           tz: -0.48,
           rx: 0.04,
           ry: -0.5,
@@ -222,18 +222,18 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
         75,
       );
       if (calloutRefs.current[3]) {
-        tl.to(calloutRefs.current[3], { opacity: 1, y: 0, duration: 4 }, 76);
-        tl.to(calloutRefs.current[3], { opacity: 0, y: -18, duration: 4 }, 86);
+        tl.to(calloutRefs.current[3], { opacity: 1, y: 0, duration: 4 }, 73);
+        tl.to(calloutRefs.current[3], { opacity: 0, y: -14, duration: 4 }, 86);
       }
 
       // Beat 0.90 -> 1.00 (Callout 5 Bottom): Snap Reassembly cleanly before entering Regions
       tl.to(
         rig,
-        { explode: 0, cx: 0, cy: 0, cz: isCompact ? 8.1 : 5.9, tx: 0, ty: 0, tz: 0, rx: -0.05, ry: 0.16, rz: 0, duration: 10 },
+        { explode: 0, cx: 0, cy: 0, cz: isCompact ? 8.4 : 5.9, tx: 0, ty: 0, tz: 0, rx: -0.05, ry: 0.16, rz: 0, duration: 10 },
         90,
       );
       if (calloutRefs.current[4]) {
-        tl.to(calloutRefs.current[4], { opacity: 1, y: 0, duration: 5 }, 91);
+        tl.to(calloutRefs.current[4], { opacity: 1, y: 0, duration: 4 }, 88);
       }
     },
     { scope: sectionRef },
@@ -241,62 +241,64 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
 
   return (
     <section id="story" ref={sectionRef} className="relative z-20">
-      <div ref={stageRef} className="relative h-screen w-full overflow-hidden">
+      <div ref={stageRef} className="relative h-[100dvh] min-h-[600px] w-full overflow-hidden">
         {/* Hero Arrival Overlay (0% -> 14%) */}
         <div
           ref={heroRef}
-          className="pointer-events-none absolute inset-0 mx-auto flex max-w-7xl items-start px-4 pt-20 md:items-center md:px-8 md:pt-12"
+          className="pointer-events-none absolute inset-0 mx-auto flex max-w-7xl items-start px-4 pt-[74px] md:items-center md:px-8 md:pt-12"
         >
           <div className="pointer-events-auto max-w-[440px]">
-            <span className="eyebrow-tag">
-              <ShinyText>Part 01 · HUE Faculty of AI · IS Dept (ML)</ShinyText>
+            <span className="eyebrow-tag block whitespace-nowrap text-[11px] tracking-[0.06em] sm:text-xs sm:tracking-[0.1em]">
+              <ShinyText>Part 01 · HUE AI · IS Dept (ML)</ShinyText>
             </span>
             <SplitTextReveal
               key={`title-${activeDatasetId}`}
               as="h1"
               lines={dsMeta.heroTitle}
-              className="hero-headline mt-3 text-[var(--ink-primary)]"
+              className="hero-headline mt-2 sm:mt-3 text-[var(--ink-primary)]"
             />
             <BlurText
               key={`summary-${activeDatasetId}`}
               text={dsMeta.heroSummary}
-              className="mt-4 max-w-[48ch] text-base text-[var(--ink-secondary)]"
+              className="mt-2.5 sm:mt-4 max-w-[46ch] text-[13px] leading-snug sm:text-base sm:leading-normal text-[var(--ink-secondary)]"
             />
 
-            <div className="mt-6 flex flex-wrap gap-3 font-mono-tabular text-xs">
-              <div className="vault-glass glare-hover-surface relative overflow-hidden rounded-full px-3.5 py-1.5 text-[var(--ink-primary)]">
+            <div className="mt-3 sm:mt-6 flex flex-wrap gap-1.5 sm:gap-3 font-mono-tabular text-[11px] sm:text-xs">
+              <div className="vault-glass glare-hover-surface relative overflow-hidden rounded-full px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[var(--ink-primary)]">
                 {dsMeta.totalRows.toLocaleString('en-US')} Accounts
               </div>
-              <div className="vault-glass glare-hover-surface relative overflow-hidden rounded-full px-3.5 py-1.5 text-[var(--ink-primary)]">
+              <div className="vault-glass glare-hover-surface relative overflow-hidden rounded-full px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[var(--ink-primary)]">
                 8 ML Models
               </div>
-              <div className="vault-glass glare-hover-surface relative overflow-hidden rounded-full px-3.5 py-1.5 text-[var(--metal-brass)]">
+              <div className="vault-glass glare-hover-surface relative overflow-hidden rounded-full px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[var(--metal-brass)]">
                 {championAuc.toFixed(4)} Champion AUC
               </div>
-              <div className="vault-glass glare-hover-surface relative overflow-hidden rounded-full px-3.5 py-1.5 text-[var(--ink-secondary)]">
+              <div className="vault-glass glare-hover-surface relative overflow-hidden rounded-full px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[var(--ink-secondary)]">
                 <RotatingText key={`rot-${activeDatasetId}`} texts={dsMeta.heroRotatingFacts} />
               </div>
             </div>
           </div>
         </div>
 
-        {/* Scroll Cue at bottom-left */}
+        {/* Centered Scroll Cue on mobile, bottom-left on desktop */}
         <div
           ref={cueRef}
-          className="pointer-events-none absolute bottom-24 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap text-xs font-mono-tabular text-[var(--ink-secondary)] sm:bottom-20 sm:left-8 sm:translate-x-0"
+          className="pointer-events-none absolute inset-x-0 bottom-[66px] flex justify-center sm:inset-x-auto sm:bottom-20 sm:left-8 sm:justify-start"
         >
-          <ArrowDown className="h-3.5 w-3.5 animate-bounce text-[var(--metal-brass)]" />
-          <span>Scroll to open the card</span>
+          <div className="flex items-center gap-2 whitespace-nowrap text-xs font-mono-tabular text-[var(--ink-secondary)]">
+            <ArrowDown className="h-3.5 w-3.5 animate-bounce text-[var(--metal-brass)]" />
+            <span>Scroll to open the card</span>
+          </div>
         </div>
 
         {/* Non-Colliding Outer-Rail Frosted Callout Cards (center 44% stays completely clear for 3D scene) */}
         {callouts.map((callout, idx) => {
           const posClass =
             callout.side === 'left'
-              ? 'bottom-20 left-4 right-4 sm:right-auto sm:top-1/2 sm:bottom-auto sm:left-8 sm:-translate-y-1/2 sm:max-w-[340px]'
+              ? 'bottom-[68px] left-4 right-4 sm:right-auto sm:top-1/2 sm:bottom-auto sm:left-8 sm:-translate-y-1/2 sm:max-w-[340px]'
               : callout.side === 'right'
-                ? 'bottom-20 left-4 right-4 sm:left-auto sm:top-1/2 sm:bottom-auto sm:right-14 sm:-translate-y-1/2 sm:max-w-[340px]'
-                : 'bottom-20 left-4 right-4 sm:left-8 sm:right-auto sm:max-w-[400px]';
+                ? 'bottom-[68px] left-4 right-4 sm:left-auto sm:top-1/2 sm:bottom-auto sm:right-14 sm:-translate-y-1/2 sm:max-w-[340px]'
+                : 'bottom-[68px] left-4 right-4 sm:bottom-20 sm:left-8 sm:right-auto sm:max-w-[400px]';
 
           return (
             <div
@@ -304,19 +306,20 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
               ref={(el) => {
                 calloutRefs.current[idx] = el;
               }}
-              className={`vault-glass glare-hover-surface pointer-events-auto absolute z-20 overflow-hidden p-5 ${posClass}`}
+              className={`vault-glass glare-hover-surface pointer-events-auto absolute z-20 overflow-hidden p-3.5 sm:p-5 ${posClass}`}
             >
-              <span className="eyebrow-tag text-[var(--metal-brass)]">{callout.layer}</span>
-              <h2 className="mt-1.5 font-display text-xl font-bold text-[var(--ink-primary)]">
+              <span className="eyebrow-tag text-[11px] text-[var(--metal-brass)]">{callout.layer}</span>
+              <h2 className="mt-1 font-display text-lg sm:text-xl font-bold text-[var(--ink-primary)]">
                 {callout.title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {callout.body}
               </p>
               {callout.id === 'callout-5' && (
-                <div className="mt-4">
+                <div className="mt-3 sm:mt-4">
                   <StarBorder>
                     <SpecularButton
+                      className="min-h-[40px] w-full sm:w-auto"
                       data-cursor-label="ANALYZER"
                       data-cursor-sound="primary"
                       onClick={() => {

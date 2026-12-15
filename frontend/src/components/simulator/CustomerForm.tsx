@@ -129,14 +129,14 @@ function EuCustomerFields({
               prefix="$"
               onChange={(v) => patch({ Balance: Math.round(v) })}
             />
-            <div className="flex items-center justify-between text-[11px] font-mono-tabular">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tabular">
               <span className="text-[var(--ink-muted)]">
                 36.17% of accounts hold a $0.00 balance
               </span>
               <button
                 type="button"
                 onClick={() => patch({ Balance: customer.Balance === 0 ? 115000 : 0 }, true)}
-                className="rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-2 py-0.5 text-[var(--ink-secondary)] transition-colors hover:border-[var(--metal-brass)] hover:text-[var(--ink-primary)]"
+                className="min-h-[36px] whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-1.5 text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--metal-brass)] hover:text-[var(--ink-primary)]"
               >
                 {customer.Balance === 0 ? 'Restore $115k' : 'Set $0 Balance'}
               </button>
@@ -164,7 +164,7 @@ function EuCustomerFields({
           </legend>
 
           <div className="space-y-2">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
               <span className="text-xs font-medium text-[var(--ink-secondary)]">Products Held</span>
               <span className={`text-[11px] font-mono-tabular font-medium ${productHint.tone}`}>
                 {productHint.text}
@@ -178,7 +178,7 @@ function EuCustomerFields({
                     key={count}
                     type="button"
                     onClick={() => patch({ NumOfProducts: count }, true)}
-                    className="relative rounded-[6px] py-2 text-xs font-mono-tabular font-semibold text-[var(--ink-primary)]"
+                    className="relative min-h-[38px] rounded-[6px] py-2 text-xs font-mono-tabular font-semibold text-[var(--ink-primary)]"
                   >
                     {selected && (
                       <motion.span
@@ -235,7 +235,7 @@ function EuCustomerFields({
                       key={label}
                       type="button"
                       onClick={() => patch({ IsActiveMember: flag }, true)}
-                      className="relative rounded-[6px] py-1.5 text-xs font-mono-tabular font-medium"
+                      className="relative min-h-[38px] rounded-[6px] py-2 text-xs font-mono-tabular font-medium"
                     >
                       {selected && (
                         <motion.span
@@ -268,7 +268,7 @@ function EuCustomerFields({
                       key={label}
                       type="button"
                       onClick={() => patch({ HasCrCard: flag }, true)}
-                      className="relative rounded-[6px] py-1.5 text-xs font-mono-tabular font-medium"
+                      className="relative min-h-[38px] rounded-[6px] py-2 text-xs font-mono-tabular font-medium"
                     >
                       {selected && (
                         <motion.span
@@ -312,7 +312,7 @@ function EuCustomerFields({
                       key={geo}
                       type="button"
                       onClick={() => patch({ Geography: geo }, true)}
-                      className="relative rounded-[6px] py-1.5 text-xs font-mono-tabular font-medium"
+                      className="relative min-h-[38px] rounded-[6px] py-2 text-xs font-mono-tabular font-medium"
                     >
                       {selected && (
                         <motion.span
@@ -340,7 +340,7 @@ function EuCustomerFields({
                       key={gen}
                       type="button"
                       onClick={() => patch({ Gender: gen }, true)}
-                      className="relative rounded-[6px] py-1.5 text-xs font-mono-tabular font-medium"
+                      className="relative min-h-[38px] rounded-[6px] py-2 text-xs font-mono-tabular font-medium"
                     >
                       {selected && (
                         <motion.span
@@ -443,7 +443,7 @@ function CreditCustomerFields({
                     true,
                   )
                 }
-                className="rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-2 py-0.5 text-[var(--ink-secondary)] transition-colors hover:border-[var(--metal-brass)] hover:text-[var(--ink-primary)]"
+                className="min-h-[36px] whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-1.5 text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--metal-brass)] hover:text-[var(--ink-primary)]"
               >
                 {customer.Total_Revolving_Bal === 0 ? 'Restore $1,500 Bal' : 'Set $0 Paydown'}
               </button>
@@ -493,7 +493,7 @@ function CreditCustomerFields({
               <span className="mb-1.5 block text-xs font-medium text-[var(--ink-secondary)]">
                 Inactive Months (12m)
               </span>
-              <div className="grid grid-cols-7 gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] p-1">
+              <div className="grid grid-cols-4 gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] p-1 sm:grid-cols-7">
                 {[0, 1, 2, 3, 4, 5, 6].map((mo) => {
                   const selected = customer.Months_Inactive_12_mon === mo;
                   return (
@@ -501,7 +501,7 @@ function CreditCustomerFields({
                       key={mo}
                       type="button"
                       onClick={() => patch({ Months_Inactive_12_mon: mo }, true)}
-                      className="relative rounded-[6px] py-1.5 text-xs font-mono-tabular font-semibold"
+                      className="relative min-h-[38px] rounded-[6px] py-2 text-xs font-mono-tabular font-semibold"
                     >
                       {selected && (
                         <motion.span
@@ -521,7 +521,7 @@ function CreditCustomerFields({
               <span className="mb-1.5 block text-xs font-medium text-[var(--ink-secondary)]">
                 Products Held
               </span>
-              <div className="grid grid-cols-6 gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] p-1">
+              <div className="grid grid-cols-3 gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] p-1 sm:grid-cols-6">
                 {[1, 2, 3, 4, 5, 6].map((cnt) => {
                   const selected = customer.Total_Relationship_Count === cnt;
                   return (
@@ -529,7 +529,7 @@ function CreditCustomerFields({
                       key={cnt}
                       type="button"
                       onClick={() => patch({ Total_Relationship_Count: cnt }, true)}
-                      className="relative rounded-[6px] py-1.5 text-xs font-mono-tabular font-semibold"
+                      className="relative min-h-[38px] rounded-[6px] py-2 text-xs font-mono-tabular font-semibold"
                     >
                       {selected && (
                         <motion.span
@@ -547,7 +547,7 @@ function CreditCustomerFields({
           </div>
 
           <div>
-            <div className="mb-1.5 flex items-center justify-between">
+            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1.5">
               <span className="text-xs font-medium text-[var(--ink-secondary)]">
                 Support Contacts (12m)
               </span>
@@ -559,7 +559,7 @@ function CreditCustomerFields({
                 </span>
               )}
             </div>
-            <div className="grid grid-cols-7 gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] p-1">
+            <div className="grid grid-cols-4 gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] p-1 sm:grid-cols-7">
               {[0, 1, 2, 3, 4, 5, 6].map((cnt) => {
                 const selected = customer.Contacts_Count_12_mon === cnt;
                 return (
@@ -567,7 +567,7 @@ function CreditCustomerFields({
                     key={cnt}
                     type="button"
                     onClick={() => patch({ Contacts_Count_12_mon: cnt }, true)}
-                    className="relative rounded-[6px] py-1.5 text-xs font-mono-tabular font-semibold"
+                    className="relative min-h-[38px] rounded-[6px] py-2 text-xs font-mono-tabular font-semibold"
                   >
                     {selected && (
                       <motion.span
@@ -617,7 +617,7 @@ function CreditCustomerFields({
             <span className="mb-1.5 block text-xs font-medium text-[var(--ink-secondary)]">
               Card Tier
             </span>
-            <div className="grid grid-cols-4 gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] p-1">
+            <div className="grid grid-cols-2 gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] p-1 sm:grid-cols-4">
               {(['Blue', 'Silver', 'Gold', 'Platinum'] as CardCategory[]).map((tier) => {
                 const selected = customer.Card_Category === tier;
                 return (
@@ -625,7 +625,7 @@ function CreditCustomerFields({
                     key={tier}
                     type="button"
                     onClick={() => patch({ Card_Category: tier }, true)}
-                    className="relative rounded-[6px] py-1.5 text-xs font-mono-tabular font-medium"
+                    className="relative min-h-[38px] rounded-[6px] py-2 text-xs font-mono-tabular font-medium"
                   >
                     {selected && (
                       <motion.span
@@ -682,7 +682,7 @@ function CreditCustomerFields({
                       key={g}
                       type="button"
                       onClick={() => patch({ Gender: g }, true)}
-                      className="relative rounded-[6px] py-1.5 text-xs font-mono-tabular font-medium"
+                      className="relative min-h-[38px] rounded-[6px] py-2 text-xs font-mono-tabular font-medium"
                     >
                       {selected && (
                         <motion.span
@@ -717,7 +717,7 @@ function CreditCustomerFields({
                 name="Income_Category"
                 value={customer.Income_Category}
                 onChange={(e) => patch({ Income_Category: e.target.value as IncomeCategory }, true)}
-                className="w-full rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] px-2.5 py-2 font-mono-tabular text-xs text-[var(--ink-primary)] focus:border-[var(--metal-brass)] focus:outline-none"
+                className="min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] px-2.5 py-2 font-mono-tabular text-xs text-[var(--ink-primary)] focus:border-[var(--metal-brass)] focus:outline-none"
               >
                 {INCOME_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
@@ -734,7 +734,7 @@ function CreditCustomerFields({
                 name="Education_Level"
                 value={customer.Education_Level}
                 onChange={(e) => patch({ Education_Level: e.target.value as EducationLevel }, true)}
-                className="w-full rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] px-2.5 py-2 font-mono-tabular text-xs text-[var(--ink-primary)] focus:border-[var(--metal-brass)] focus:outline-none"
+                className="min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] px-2.5 py-2 font-mono-tabular text-xs text-[var(--ink-primary)] focus:border-[var(--metal-brass)] focus:outline-none"
               >
                 {EDUCATION_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
@@ -751,7 +751,7 @@ function CreditCustomerFields({
                 name="Marital_Status"
                 value={customer.Marital_Status}
                 onChange={(e) => patch({ Marital_Status: e.target.value as MaritalStatus }, true)}
-                className="w-full rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] px-2.5 py-2 font-mono-tabular text-xs text-[var(--ink-primary)] focus:border-[var(--metal-brass)] focus:outline-none"
+                className="min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] px-2.5 py-2 font-mono-tabular text-xs text-[var(--ink-primary)] focus:border-[var(--metal-brass)] focus:outline-none"
               >
                 {MARITAL_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>

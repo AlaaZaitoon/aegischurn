@@ -30,14 +30,14 @@ export function RotatingText({
   }
 
   return (
-    <span className={`relative inline-flex overflow-hidden align-middle ${className}`}>
-      <AnimatePresence mode="wait">
+    <span className={`relative inline-flex min-h-[1.25em] items-center overflow-hidden align-middle ${className}`}>
+      <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={current}
-          initial={{ opacity: 0, y: 8, filter: 'blur(4px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          exit={{ opacity: 0, y: -8, filter: 'blur(4px)' }}
-          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           className="inline-block whitespace-nowrap"
         >
           {current}

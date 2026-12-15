@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronUp, GripVertical } from 'lucide-react';
+import { GripVertical, Minus, Plus } from 'lucide-react';
 import { playTick } from '../../lib/sfx';
 import { useChurnStore } from '../../stores/useChurnStore';
 
@@ -65,7 +65,7 @@ export function ScrubField({
 
   return (
     <div
-      className={`relative flex items-center rounded-[var(--radius-control)] border bg-[var(--bg-void)] py-0.5 pl-1 pr-1 transition-colors ${
+      className={`relative flex min-h-[40px] sm:min-h-[34px] items-center rounded-[var(--radius-control)] border bg-[var(--bg-void)] px-1 py-0.5 transition-colors ${
         dragging
           ? 'border-[var(--metal-brass)] shadow-[0_0_12px_rgba(200,164,110,0.2)]'
           : 'border-[var(--line-subtle)] focus-within:border-[var(--metal-brass)]/70'
@@ -78,7 +78,7 @@ export function ScrubField({
         style={{ width: `${fillPct.toFixed(1)}%` }}
       />
 
-      {/* Horizontal Drag Scrub Handle */}
+      {/* Horizontal Drag Scrub Handle (desktop fine pointers) */}
       <button
         type="button"
         tabIndex={-1}
@@ -122,90 +122,96 @@ export function ScrubField({
           setDeltaLabel(null);
           document.documentElement.style.cursor = '';
         }}
-        className="relative z-10 flex h-6 w-4 cursor-ew-resize items-center justify-center rounded-[4px] text-[var(--ink-muted)] transition-colors hover:text-[var(--metal-brass)]"
+        className="relative z-10 hidden h-7 w-5 cursor-ew-resize items-center justify-center rounded-[4px] text-[var(--ink-muted)] transition-colors hover:text-[var(--metal-brass)] sm:flex"
       >
-        <GripVertical className="h-3 w-3" />
+        <GripVertical className="h-3.5 w-3.5" />
       </button>
 
-      {prefix && (
-        <span className="relative z-10 mr-0.5 text-xs font-mono-tabular text-[var(--ink-muted)]">
-          {prefix}
-        </span>
-      )}
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label={`Decrease ${label}`}
+        onClick={(e) => {
+          playTick(sfxEnabled);
+          nudge(-1, e.shiftKey, e.altKey);
+        }}
+        className="relative z-10 flex h-9 w-10 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-[5px] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-plate)] hover:text-[var(--metal-brass)] active:text-[var(--metal-champagne)]"
+      >
+        <Minus className="h-3.5 w-3.5" />
+      </button>
 
-      <input
-        id={id}
-        type="text"
-        inputMode="decimal"
-        role="spinbutton"
-        aria-label={label}
-        aria-valuemin={min}
-        aria-valuemax={max}
-        aria-valuenow={quantize(value)}
-        value={draft !== null ? draft : formatVal(value)}
-        onFocus={(e) => {
-          setDraft(formatVal(value));
-          e.target.select();
-        }}
-        onChange={(e) => {
-          const cleaned = e.target.value.replace(/[^\d.-]/g, '');
-          setDraft(cleaned);
-          const parsed = Number(cleaned);
-          if (Number.isFinite(parsed) && parsed >= min) {
-            onChange(clamp(parsed));
-          }
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            nudge(1, e.shiftKey, e.altKey);
-          } else if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            nudge(-1, e.shiftKey, e.altKey);
-          } else if (e.key === 'Enter' || e.key === 'Escape') {
-            e.currentTarget.blur();
-          }
-        }}
-        onBlur={() => {
-          if (draft !== null) {
-            const parsed = Number(draft);
-            if (Number.isFinite(parsed)) onChange(clamp(parsed));
-            setDraft(null);
-          }
-        }}
-        className="relative z-10 w-[68px] bg-transparent text-right text-xs font-mono-tabular font-semibold text-[var(--ink-primary)] focus:outline-none"
-      />
+      <div className="relative z-10 flex items-center px-1">
+        {prefix && (
+          <span className="mr-0.5 text-xs font-mono-tabular text-[var(--ink-muted)]">
+            {prefix}
+          </span>
+        )}
 
-      {suffix && (
-        <span className="relative z-10 ml-1 text-xs font-mono-tabular text-[var(--ink-muted)]">
-          {suffix}
-        </span>
-      )}
+        <input
+          id={id}
+          type="text"
+          inputMode="decimal"
+          role="spinbutton"
+          aria-label={label}
+          aria-valuemin={min}
+          aria-valuemax={max}
+          aria-valuenow={quantize(value)}
+          value={draft !== null ? draft : formatVal(value)}
+          onFocus={(e) => {
+            setDraft(formatVal(value));
+            e.target.select();
+          }}
+          onChange={(e) => {
+            const cleaned = e.target.value.replace(/[^\d.-]/g, '');
+            setDraft(cleaned);
+            const parsed = Number(cleaned);
+            if (Number.isFinite(parsed) && parsed >= min) {
+              onChange(clamp(parsed));
+            }
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              nudge(1, e.shiftKey, e.altKey);
+            } else if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              nudge(-1, e.shiftKey, e.altKey);
+            } else if (e.key === 'Enter' || e.key === 'Escape') {
+              e.currentTarget.blur();
+            }
+          }}
+          onBlur={() => {
+            if (draft !== null) {
+              const parsed = Number(draft);
+              if (Number.isFinite(parsed)) onChange(clamp(parsed));
+              setDraft(null);
+            }
+          }}
+          className="h-9 sm:h-7 w-[58px] sm:w-[68px] bg-transparent text-center text-[13px] sm:text-xs font-mono-tabular font-semibold text-[var(--ink-primary)] focus:outline-none"
+        />
 
-      {/* Custom Brushed Brass Micro Steppers */}
-      <div className="relative z-10 ml-1.5 flex flex-col border-l border-[var(--line-subtle)] pl-1">
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-label={`Increase ${label}`}
-          onClick={(e) => nudge(1, e.shiftKey, e.altKey)}
-          className="flex h-3 w-4 items-center justify-center rounded-t-[3px] text-[var(--ink-muted)] transition-colors hover:bg-[var(--bg-plate)] hover:text-[var(--metal-brass)] active:text-[var(--metal-champagne)]"
-        >
-          <ChevronUp className="h-2.5 w-2.5" />
-        </button>
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-label={`Decrease ${label}`}
-          onClick={(e) => nudge(-1, e.shiftKey, e.altKey)}
-          className="flex h-3 w-4 items-center justify-center rounded-b-[3px] text-[var(--ink-muted)] transition-colors hover:bg-[var(--bg-plate)] hover:text-[var(--metal-brass)] active:text-[var(--metal-champagne)]"
-        >
-          <ChevronDown className="h-2.5 w-2.5" />
-        </button>
+        {suffix && (
+          <span className="ml-0.5 text-xs font-mono-tabular text-[var(--ink-muted)]">
+            {suffix}
+          </span>
+        )}
       </div>
 
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label={`Increase ${label}`}
+        onClick={(e) => {
+          playTick(sfxEnabled);
+          nudge(1, e.shiftKey, e.altKey);
+        }}
+        className="relative z-10 flex h-9 w-10 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-[5px] border-l border-[var(--line-subtle)] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-plate)] hover:text-[var(--metal-brass)] active:text-[var(--metal-champagne)]"
+      >
+        <Plus className="h-3.5 w-3.5" />
+      </button>
+
       {dragging && deltaLabel && (
-        <span className="pointer-events-none absolute -top-7 right-0 z-20 rounded-full bg-[var(--metal-brass)] px-2 py-0.5 text-[10px] font-mono-tabular font-bold text-[#0B0B0C] shadow">
+        <span className="pointer-events-none absolute -top-7 right-0 z-20 rounded-full bg-[var(--metal-brass)] px-2 py-0.5 text-[11px] font-mono-tabular font-bold text-[#0B0B0C] shadow">
           {deltaLabel}
         </span>
       )}

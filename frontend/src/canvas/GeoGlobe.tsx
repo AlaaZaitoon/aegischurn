@@ -165,12 +165,12 @@ export function GeoGlobe({ activeCountry, geoStats }: GeoGlobeProps) {
       data-cursor-target
       data-cursor-mode="pip"
       data-cursor-label="SPIN GLOBE"
-      className="relative mx-auto aspect-square w-full max-w-[480px] select-none"
+      className="relative mx-auto aspect-square w-full max-w-[min(100%,460px)] select-none"
     >
       <canvas
         ref={canvasRef}
         aria-label={`Interactive 3D globe centered on ${activeCountry}`}
-        className="h-full w-full cursor-grab active:cursor-grabbing"
+        className="h-full w-full touch-pan-y cursor-grab active:cursor-grabbing"
         onPointerDown={(e) => {
           draggingRef.current = { active: true, lastX: e.clientX, lastY: e.clientY };
         }}

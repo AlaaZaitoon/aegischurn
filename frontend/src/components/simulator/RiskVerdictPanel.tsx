@@ -71,13 +71,15 @@ export function RiskVerdictPanel() {
     <SpotlightVaultCard className="space-y-5 p-5 sm:p-6">
       {/* Live Docked 3D Card Viewport Slot */}
       <div>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span
               className="h-2 w-2 rounded-full"
               style={{ backgroundColor: riskMeta.color }}
             />
-            <span className="eyebrow-tag text-[var(--ink-secondary)]">Live 3D Card Sync</span>
+            <span className="eyebrow-tag whitespace-nowrap text-[11px] text-[var(--ink-secondary)]">
+              Live 3D Card Sync
+            </span>
           </div>
 
           <button
@@ -88,10 +90,10 @@ export function RiskVerdictPanel() {
               playFlipWhoosh(sfxEnabled);
               toggleCardFlipped();
             }}
-            className="glare-hover-surface relative inline-flex items-center gap-1.5 overflow-hidden rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-1 text-xs font-mono-tabular text-[var(--ink-primary)] transition-colors hover:border-[var(--metal-brass)]"
+            className="glare-hover-surface relative inline-flex min-h-[38px] shrink-0 items-center gap-1.5 overflow-hidden whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-1.5 text-xs font-mono-tabular text-[var(--ink-primary)] transition-colors hover:border-[var(--metal-brass)]"
           >
             <RotateCw className="h-3.5 w-3.5 text-[var(--metal-brass)]" />
-            {cardFlipped ? 'Show Front' : 'Flip 180 deg'}
+            {cardFlipped ? 'Show Front' : 'Flip 180°'}
           </button>
         </div>
 
@@ -100,21 +102,24 @@ export function RiskVerdictPanel() {
           data-cursor-target
           data-cursor-mode="pip"
           data-cursor-label="DRAG 3D CARD"
-          onMouseMove={(e) => {
+          onPointerMove={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();
             const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
             const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
             useChurnStore.getState().transient.slotHover = [nx, ny];
           }}
-          onMouseLeave={() => {
+          onPointerLeave={() => {
             useChurnStore.getState().transient.slotHover = [0, 0];
           }}
-          className="relative mt-3 flex h-[270px] w-full items-center justify-center rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[#0E0E10]"
+          onPointerUp={() => {
+            useChurnStore.getState().transient.slotHover = [0, 0];
+          }}
+          className="relative mt-3 flex h-[230px] sm:h-[270px] w-full touch-pan-y items-center justify-center rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[#0E0E10]"
         >
           {webglFailed && <CssCardFallback />}
         </div>
         <p className="mt-1.5 text-center text-[11px] font-mono-tabular text-[var(--ink-muted)]">
-          Hover card to inspect foil angle
+          Move or drag card to tilt · Tap Flip for 8 models
         </p>
       </div>
 
@@ -228,14 +233,14 @@ export function RiskVerdictPanel() {
               Decision cutoff: {(prediction?.threshold_used ?? 0.5).toFixed(2)} (
               {prediction?.prediction === 1 ? 'Flag Exit' : 'Flag Stay'})
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => {
                   playPopDetent(sfxEnabled);
                   setUseOptimalThreshold(!useOptimalThreshold);
                 }}
-                className="rounded border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-2 py-0.5 text-[10px] hover:border-[var(--metal-brass)]"
+                className="min-h-[36px] rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-1.5 text-[11px] transition-colors hover:border-[var(--metal-brass)]"
               >
                 {useOptimalThreshold ? 'Using tau* Optimal' : 'Using 0.50 Default'}
               </button>
@@ -245,9 +250,9 @@ export function RiskVerdictPanel() {
                   playGlassChime(sfxEnabled);
                   lockCurrentBaseline();
                 }}
-                className="inline-flex items-center gap-1 rounded border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-2 py-0.5 text-[10px] hover:border-[var(--metal-brass)]"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-1.5 text-[11px] transition-colors hover:border-[var(--metal-brass)]"
               >
-                <Pin className="h-2.5 w-2.5 text-[var(--metal-brass)]" />
+                <Pin className="h-3 w-3 text-[var(--metal-brass)]" />
                 Pin Baseline
               </button>
             </div>
@@ -255,9 +260,9 @@ export function RiskVerdictPanel() {
         </div>
 
         {/* Grounded Dataset Exposure & Consensus Strip */}
-        <div className="grid grid-cols-3 gap-2.5 border-t border-[var(--line-subtle)] pt-4 font-mono-tabular">
-          <div className="glare-hover-surface relative overflow-hidden rounded-[var(--radius-control)] bg-[var(--bg-void)] p-3">
-            <div className="text-[10px] text-[var(--ink-muted)]">
+        <div className="grid grid-cols-2 gap-2.5 border-t border-[var(--line-subtle)] pt-4 font-mono-tabular sm:grid-cols-3">
+          <div className="glare-hover-surface relative min-w-0 overflow-hidden rounded-[var(--radius-control)] bg-[var(--bg-void)] p-3">
+            <div className="text-[11px] text-[var(--ink-muted)]">
               {isCredit ? 'SPEND AT RISK' : 'BALANCE AT RISK'}
             </div>
             <div className="mt-1 text-base font-bold text-[var(--metal-brass)] sm:text-lg">
@@ -269,8 +274,8 @@ export function RiskVerdictPanel() {
             </div>
           </div>
 
-          <div className="glare-hover-surface relative overflow-hidden rounded-[var(--radius-control)] bg-[var(--bg-void)] p-3">
-            <div className="text-[10px] text-[var(--ink-muted)]">
+          <div className="glare-hover-surface relative min-w-0 overflow-hidden rounded-[var(--radius-control)] bg-[var(--bg-void)] p-3">
+            <div className="text-[11px] text-[var(--ink-muted)]">
               {isCredit ? 'CREDIT LIMIT' : 'ACCOUNT BALANCE'}
             </div>
             <div className="mt-1 text-base font-bold text-[var(--ink-primary)] sm:text-lg">
@@ -281,9 +286,9 @@ export function RiskVerdictPanel() {
             </div>
           </div>
 
-          <div className="glare-hover-surface relative overflow-hidden rounded-[var(--radius-control)] bg-[var(--bg-void)] p-3">
-            <div className="text-[10px] text-[var(--ink-muted)]">MODEL VOTE</div>
-            <div className="mt-1 text-base font-bold text-[var(--ink-primary)] sm:text-lg">
+          <div className="glare-hover-surface relative col-span-2 flex min-w-0 items-center justify-between overflow-hidden rounded-[var(--radius-control)] bg-[var(--bg-void)] p-3 sm:col-span-1 sm:block">
+            <div className="text-[11px] text-[var(--ink-muted)]">MODEL VOTE</div>
+            <div className="text-base font-bold text-[var(--ink-primary)] sm:mt-1 sm:text-lg">
               {prediction ? `${consensusFlags}/${prediction.model_consensus.length} exit` : '--'}
             </div>
           </div>
@@ -307,15 +312,15 @@ export function RiskVerdictPanel() {
         )}
 
         {/* Quick Actions Row */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line-subtle)] pt-3">
-          <div className="flex flex-wrap gap-2">
+        <div className="flex flex-col gap-2 border-t border-[var(--line-subtle)] pt-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
             <button
               type="button"
               data-cursor-label="SAVE"
               data-cursor-sound="primary"
               onClick={handleSaveScenario}
               disabled={!prediction}
-              className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--metal-brass)] disabled:opacity-45"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--metal-brass)] disabled:opacity-45 sm:px-3"
             >
               {savedNotice ? (
                 <Check className="h-3.5 w-3.5 text-[var(--risk-low)]" />
@@ -329,29 +334,31 @@ export function RiskVerdictPanel() {
               type="button"
               data-cursor-label="REPORT"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--metal-brass)]"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--metal-brass)] sm:px-3"
             >
               <Printer className="h-3.5 w-3.5 text-[var(--metal-brass)]" />
-              Print report
+              <span className="sm:hidden">Report</span>
+              <span className="hidden sm:inline">Print report</span>
             </button>
 
             <button
               type="button"
               data-cursor-label="SHARE"
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--metal-brass)]"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--metal-brass)] sm:px-3"
             >
               {copied ? (
                 <Check className="h-3.5 w-3.5 text-[var(--risk-low)]" />
               ) : (
                 <Link2 className="h-3.5 w-3.5 text-[var(--metal-brass)]" />
               )}
-              {copied ? 'Link copied' : 'Copy link'}
+              <span className="sm:hidden">{copied ? 'Copied' : 'Share'}</span>
+              <span className="hidden sm:inline">{copied ? 'Link copied' : 'Copy link'}</span>
             </button>
           </div>
 
           {prediction && (
-            <span className="text-[11px] font-mono-tabular text-[var(--ink-muted)]">
+            <span className="text-right text-[11px] font-mono-tabular text-[var(--ink-muted)] sm:text-left">
               {prediction.inference_ms.toFixed(1)} ms
             </span>
           )}

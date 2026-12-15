@@ -52,7 +52,7 @@ export function AblationBanner() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] p-1 font-mono-tabular text-xs">
+        <div className="grid w-full grid-cols-1 gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] p-1 font-mono-tabular text-xs sm:inline-flex sm:w-auto sm:flex-wrap">
           {(
             [
               ['ablation', 'Feature & Imbalance (Sec 3/5)'],
@@ -67,7 +67,7 @@ export function AblationBanner() {
                 playSwitch(sfxEnabled);
                 setTab(id);
               }}
-              className={`rounded px-3 py-1.5 transition-colors ${
+              className={`min-h-[38px] rounded px-3 py-2 text-left transition-colors sm:text-center ${
                 tab === id
                   ? 'bg-[var(--bg-plate)] text-[var(--metal-brass)]'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -196,7 +196,47 @@ export function AblationBanner() {
             </span>
           </div>
 
-          <div className="mt-4 overflow-x-auto">
+          {/* Mobile Scaling Comparison Cards */}
+          <div className="mt-4 space-y-2.5 md:hidden">
+            {scaling_ablation.map((row) => (
+              <div
+                key={`mob-${row.model_id}-${row.scaler}`}
+                className="rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] p-3 font-mono-tabular text-xs"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-semibold text-[var(--ink-primary)]">{row.model_name}</span>
+                  <span className="rounded-full border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-2.5 py-0.5 text-[11px] text-[var(--metal-brass)]">
+                    {SCALER_LABELS[row.scaler]}
+                  </span>
+                </div>
+                <div className="mt-2 grid grid-cols-2 gap-2 border-t border-[var(--line-subtle)] pt-2">
+                  <div>
+                    <span className="text-[11px] text-[var(--ink-muted)]">CV AUC: </span>
+                    <span className="font-bold text-[var(--ink-primary)]">
+                      {row.cv_roc_auc.toFixed(4)}
+                    </span>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-[11px] text-[var(--ink-muted)]">F1: </span>
+                    <span className="font-semibold text-[var(--ink-primary)]">
+                      {row.test_f1.toFixed(4)}
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className={`mt-1.5 text-[11px] ${
+                    row.scaler === 'none' || !row.converged
+                      ? 'text-[var(--risk-mod)]'
+                      : 'text-[var(--risk-low)]'
+                  }`}
+                >
+                  {row.note}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 hidden overflow-x-auto md:block">
             <table className="w-full text-left text-xs font-mono-tabular">
               <thead className="bg-[var(--bg-plate)] text-[11px] uppercase text-[var(--ink-secondary)]">
                 <tr>
@@ -247,7 +287,7 @@ export function AblationBanner() {
               </h3>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 font-mono-tabular text-[11px]">
+            <div className="flex flex-wrap gap-1.5 font-mono-tabular text-xs">
               {gridKeys.map((k) => (
                 <button
                   key={k}
@@ -256,7 +296,7 @@ export function AblationBanner() {
                     playPopDetent(sfxEnabled);
                     setGridModel(k);
                   }}
-                  className={`rounded-full border px-2.5 py-1 transition-colors ${
+                  className={`min-h-[38px] rounded-full border px-3 py-1.5 transition-colors ${
                     activeGridKey === k
                       ? 'border-[var(--metal-brass)] bg-[var(--bg-plate)] text-[var(--metal-brass)]'
                       : 'border-[var(--line-subtle)] bg-[var(--bg-void)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -268,7 +308,36 @@ export function AblationBanner() {
             </div>
           </div>
 
-          <div className="mt-4 overflow-x-auto">
+          {/* Mobile GridSearch Cards */}
+          <div className="mt-4 space-y-2.5 md:hidden">
+            {activeGridRows.map((entry, idx) => (
+              <div
+                key={`mob-${activeGridKey}-${idx}`}
+                className={`rounded-[var(--radius-control)] border p-3 font-mono-tabular text-xs ${
+                  idx === 0
+                    ? 'border-[var(--metal-brass)]/60 bg-[var(--bg-plate)]/50'
+                    : 'border-[var(--line-subtle)] bg-[var(--bg-void)]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-[var(--metal-brass)]">Rank #{entry.rank}</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-semibold text-[var(--risk-low)]">
+                      {entry.mean_cv_auc.toFixed(4)}
+                    </span>
+                    <span className="text-[11px] text-[var(--ink-secondary)]">
+                      +/- {entry.std_cv_auc.toFixed(4)}
+                    </span>
+                  </div>
+                </div>
+                <div className="mt-1.5 break-all text-[11px] leading-relaxed text-[var(--ink-primary)]">
+                  {formatParamSummary(entry.params)}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 hidden overflow-x-auto md:block">
             <table className="w-full text-left text-xs font-mono-tabular">
               <thead className="bg-[var(--bg-plate)] text-[11px] uppercase text-[var(--ink-secondary)]">
                 <tr>

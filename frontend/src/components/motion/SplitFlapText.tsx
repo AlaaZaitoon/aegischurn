@@ -54,26 +54,32 @@ export function SplitFlapText({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [normalized, reduced]);
 
-  const tileDims = size === 'md' ? 'h-7 min-w-[20px] text-xs px-1' : 'h-5 min-w-[15px] text-[10px] px-0.5';
+  const tileDims = size === 'md' ? 'h-7 min-w-[20px] text-xs px-1' : 'h-5 min-w-[16px] text-[11px] px-0.5';
+  const targetChars = Array.from(normalized);
 
   return (
     <span
       className={`inline-flex items-center gap-[2px] font-mono-tabular font-bold tracking-wider select-none ${className}`}
       aria-label={text}
     >
-      {Array.from(displayed).map((ch, idx) => (
-        <span
-          key={idx}
-          style={{ backgroundColor: tileBg, color: textColor }}
-          className={`relative inline-flex items-center justify-center overflow-hidden rounded-[3px] border border-[var(--line-subtle)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] ${tileDims}`}
-        >
+      {Array.from(displayed).map((ch, idx) => {
+        if (targetChars[idx] === ' ' && ch === ' ') {
+          return <span key={idx} className="inline-block w-1.5 sm:w-2" aria-hidden="true" />;
+        }
+        return (
           <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-black/55"
-          />
-          <span className="relative z-10">{ch === ' ' ? '\u00A0' : ch}</span>
-        </span>
-      ))}
+            key={idx}
+            style={{ backgroundColor: tileBg, color: textColor }}
+            className={`relative inline-flex items-center justify-center overflow-hidden rounded-[3px] border border-[var(--line-subtle)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] ${tileDims}`}
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-black/55"
+            />
+            <span className="relative z-10">{ch === ' ' ? '\u00A0' : ch}</span>
+          </span>
+        );
+      })}
     </span>
   );
 }

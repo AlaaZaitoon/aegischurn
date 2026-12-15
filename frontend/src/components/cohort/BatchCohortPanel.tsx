@@ -247,6 +247,7 @@ export function BatchCohortPanel({ onJumpTo }: BatchCohortPanelProps) {
         <div className="flex flex-wrap items-center gap-3">
           <StarBorder>
             <SpecularButton
+              className="min-h-[40px] py-2"
               disabled={loading}
               data-cursor-label="RUN BATCH"
               data-cursor-sound="primary"
@@ -282,7 +283,7 @@ export function BatchCohortPanel({ onJumpTo }: BatchCohortPanelProps) {
             type="button"
             disabled={loading}
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-4 py-2 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--metal-brass)]"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-4 py-2 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--metal-brass)]"
           >
             <Upload className="h-3.5 w-3.5 text-[var(--metal-brass)]" />
             Upload CSV (max 200)
@@ -291,7 +292,7 @@ export function BatchCohortPanel({ onJumpTo }: BatchCohortPanelProps) {
           <button
             type="button"
             onClick={handleDownloadTemplate}
-            className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] px-3 py-2 text-xs font-mono-tabular text-[var(--ink-secondary)] transition-colors hover:border-[var(--metal-brass)] hover:text-[var(--ink-primary)]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] px-3 py-2 text-xs font-mono-tabular text-[var(--ink-secondary)] transition-colors hover:border-[var(--metal-brass)] hover:text-[var(--ink-primary)]"
           >
             <Download className="h-3.5 w-3.5 text-[var(--metal-brass)]" />
             Template CSV
@@ -338,7 +339,7 @@ export function BatchCohortPanel({ onJumpTo }: BatchCohortPanelProps) {
                     type="button"
                     disabled={!playable || loading}
                     onClick={() => void rescoreActiveBatch(opt.id)}
-                    className={`rounded-[6px] border px-2.5 py-1 text-[11px] font-mono-tabular transition-colors ${
+                    className={`min-h-[38px] rounded-[6px] border px-3 py-1.5 text-[11px] font-mono-tabular transition-colors ${
                       selected
                         ? 'border-[var(--metal-brass)] bg-[var(--bg-plate)] text-[var(--metal-brass)] font-semibold'
                         : 'border-[var(--line-subtle)] bg-[var(--bg-void)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -424,7 +425,7 @@ export function BatchCohortPanel({ onJumpTo }: BatchCohortPanelProps) {
             </AnimatedContent>
           </div>
 
-          {/* Filter Pills + Table */}
+          {/* Filter Pills + Mobile Cards / Desktop Table */}
           <div className="vault-card overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line-subtle)] px-4 py-3">
               <div className="flex flex-wrap gap-1 rounded-[var(--radius-control)] bg-[var(--bg-void)] p-1">
@@ -438,7 +439,7 @@ export function BatchCohortPanel({ onJumpTo }: BatchCohortPanelProps) {
                         setFilter(tab.id);
                         refreshScroll();
                       }}
-                      className="relative rounded-[6px] px-3 py-1 text-xs font-mono-tabular text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      className="relative min-h-[38px] rounded-[6px] px-3 py-1.5 text-xs font-mono-tabular text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                     >
                       {selected && (
                         <motion.span
@@ -453,11 +454,85 @@ export function BatchCohortPanel({ onJumpTo }: BatchCohortPanelProps) {
                 })}
               </div>
               <span className="text-xs font-mono-tabular text-[var(--ink-muted)]">
-                Click any row to inspect in the 3D Analyzer ({filteredRows.length} shown)
+                Tap any account to load into the 3D Analyzer ({filteredRows.length} shown)
               </span>
             </div>
 
-            <div className="relative">
+            {/* Mobile Scannable Account Cards (< md) */}
+            <div className="max-h-[440px] divide-y divide-[var(--line-subtle)] overflow-y-auto md:hidden">
+              {filteredRows.map((row) => {
+                const riskColor =
+                  row.risk_level === 'high'
+                    ? 'var(--risk-high)'
+                    : row.risk_level === 'moderate'
+                      ? 'var(--risk-mod)'
+                      : 'var(--risk-low)';
+                const cells = formatBatchRowCells(row.input);
+                return (
+                  <button
+                    key={`mob-${row.customer_id}`}
+                    type="button"
+                    onClick={() => {
+                      playScanPing(sfxEnabled, row.risk_level === 'high');
+                      setCustomerProfile(
+                        { ...row.input },
+                        true,
+                        row.actual_exited !== null
+                          ? { sourceId: row.customer_id, actualExited: row.actual_exited }
+                          : null,
+                      );
+                      onJumpTo('#simulator');
+                    }}
+                    className="block w-full p-4 text-left font-mono-tabular transition-colors hover:bg-[var(--bg-plate)]"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="whitespace-nowrap text-xs font-bold text-[var(--ink-primary)]">
+                          {row.customer_id}
+                        </span>
+                        <span className="whitespace-nowrap text-xs text-[var(--ink-secondary)]">
+                          {cells.segment} · {cells.activity}
+                        </span>
+                      </div>
+                      <span className="whitespace-nowrap text-sm font-bold" style={{ color: riskColor }}>
+                        {row.probability.toFixed(1)}%
+                      </span>
+                    </div>
+
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                      <span className="text-[var(--ink-secondary)]">
+                        {isCredit ? 'Spend' : 'Balance'}:{' '}
+                        <strong className="text-[var(--ink-primary)]">
+                          ${Math.round(cells.metricAmount).toLocaleString('en-US')}
+                        </strong>{' '}
+                        · Risk:{' '}
+                        <strong className="text-[var(--metal-brass)]">
+                          ${Math.round(row.capital_at_risk_usd).toLocaleString('en-US')}
+                        </strong>
+                      </span>
+                      <span>
+                        <span className="text-[var(--ink-primary)]">
+                          {row.prediction === 1 ? 'Exit' : 'Stay'}
+                        </span>
+                        {row.actual_exited !== null && (
+                          <span
+                            className={`ml-1.5 ${
+                              row.actual_exited === row.prediction
+                                ? 'text-[var(--risk-low)]'
+                                : 'text-[var(--risk-high)]'
+                            }`}
+                          >
+                            (Actual: {row.actual_exited === 1 ? 'Exit' : 'Stay'})
+                          </span>
+                        )}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative hidden md:block">
               <div className="max-h-[380px] overflow-x-auto overflow-y-auto">
                 <table className="w-full text-left text-xs font-mono-tabular">
                   <thead className="sticky top-0 z-10 bg-[var(--bg-plate)] text-[11px] uppercase text-[var(--ink-secondary)]">

@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Activity, Volume2, VolumeX } from 'lucide-react';
 import { playMetallicHover, playSwitch } from '../../lib/sfx';
+import { useActiveSection } from '../../lib/useActiveSection';
 import { useChurnStore } from '../../stores/useChurnStore';
 import { ShinyText } from '../motion/ShinyText';
 import { DatasetSwitcherPill } from './DatasetSwitcherPill';
 import { VIVA_NAV_LINKS } from './VivaQuickNav';
+
+const NAV_TARGETS = VIVA_NAV_LINKS.map((l) => l.target);
 
 interface TopUtilityBarProps {
   onJumpTo: (selector: string) => void;
@@ -17,28 +19,7 @@ export function TopUtilityBar({ onJumpTo }: TopUtilityBarProps) {
   const playableModels = useChurnStore((s) => s.playableModels);
   const sfxEnabled = useChurnStore((s) => s.sfxEnabled);
   const toggleSfx = useChurnStore((s) => s.toggleSfx);
-  const [activeTarget, setActiveTarget] = useState<string>('#story');
-
-  useEffect(() => {
-    const ids = VIVA_NAV_LINKS.map((l) => l.target);
-    const updateActive = () => {
-      const probeY = window.innerHeight * 0.35;
-      let current = ids[0];
-      for (const selector of ids) {
-        const el = document.querySelector(selector);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= probeY) {
-          current = selector;
-        }
-      }
-      setActiveTarget((prev) => (prev === current ? prev : current));
-    };
-
-    updateActive();
-    window.addEventListener('scroll', updateActive, { passive: true });
-    return () => window.removeEventListener('scroll', updateActive);
-  }, []);
+  const [activeTarget, setActiveTarget] = useActiveSection(NAV_TARGETS, '#story');
 
   const statusText =
     inferenceMode === 'joblib_full'
@@ -131,7 +112,7 @@ export function TopUtilityBar({ onJumpTo }: TopUtilityBarProps) {
               toggleSfx();
               if (nextEnabled) playSwitch(true);
             }}
-            className={`inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border px-2.5 py-1.5 text-xs font-mono-tabular transition-colors ${
+            className={`inline-flex min-h-[36px] min-w-[40px] items-center justify-center gap-1.5 rounded-[var(--radius-control)] border px-2.5 py-1.5 text-xs font-mono-tabular transition-colors ${
               sfxEnabled
                 ? 'border-[var(--metal-brass)]/60 bg-[var(--bg-plate)] text-[var(--ink-primary)]'
                 : 'border-[var(--line-subtle)] bg-[var(--bg-plate)] text-[var(--ink-secondary)] hover:border-[var(--line-active)] hover:text-[var(--ink-primary)]'
@@ -149,7 +130,7 @@ export function TopUtilityBar({ onJumpTo }: TopUtilityBarProps) {
           <button
             type="button"
             onClick={() => onJumpTo('#simulator')}
-            className="rounded-[var(--radius-control)] bg-[var(--metal-brass)] px-2.5 py-1.5 text-xs font-semibold text-[#0B0B0C] transition-colors hover:bg-[var(--metal-champagne)] lg:hidden"
+            className="min-h-[36px] rounded-[var(--radius-control)] bg-[var(--metal-brass)] px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-[#0B0B0C] transition-colors hover:bg-[var(--metal-champagne)] lg:hidden"
           >
             <span className="hidden sm:inline">Test an account</span>
             <span className="sm:hidden">Test</span>

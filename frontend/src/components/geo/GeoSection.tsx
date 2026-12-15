@@ -169,11 +169,11 @@ export function GeoSection() {
   return (
     <section
       id="geo"
-      className="relative z-20 mx-auto max-w-7xl scroll-mt-20 overflow-hidden px-4 py-24 sm:px-6 lg:py-32"
+      className="relative z-20 mx-auto max-w-7xl scroll-mt-20 overflow-hidden px-4 py-16 sm:py-24 sm:px-6 lg:py-32"
     >
       <TopographyLayer />
-      <div className="relative z-10 grid items-center gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="relative z-10 grid items-center gap-10 lg:gap-12 lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-5">
           <EditorialEyebrow>{dsMeta.geoHeaderEyebrow}</EditorialEyebrow>
           <SplitTextReveal
             key={`geo-title-${activeDatasetId}`}
@@ -295,7 +295,7 @@ export function GeoSection() {
           </div>
         </div>
 
-        <AnimatedContent delay={0.12} className="lg:col-span-7">
+        <AnimatedContent delay={0.12} className="min-w-0 lg:col-span-7">
           {isCredit ? (
             <CreditTierVisualizer
               segments={creditStats}

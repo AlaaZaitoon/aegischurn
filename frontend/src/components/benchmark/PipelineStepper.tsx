@@ -13,13 +13,13 @@ const EU_PIPELINE_STEPS = [
   },
   {
     step: '02',
-    title: '80/20 Stratified Split',
-    summary: 'Lock 2,000 unseen accounts aside before fitting scalers, encoders, or resamplers.',
+    title: '80/20 Split',
+    summary: 'Lock 2,000 unseen accounts aside via stratified splitting before fitting any preprocessor.',
     stat: '8,000 Train · 2,000 Holdout',
   },
   {
     step: '03',
-    title: 'Fold Preprocessing',
+    title: 'Fold Scaling',
     summary: 'Fit StandardScaler on numeric columns and OneHotEncoder inside each CV fold cleanly.',
     stat: 'Zero Holdout Leakage',
   },
@@ -52,13 +52,13 @@ const CREDIT_PIPELINE_STEPS = [
   },
   {
     step: '02',
-    title: '80/20 Stratified Split',
-    summary: 'Hold out 2,026 unseen cardholders before scaling, ratio building, or resampling.',
+    title: '80/20 Split',
+    summary: 'Hold out 2,026 unseen cardholders via stratified splitting before scaling or resampling.',
     stat: '8,101 Train · 2,026 Holdout',
   },
   {
     step: '03',
-    title: '24 Engineered Ratios',
+    title: '24 Eng. Ratios',
     summary: 'Fold-isolated ticket size, swipe velocity, and revolving ratios raise 5-fold CV AUC to 0.9898.',
     stat: '24 Features · Zero Leakage',
   },
@@ -107,7 +107,7 @@ export function PipelineStepper() {
       </div>
 
       {/* Step selector rail */}
-      <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6">
+      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {steps.map((item, idx) => {
           const isCurrent = idx === active;
           const isCompleted = idx < active;
@@ -116,7 +116,7 @@ export function PipelineStepper() {
               key={item.step}
               type="button"
               onClick={() => goTo(idx)}
-              className="relative flex items-center gap-2 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] px-2.5 py-2 text-left text-xs font-mono-tabular transition-colors hover:border-[var(--line-active)]"
+              className="relative flex min-h-[44px] items-center gap-2 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-void)] px-2.5 py-2 text-left text-xs font-mono-tabular transition-colors hover:border-[var(--line-active)]"
             >
               {isCurrent && (
                 <motion.span
@@ -125,7 +125,7 @@ export function PipelineStepper() {
                   className="absolute inset-0 rounded-[var(--radius-control)] border border-[var(--metal-brass)] bg-[var(--bg-plate)]"
                 />
               )}
-              <span className="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--line-active)] text-[10px] font-bold">
+              <span className="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--line-active)] text-[11px] font-bold">
                 {isCompleted ? (
                   <Check className="h-3 w-3 text-[var(--risk-low)]" />
                 ) : (
@@ -135,7 +135,7 @@ export function PipelineStepper() {
                 )}
               </span>
               <span
-                className={`relative z-10 truncate text-[11px] ${
+                className={`relative z-10 leading-tight text-[11px] ${
                   isCurrent ? 'font-semibold text-[var(--ink-primary)]' : 'text-[var(--ink-secondary)]'
                 }`}
               >
@@ -185,7 +185,7 @@ export function PipelineStepper() {
             type="button"
             disabled={active === 0}
             onClick={() => goTo(Math.max(0, active - 1))}
-            className="inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-2.5 py-1.5 text-xs font-mono-tabular text-[var(--ink-primary)] disabled:opacity-35"
+            className="inline-flex min-h-[40px] items-center gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3.5 py-2 text-xs font-mono-tabular text-[var(--ink-primary)] disabled:opacity-35"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             Prev
@@ -193,7 +193,7 @@ export function PipelineStepper() {
           <button
             type="button"
             onClick={() => goTo((active + 1) % steps.length)}
-            className="inline-flex items-center gap-1 rounded-[var(--radius-control)] bg-[var(--metal-brass)] px-3 py-1.5 text-xs font-semibold text-[#0B0B0C] transition-colors hover:bg-[var(--metal-champagne)]"
+            className="inline-flex min-h-[40px] items-center gap-1 rounded-[var(--radius-control)] bg-[var(--metal-brass)] px-4 py-2 text-xs font-semibold text-[#0B0B0C] transition-colors hover:bg-[var(--metal-champagne)]"
           >
             Next
             <ChevronRight className="h-3.5 w-3.5" />

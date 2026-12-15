@@ -58,7 +58,7 @@ export function ModelSwitcher() {
                 playSwitch(sfxEnabled);
                 setActiveModelId(opt.id);
               }}
-              className={`relative flex flex-col items-start rounded-[6px] px-2.5 py-2 text-left transition-opacity ${
+              className={`relative flex min-h-[54px] flex-col justify-center items-start rounded-[6px] px-2.5 py-2 text-left transition-opacity ${
                 playable ? 'cursor-pointer' : 'cursor-not-allowed opacity-45'
               }`}
             >
@@ -75,7 +75,7 @@ export function ModelSwitcher() {
                 </span>
                 {!playable && <Lock className="h-3 w-3 text-[var(--ink-muted)]" />}
               </div>
-              <div className="relative z-10 mt-0.5 flex w-full items-center justify-between text-[10px] font-mono-tabular text-[var(--ink-secondary)]">
+              <div className="relative z-10 mt-0.5 flex w-full items-center justify-between text-[11px] font-mono-tabular text-[var(--ink-secondary)]">
                 <span>{playable ? opt.badge : 'Local Only'}</span>
                 {liveHit && (
                   <span

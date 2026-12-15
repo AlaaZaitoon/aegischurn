@@ -196,6 +196,7 @@ export function WakeSlider({
       }}
       style={
         {
+          minHeight: `${Math.max(height, 40)}px`,
           height: `${height}px`,
           gap: `${gap}px`,
           '--ws-fill': fillColor,
@@ -203,7 +204,7 @@ export function WakeSlider({
           '--ws-crest': crestColor,
         } as CSSProperties
       }
-      className={`relative flex w-full cursor-grab touch-none items-center select-none active:cursor-grabbing ${
+      className={`relative flex w-full cursor-grab touch-none items-center py-1.5 select-none active:cursor-grabbing ${
         disabled ? 'pointer-events-none opacity-45' : ''
       } ${className}`}
     >
@@ -231,7 +232,7 @@ export function WakeSlider({
           e.preventDefault();
           emitChange(map[e.key]);
         }}
-        className="absolute inset-0 h-full w-full cursor-[inherit] rounded-md bg-transparent focus-visible:outline-2 focus-visible:outline-[var(--metal-brass)]"
+        className="absolute inset-0 min-h-[40px] h-full w-full cursor-[inherit] rounded-md bg-transparent focus-visible:outline-2 focus-visible:outline-[var(--metal-brass)]"
       />
     </div>
   );
