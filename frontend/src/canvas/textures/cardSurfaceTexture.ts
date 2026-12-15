@@ -7,9 +7,9 @@ import {
 } from '../../types/api';
 
 const RISK_HEX: Record<RiskLevel, string> = {
-  low: '#3E9B6C',
-  moderate: '#D4943A',
-  high: '#D94E41',
+  low: '#4CD68D',
+  moderate: '#F0AE4A',
+  high: '#FF6B5C',
 };
 
 const MODEL_SHORT_LABELS: Record<ModelId, string> = {
@@ -21,6 +21,17 @@ const MODEL_SHORT_LABELS: Record<ModelId, string> = {
   logreg: 'LOGISTIC REGRESSION',
   sgd: 'SGD CLASSIFIER',
   ridge: 'RIDGE LINEAR OLS',
+};
+
+const MATRIX_COMPACT_LABELS: Record<ModelId, string> = {
+  logreg: 'LOGISTIC REG',
+  sgd: 'SGD CLASSIFIER',
+  ridge: 'RIDGE (OLS)',
+  knn: 'K-NEAREST (KNN)',
+  decision_tree: 'DECISION TREE',
+  svm: 'SVM (RBF KERNEL)',
+  random_forest: 'RANDOM FOREST',
+  gradient_boosting: 'GRADIENT BOOST',
 };
 
 function roundRectPath(
@@ -53,41 +64,64 @@ export function drawFrontSurface(
   const w = 1024;
   const h = 640;
   ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   ctx.clearRect(0, 0, w, h);
 
-  // Subtle brushed carbon metallic gradient
+  // Clean dark brushed carbon base with high contrast for typography
   const grad = ctx.createLinearGradient(0, 0, w, h);
-  grad.addColorStop(0, '#141417');
-  grad.addColorStop(0.55, '#0F0F12');
-  grad.addColorStop(1, '#19191D');
+  grad.addColorStop(0, '#131317');
+  grad.addColorStop(0.55, '#0D0D10');
+  grad.addColorStop(1, '#17171C');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 
-  // Fine hairline frame
-  ctx.strokeStyle = 'rgba(242, 240, 236, 0.10)';
+  // Subtle inner metallic hairline frame
+  ctx.strokeStyle = 'rgba(242, 240, 236, 0.14)';
   ctx.lineWidth = 2;
   roundRectPath(ctx, 22, 22, w - 44, h - 44, 24);
   ctx.stroke();
 
-  // Top left brand wordmark
-  ctx.fillStyle = '#C8A46E';
-  ctx.font = '700 24px "Space Grotesk", sans-serif';
-  ctx.fillText('AEGISCHURN', 56, 76);
+  // Top-left brand identity
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#E5CA9B';
+  ctx.font = '700 30px "Space Grotesk", sans-serif';
+  ctx.fillText('AEGISCHURN', 54, 78);
 
-  ctx.fillStyle = '#9A9891';
-  ctx.font = '500 15px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#C4C0B6';
+  ctx.font = '600 17px "JetBrains Mono", monospace';
   ctx.fillText(
     isCredit
-      ? `CREDIT CARD PORTFOLIO · ${customer.Card_Category.toUpperCase()} TIER`
+      ? `CREDIT PORTFOLIO · ${customer.Card_Category.toUpperCase()} TIER`
       : 'RETAIL BANKING ACCOUNT',
-    56,
-    102,
+    54,
+    108,
   );
 
-  // Subtle metallic EMV chip accent aligned over Layer 2 chip module
-  roundRectPath(ctx, 68, 224, 152, 114, 16);
-  const chipGrad = ctx.createLinearGradient(68, 224, 220, 338);
-  chipGrad.addColorStop(0, '#DFC498');
+  // Top-right Risk Pill (larger, higher contrast)
+  const riskLevel: RiskLevel = prediction?.risk_level ?? 'moderate';
+  const riskColor = RISK_HEX[riskLevel];
+  const probLabel = prediction ? `${prediction.probability.toFixed(1)}% CHURN RISK` : 'READY TO SCORE';
+  roundRectPath(ctx, w - 356, 46, 302, 52, 26);
+  ctx.fillStyle = '#09090B';
+  ctx.fill();
+  ctx.strokeStyle = riskColor;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  ctx.fillStyle = riskColor;
+  ctx.beginPath();
+  ctx.arc(w - 328, 72, 7, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 19px "JetBrains Mono", monospace';
+  ctx.fillText(probLabel, w - 308, 79);
+
+  // Brushed brass EMV chip accent
+  roundRectPath(ctx, 64, 214, 154, 116, 16);
+  const chipGrad = ctx.createLinearGradient(64, 214, 218, 330);
+  chipGrad.addColorStop(0, '#E8CFA2');
   chipGrad.addColorStop(0.55, '#C8A46E');
   chipGrad.addColorStop(1, '#9E7C4B');
   ctx.fillStyle = chipGrad;
@@ -96,87 +130,67 @@ export function drawFrontSurface(
   ctx.lineWidth = 2;
   ctx.stroke();
   ctx.beginPath();
-  ctx.moveTo(118, 224);
-  ctx.lineTo(118, 338);
-  ctx.moveTo(170, 224);
-  ctx.lineTo(170, 338);
-  ctx.moveTo(68, 281);
-  ctx.lineTo(220, 281);
+  ctx.moveTo(115, 214);
+  ctx.lineTo(115, 330);
+  ctx.moveTo(167, 214);
+  ctx.lineTo(167, 330);
+  ctx.moveTo(64, 272);
+  ctx.lineTo(218, 272);
   ctx.stroke();
-
-  // Risk pill top-right
-  const riskLevel: RiskLevel = prediction?.risk_level ?? 'moderate';
-  const riskColor = RISK_HEX[riskLevel];
-  const probLabel = prediction ? `${prediction.probability.toFixed(1)}% CHURN RISK` : 'READY TO SCORE';
-  roundRectPath(ctx, w - 318, 50, 262, 44, 22);
-  ctx.fillStyle = 'rgba(11, 11, 12, 0.85)';
-  ctx.fill();
-  ctx.strokeStyle = riskColor;
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  ctx.fillStyle = riskColor;
-  ctx.beginPath();
-  ctx.arc(w - 292, 72, 6, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = '#F2F0EC';
-  ctx.font = '600 16px "JetBrains Mono", monospace';
-  ctx.fillText(probLabel, w - 274, 78);
 
   // Primary financial readout
-  ctx.fillStyle = '#9A9891';
-  ctx.font = '500 15px "JetBrains Mono", monospace';
-  ctx.fillText(isCredit ? 'ANNUAL SPEND (12M)' : 'DEPOSIT BALANCE', 278, 250);
+  ctx.fillStyle = '#C9C4BA';
+  ctx.font = '600 18px "JetBrains Mono", monospace';
+  ctx.fillText(isCredit ? 'ANNUAL SPEND (12M)' : 'DEPOSIT BALANCE', 274, 240);
 
   const heroDollar = isCredit ? customer.Total_Trans_Amt : customer.Balance;
-  ctx.fillStyle = '#F2F0EC';
-  ctx.font = '700 54px "JetBrains Mono", monospace';
-  ctx.fillText(`$${Math.round(heroDollar).toLocaleString('en-US')}`, 278, 312);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 64px "JetBrains Mono", monospace';
+  ctx.fillText(`$${Math.round(heroDollar).toLocaleString('en-US')}`, 274, 310);
 
-  // Bottom structured account bar
+  // Bottom 5-field summary row (larger labels & bright high-contrast values)
   const fields: [string, string, number, boolean][] = isCredit
     ? [
-        ['CARD TIER', customer.Card_Category.toUpperCase(), 56, false],
-        ['AGE / BOOK', `${customer.Customer_Age}Y / ${customer.Months_on_book}M`, 245, false],
-        ['UTILIZATION', `${(customer.Avg_Utilization_Ratio * 100).toFixed(1)}%`, 468, false],
-        ['SWIPES (12M)', `${customer.Total_Trans_Ct} TX`, 665, false],
-        ['INACTIVE', `${customer.Months_Inactive_12_mon}M`, 855, customer.Months_Inactive_12_mon >= 3],
+        ['CARD TIER', customer.Card_Category.toUpperCase(), 54, false],
+        ['AGE / BOOK', `${customer.Customer_Age}Y / ${customer.Months_on_book}M`, 250, false],
+        ['UTILIZATION', `${(customer.Avg_Utilization_Ratio * 100).toFixed(1)}%`, 472, false],
+        ['SWIPES (12M)', `${customer.Total_Trans_Ct} TX`, 676, false],
+        ['INACTIVE', `${customer.Months_Inactive_12_mon}M`, 864, customer.Months_Inactive_12_mon >= 3],
       ]
     : [
-        ['COUNTRY', customer.Geography.toUpperCase(), 56, false],
-        ['AGE / TENURE', `${customer.Age} YRS / ${customer.Tenure}Y`, 245, false],
-        ['CREDIT SCORE', `${customer.CreditScore}`, 468, false],
-        ['PRODUCTS', `${customer.NumOfProducts} HELD`, 665, false],
-        ['STATUS', customer.IsActiveMember === 1 ? 'ACTIVE' : 'INACTIVE', 835, customer.IsActiveMember === 0],
+        ['COUNTRY', customer.Geography.toUpperCase(), 54, false],
+        ['AGE / TENURE', `${customer.Age} YRS / ${customer.Tenure}Y`, 250, false],
+        ['CREDIT SCORE', `${customer.CreditScore}`, 472, false],
+        ['PRODUCTS', `${customer.NumOfProducts} HELD`, 676, false],
+        ['STATUS', customer.IsActiveMember === 1 ? 'ACTIVE' : 'INACTIVE', 844, customer.IsActiveMember === 0],
       ];
 
-  ctx.strokeStyle = 'rgba(242, 240, 236, 0.08)';
+  ctx.strokeStyle = 'rgba(242, 240, 236, 0.12)';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(56, 466);
-  ctx.lineTo(w - 56, 466);
+  ctx.moveTo(54, 444);
+  ctx.lineTo(w - 54, 444);
   ctx.stroke();
 
   for (const [k, v, x, alert] of fields) {
-    ctx.fillStyle = '#9A9891';
-    ctx.font = '500 13px "JetBrains Mono", monospace';
-    ctx.fillText(k, x, 502);
+    ctx.fillStyle = '#C4C0B6';
+    ctx.font = '600 16px "JetBrains Mono", monospace';
+    ctx.fillText(k, x, 488);
 
-    ctx.fillStyle = alert ? '#D94E41' : '#F2F0EC';
-    ctx.font = '600 20px "JetBrains Mono", monospace';
-    ctx.fillText(v, x, 534);
+    ctx.fillStyle = alert ? '#FF6B5C' : '#FFFFFF';
+    ctx.font = '700 24px "JetBrains Mono", monospace';
+    ctx.fillText(v, x, 524);
   }
 
   // Footer active algorithm + credit badge
-  ctx.fillStyle = '#9A9891';
-  ctx.font = '500 14px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#C4C0B6';
+  ctx.font = '600 17px "JetBrains Mono", monospace';
   const cardBadge = isCredit
-    ? `CREDIT LIMIT: $${Math.round(customer.Credit_Limit).toLocaleString('en-US')}`
+    ? `LIMIT: $${Math.round(customer.Credit_Limit).toLocaleString('en-US')}`
     : customer.HasCrCard === 1
       ? 'CARD LINKED'
       : 'NO CREDIT CARD';
-  ctx.fillText(`MODEL: ${MODEL_SHORT_LABELS[activeModelId]}  ·  ${cardBadge}`, 56, 586);
+  ctx.fillText(`MODEL: ${MODEL_SHORT_LABELS[activeModelId]}  ·  ${cardBadge}`, 54, 586);
 }
 
 export function drawBackSurface(
@@ -191,47 +205,54 @@ export function drawBackSurface(
   const w = 1024;
   const h = 640;
   ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   ctx.clearRect(0, 0, w, h);
 
-  ctx.fillStyle = '#151518';
+  ctx.fillStyle = '#141418';
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle magnetic strip region visual cue at top (leaving middle strip for HoloFoil mesh)
+  // Subtle top holo/magnetic zone backing (leaves clear space for holographic mesh overlay)
   ctx.fillStyle = '#09090B';
-  ctx.fillRect(0, 56, w, 92);
+  ctx.fillRect(0, 50, w, 90);
 
-  ctx.fillStyle = '#9A9891';
-  ctx.font = '500 14px "JetBrains Mono", monospace';
-  ctx.fillText('MODEL CONSENSUS VERIFICATION MATRIX', 56, 212);
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#E5CA9B';
+  ctx.font = '700 18px "JetBrains Mono", monospace';
+  ctx.fillText('MODEL CONSENSUS MATRIX (8 ALGORITHMS)', 52, 194);
 
   const items = prediction?.model_consensus ?? [];
-  const startY = 236;
+  const startY = 216;
   items.slice(0, 8).forEach((item, idx) => {
     const col = idx % 2;
     const row = Math.floor(idx / 2);
-    const x = 56 + col * 468;
-    const y = startY + row * 68;
+    const x = 52 + col * 470;
+    const y = startY + row * 78;
 
-    roundRectPath(ctx, x, y, 444, 54, 10);
-    ctx.fillStyle = 'rgba(26, 26, 29, 0.9)';
+    roundRectPath(ctx, x, y, 450, 66, 12);
+    ctx.fillStyle = '#1C1C22';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(242, 240, 236, 0.08)';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(223, 196, 152, 0.24)';
+    ctx.lineWidth = 1.5;
     ctx.stroke();
 
+    const shortLabel = MATRIX_COMPACT_LABELS[item.model_id] ?? item.name.toUpperCase();
+    ctx.textAlign = 'left';
     ctx.fillStyle = '#F2F0EC';
-    ctx.font = '600 14px "JetBrains Mono", monospace';
-    ctx.fillText(item.name.toUpperCase(), x + 16, y + 32);
+    ctx.font = '700 18px "JetBrains Mono", monospace';
+    ctx.fillText(shortLabel, x + 20, y + 40);
 
+    ctx.textAlign = 'right';
     ctx.fillStyle = RISK_HEX[item.risk_level];
-    ctx.font = '700 16px "JetBrains Mono", monospace';
-    ctx.fillText(`${item.probability.toFixed(1)}%`, x + 362, y + 32);
+    ctx.font = '700 22px "JetBrains Mono", monospace';
+    ctx.fillText(`${item.probability.toFixed(1)}%`, x + 432, y + 41);
   });
 
-  ctx.fillStyle = '#9A9891';
-  ctx.font = '500 14px "JetBrains Mono", monospace';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#C9C4BA';
+  ctx.font = '600 17px "JetBrains Mono", monospace';
   const footerLead = isCredit
     ? `REVOLVING BAL: $${Math.round(customer.Total_Revolving_Bal).toLocaleString('en-US')}`
     : `SALARY EST: $${Math.round(customer.EstimatedSalary).toLocaleString('en-US')}`;
-  ctx.fillText(`${footerLead}  ·  HUE · AI FACULTY · IS DEPT · ML`, 56, 584);
+  ctx.fillText(`${footerLead}  ·  HUE · AI FACULTY · IS DEPT · ML`, 52, 588);
 }

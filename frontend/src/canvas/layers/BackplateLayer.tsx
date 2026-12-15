@@ -45,21 +45,33 @@ export function BackplateLayer({
 
   const backCanvas = useMemo(() => {
     const c = document.createElement('canvas');
-    c.width = 1024;
-    c.height = 640;
+    c.width = 2048;
+    c.height = 1280;
     return c;
   }, []);
 
   const backTexture = useMemo(() => {
     const tex = new THREE.CanvasTexture(backCanvas);
     tex.colorSpace = THREE.SRGBColorSpace;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.generateMipmaps = true;
     tex.anisotropy = compactPerf ? 4 : 8;
     return tex;
   }, [backCanvas, compactPerf]);
 
   useEffect(() => {
-    drawBackSurface(backCanvas, customer, prediction);
-    backTexture.needsUpdate = true;
+    let active = true;
+    const render = () => {
+      if (!active) return;
+      drawBackSurface(backCanvas, customer, prediction);
+      backTexture.needsUpdate = true;
+    };
+    render();
+    document.fonts?.ready.then(render);
+    return () => {
+      active = false;
+    };
   }, [backCanvas, backTexture, customer, prediction]);
 
   useEffect(() => {
@@ -105,7 +117,7 @@ export function BackplateLayer({
       {/* Back face rotated PI around Y so it reads cleanly when flipped */}
       <mesh position={[0, 0, -0.0135]} rotation={[0, Math.PI, 0]}>
         <planeGeometry args={[CARD_WIDTH - 0.08, CARD_HEIGHT - 0.08]} />
-        <meshBasicMaterial map={backTexture} transparent opacity={0.96} toneMapped={false} />
+        <meshBasicMaterial map={backTexture} toneMapped={false} />
       </mesh>
       {/* Holographic strip */}
       <mesh position={[0, 0.72, -0.0145]} rotation={[0, Math.PI, 0]} material={holoMat}>

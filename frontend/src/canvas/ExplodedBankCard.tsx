@@ -67,8 +67,8 @@ export function ExplodedBankCard({ lowPerf, compactPerf = false }: ExplodedBankC
       const heroBlend = Math.min(1, transient.storyProgress / 0.13);
       const heroEase = heroBlend * heroBlend * (3 - 2 * heroBlend);
 
-      const heroBaseScale = isShortMobile ? 0.48 : vw < 500 ? 0.54 : isMobile ? 0.56 : 0.86;
-      const explodeTaper = isMobile ? 1 - 0.14 * heroEase : 1;
+      const heroBaseScale = isShortMobile ? 0.50 : vw < 500 ? 0.56 : isMobile ? 0.58 : 0.86;
+      const explodeTaper = isMobile ? 1 - 0.16 * heroEase : 1;
       const storyScale = heroBaseScale * explodeTaper * (1 - exit * 0.34);
 
       const vp = state.viewport.getCurrentViewport(state.camera, [0, 0, 0]);

@@ -79,14 +79,16 @@ export function AblationBanner() {
         </div>
 
         {dummy_baseline && (
-          <div className="flex flex-wrap items-center gap-2 rounded-full border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3 py-1 font-mono-tabular text-[11px]">
-            <span className="text-[var(--ink-secondary)]">Dummy Majority Baseline:</span>
-            <span className="font-semibold text-[var(--ink-primary)]">
-              Acc {(dummy_baseline.accuracy * 100).toFixed(1)}%
-            </span>
-            <span className="text-[var(--risk-high)]">
-              Recall {(dummy_baseline.recall * 100).toFixed(1)}% · F1 {(dummy_baseline.f1 * 100).toFixed(1)}%
-            </span>
+          <div className="flex w-full flex-col gap-1 rounded-[var(--radius-control)] border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-3.5 py-2.5 font-mono-tabular text-xs lg:w-auto lg:flex-row lg:items-center lg:gap-2.5 lg:rounded-full lg:px-3.5 lg:py-1.5 lg:text-[11px]">
+            <span className="text-[var(--ink-secondary)]">Dummy Majority Baseline</span>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+              <span className="font-semibold text-[var(--ink-primary)]">
+                Acc {(dummy_baseline.accuracy * 100).toFixed(1)}%
+              </span>
+              <span className="text-[#EB685C]">
+                Recall {(dummy_baseline.recall * 100).toFixed(1)}% · F1 {(dummy_baseline.f1 * 100).toFixed(1)}%
+              </span>
+            </div>
           </div>
         )}
       </div>

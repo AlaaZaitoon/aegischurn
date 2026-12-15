@@ -44,21 +44,33 @@ export function FrontShellLayer({
 
   const surfaceCanvas = useMemo(() => {
     const c = document.createElement('canvas');
-    c.width = 1024;
-    c.height = 640;
+    c.width = 2048;
+    c.height = 1280;
     return c;
   }, []);
 
   const frontTexture = useMemo(() => {
     const tex = new THREE.CanvasTexture(surfaceCanvas);
     tex.colorSpace = THREE.SRGBColorSpace;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.generateMipmaps = true;
     tex.anisotropy = compactPerf ? 4 : 8;
     return tex;
   }, [surfaceCanvas, compactPerf]);
 
   useEffect(() => {
-    drawFrontSurface(surfaceCanvas, customer, prediction, activeModelId);
-    frontTexture.needsUpdate = true;
+    let active = true;
+    const render = () => {
+      if (!active) return;
+      drawFrontSurface(surfaceCanvas, customer, prediction, activeModelId);
+      frontTexture.needsUpdate = true;
+    };
+    render();
+    document.fonts?.ready.then(render);
+    return () => {
+      active = false;
+    };
   }, [surfaceCanvas, frontTexture, customer, prediction, activeModelId]);
 
   useEffect(() => {
@@ -102,7 +114,7 @@ export function FrontShellLayer({
       </mesh>
       <mesh position={[0, 0, 0.0155]}>
         <planeGeometry args={[CARD_WIDTH - 0.08, CARD_HEIGHT - 0.08]} />
-        <meshBasicMaterial map={frontTexture} transparent opacity={0.96} toneMapped={false} />
+        <meshBasicMaterial map={frontTexture} toneMapped={false} />
       </mesh>
       <mesh geometry={rimGeo} material={rimMaterial} />
     </group>

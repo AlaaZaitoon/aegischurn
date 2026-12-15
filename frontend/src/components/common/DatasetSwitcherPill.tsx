@@ -47,7 +47,7 @@ export function DatasetSwitcherPill({
             }}
             className={`relative whitespace-nowrap rounded-full transition-colors ${
               compact
-                ? 'min-h-[36px] min-w-[40px] px-2.5 py-1 text-[11px]'
+                ? 'min-h-[34px] min-w-[34px] px-2 py-1 text-[10px] min-[360px]:min-h-[36px] min-[360px]:min-w-[40px] min-[360px]:px-2.5 min-[360px]:text-[11px]'
                 : 'min-h-[36px] min-w-[40px] px-3 py-1 text-[11px]'
             } ${
               selected

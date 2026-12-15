@@ -85,7 +85,7 @@ export function SimulatorSlotCardCanvas() {
     <div ref={hostRef} className="pointer-events-none h-full w-full" aria-hidden="true">
       <Canvas
         frameloop={inView ? 'always' : 'demand'}
-        dpr={[1, 2]}
+        dpr={[1.5, 2.25]}
         camera={{ position: [0, 0, 4.4], fov: 38, near: 0.1, far: 25 }}
         gl={{ antialias: true, powerPreference: 'high-performance', alpha: true, stencil: false }}
         onCreated={({ gl }) => {

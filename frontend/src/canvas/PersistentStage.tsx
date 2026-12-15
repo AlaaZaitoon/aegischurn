@@ -99,7 +99,7 @@ export function PersistentStage() {
     >
       <Canvas
         frameloop={stageActive ? 'always' : 'demand'}
-        dpr={isMobilePerf ? [1, 1.75] : lowPerf ? [1, 1.05] : [1, 1.5]}
+        dpr={isMobilePerf ? [1.5, 2.25] : lowPerf ? [1, 1.25] : [1, 2]}
         camera={{ position: [0, 0, 6.2], fov: 40, near: 0.1, far: 45 }}
         gl={{
           antialias: !useComposer,

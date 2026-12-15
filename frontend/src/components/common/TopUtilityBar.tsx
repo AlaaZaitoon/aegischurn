@@ -28,15 +28,15 @@ export function TopUtilityBar({ onJumpTo }: TopUtilityBarProps) {
 
   return (
     <header className="no-print fixed top-0 left-0 right-0 z-40 border-b border-[var(--line-subtle)] bg-[var(--bg-glass)] backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-1.5 px-2.5 min-[360px]:gap-2 min-[360px]:px-3 sm:px-6">
+        <div className="flex min-w-0 items-center gap-1.5 min-[360px]:gap-2 sm:gap-3">
           <svg
             width="28"
             height="28"
             viewBox="0 0 28 28"
             fill="none"
             aria-hidden="true"
-            className="shrink-0"
+            className="h-6 w-6 shrink-0 min-[360px]:h-7 min-[360px]:w-7"
           >
             <rect
               x="2"
@@ -50,7 +50,7 @@ export function TopUtilityBar({ onJumpTo }: TopUtilityBarProps) {
             <path d="M8 19L14 7L20 19H17.2L14 12.2L10.8 19H8Z" fill="#F2F0EC" />
             <circle cx="14" cy="18" r="1.6" fill="#C8A46E" />
           </svg>
-          <span className="font-display text-sm font-bold tracking-tight sm:text-base">
+          <span className="whitespace-nowrap font-display text-xs font-bold tracking-tight min-[360px]:text-sm sm:text-base">
             <ShinyText>AEGISCHURN</ShinyText>
           </span>
           <span className="hidden items-center gap-1.5 rounded-full border border-[var(--line-subtle)] bg-[var(--bg-plate)] px-2.5 py-0.5 text-xs font-mono-tabular text-[var(--ink-secondary)] xl:inline-flex">
@@ -100,7 +100,7 @@ export function TopUtilityBar({ onJumpTo }: TopUtilityBarProps) {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2.5">
           <div className="md:hidden">
             <DatasetSwitcherPill layoutPrefix="topbar-mob" compact />
           </div>
@@ -112,7 +112,7 @@ export function TopUtilityBar({ onJumpTo }: TopUtilityBarProps) {
               toggleSfx();
               if (nextEnabled) playSwitch(true);
             }}
-            className={`inline-flex min-h-[36px] min-w-[40px] items-center justify-center gap-1.5 rounded-[var(--radius-control)] border px-2.5 py-1.5 text-xs font-mono-tabular transition-colors ${
+            className={`inline-flex min-h-[34px] min-w-[34px] items-center justify-center gap-1.5 rounded-[var(--radius-control)] border px-2 py-1.5 text-xs font-mono-tabular transition-colors min-[360px]:min-h-[36px] min-[360px]:min-w-[40px] min-[360px]:px-2.5 ${
               sfxEnabled
                 ? 'border-[var(--metal-brass)]/60 bg-[var(--bg-plate)] text-[var(--ink-primary)]'
                 : 'border-[var(--line-subtle)] bg-[var(--bg-plate)] text-[var(--ink-secondary)] hover:border-[var(--line-active)] hover:text-[var(--ink-primary)]'
@@ -130,7 +130,7 @@ export function TopUtilityBar({ onJumpTo }: TopUtilityBarProps) {
           <button
             type="button"
             onClick={() => onJumpTo('#simulator')}
-            className="min-h-[36px] rounded-[var(--radius-control)] bg-[var(--metal-brass)] px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-[#0B0B0C] transition-colors hover:bg-[var(--metal-champagne)] lg:hidden"
+            className="min-h-[34px] rounded-[var(--radius-control)] bg-[var(--metal-brass)] px-2.5 py-1.5 text-[11px] font-semibold text-[#0B0B0C] transition-colors hover:bg-[var(--metal-champagne)] min-[360px]:min-h-[36px] min-[360px]:px-3 sm:text-xs lg:hidden"
           >
             <span className="hidden sm:inline">Test an account</span>
             <span className="sm:hidden">Test</span>

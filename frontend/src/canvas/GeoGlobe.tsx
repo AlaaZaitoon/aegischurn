@@ -9,6 +9,36 @@ const COUNTRY_COORDS: Record<Geography, { lat: number; lng: number }> = {
   Spain: { lat: 40.4637, lng: -3.7492 },
 };
 
+const COUNTRY_COLORS: Record<Geography, [number, number, number]> = {
+  France: [0.32, 0.88, 0.58],
+  Germany: [0.96, 0.36, 0.3],
+  Spain: [0.95, 0.68, 0.25],
+};
+
+function buildGeoVisuals(selected: Geography, pulse = 0) {
+  const countries: Geography[] = ['France', 'Germany', 'Spain'];
+  const markers = countries.map((country) => {
+    const isActive = country === selected;
+    return {
+      location: [COUNTRY_COORDS[country].lat, COUNTRY_COORDS[country].lng] as [number, number],
+      size: isActive ? 0.138 + 0.022 * pulse : 0.048,
+      color: isActive ? COUNTRY_COLORS[country] : ([0.36, 0.35, 0.33] as [number, number, number]),
+    };
+  });
+
+  const target = COUNTRY_COORDS[selected];
+  const activeColor = COUNTRY_COLORS[selected];
+  const arcs = countries
+    .filter((country) => country !== selected)
+    .map((country) => ({
+      from: [COUNTRY_COORDS[country].lat, COUNTRY_COORDS[country].lng] as [number, number],
+      to: [target.lat, target.lng] as [number, number],
+      color: activeColor,
+    }));
+
+  return { markers, arcs };
+}
+
 function latLngToAngles(lat: number, lng: number): [number, number] {
   return [Math.PI - ((lng * Math.PI) / 180 - Math.PI / 2), (lat * Math.PI) / 180];
 }
@@ -27,6 +57,8 @@ export function GeoGlobe({ activeCountry, geoStats }: GeoGlobeProps) {
     COUNTRY_COORDS[activeCountry].lat,
     COUNTRY_COORDS[activeCountry].lng,
   );
+  const activeCountryRef = useRef<Geography>(activeCountry);
+  const globeRef = useRef<ReturnType<typeof createGlobe> | null>(null);
   const targetAnglesRef = useRef<[number, number]>(initialAngles);
   const currentAnglesRef = useRef<[number, number]>(initialAngles);
   const draggingRef = useRef<{ active: boolean; lastX: number; lastY: number }>({
@@ -36,11 +68,19 @@ export function GeoGlobe({ activeCountry, geoStats }: GeoGlobeProps) {
   });
 
   useEffect(() => {
+    activeCountryRef.current = activeCountry;
     const found = geoStats.find((g) => g.country === activeCountry);
     const coords = found
       ? { lat: found.lat, lng: found.lng }
       : COUNTRY_COORDS[activeCountry];
     targetAnglesRef.current = latLngToAngles(coords.lat, coords.lng);
+    if (globeRef.current) {
+      const visuals = buildGeoVisuals(activeCountry, 0.5);
+      globeRef.current.update({
+        markers: visuals.markers,
+        arcs: visuals.arcs,
+      });
+    }
   }, [activeCountry, geoStats]);
 
   useEffect(() => {
@@ -49,12 +89,13 @@ export function GeoGlobe({ activeCountry, geoStats }: GeoGlobeProps) {
     if (!canvas || !container) return;
 
     const isMobile = isCoarsePointerDevice() || window.innerWidth < 768;
-    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
     let width = Math.max(container.clientWidth, 300);
     let height = width;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
 
+    const initVisuals = buildGeoVisuals(activeCountryRef.current, 0.5);
     let globe: ReturnType<typeof createGlobe> | null = null;
     try {
       globe = createGlobe(canvas, {
@@ -66,32 +107,18 @@ export function GeoGlobe({ activeCountry, geoStats }: GeoGlobeProps) {
         dark: 1,
         diffuse: 1.35,
         scale: 1.06,
-        mapSamples: isMobile ? 8000 : 14000,
+        mapSamples: isMobile ? 9000 : 14000,
         mapBrightness: 5.8,
         baseColor: [0.16, 0.16, 0.18],
-        markerColor: [0.78, 0.64, 0.43],
+        markerColor: [0.88, 0.76, 0.56],
         glowColor: [0.18, 0.16, 0.14],
-        markers: [
-          { location: [46.2276, 2.2137], size: 0.065, color: [0.24, 0.61, 0.42] },
-          { location: [51.1657, 10.4515], size: 0.115, color: [0.85, 0.3, 0.25] },
-          { location: [40.4637, -3.7492], size: 0.065, color: [0.83, 0.58, 0.23] },
-        ],
-        arcs: [
-          {
-            from: [46.2276, 2.2137],
-            to: [51.1657, 10.4515],
-            color: [0.85, 0.3, 0.25],
-          },
-          {
-            from: [40.4637, -3.7492],
-            to: [51.1657, 10.4515],
-            color: [0.78, 0.64, 0.43],
-          },
-        ],
+        markers: initVisuals.markers,
+        arcs: initVisuals.arcs,
         arcColor: [0.78, 0.64, 0.43],
         arcWidth: 0.95,
         arcHeight: 0.35,
       });
+      globeRef.current = globe;
     } catch {
       setFallbackMode(true);
       return;
@@ -109,9 +136,13 @@ export function GeoGlobe({ activeCountry, geoStats }: GeoGlobeProps) {
         currentAnglesRef.current[0] += (tPhi + sway - currentAnglesRef.current[0]) * 0.08;
         currentAnglesRef.current[1] += (tTheta - currentAnglesRef.current[1]) * 0.08;
       }
+      const pulse = 0.5 + 0.5 * Math.sin(now * 0.0045);
+      const visuals = buildGeoVisuals(activeCountryRef.current, pulse);
       globe.update({
         phi: currentAnglesRef.current[0],
         theta: currentAnglesRef.current[1],
+        markers: visuals.markers,
+        arcs: visuals.arcs,
       });
       rafId = requestAnimationFrame(tick);
     };
@@ -157,6 +188,7 @@ export function GeoGlobe({ activeCountry, geoStats }: GeoGlobeProps) {
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
+      globeRef.current = null;
       globe?.destroy();
     };
   }, []);

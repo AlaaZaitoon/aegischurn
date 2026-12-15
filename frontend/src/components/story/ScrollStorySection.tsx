@@ -48,14 +48,14 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
       const isTouchResponsive = isCompact || isCoarsePointerDevice();
       const trackDistance = isCompact ? 2600 : 4000;
 
-      // Keep camera centered at scroll=0 while ExplodedBankCard scales heroically in mobile/desktop viewport
+      // Keep camera closer and card slightly squarer at y=0 on mobile for razor-sharp initial text
       const initCamX = 0;
       const initCamY = 0;
-      const initCamZ = isCompact ? 6.8 : 7.25;
+      const initCamZ = isCompact ? 6.55 : 7.25;
 
       transient.camPos = [initCamX, initCamY, initCamZ];
       transient.camTarget = [0, 0, 0];
-      transient.cardRot = [-0.05, -0.2, 0.02];
+      transient.cardRot = isCompact ? [-0.02, -0.07, 0.01] : [-0.05, -0.2, 0.02];
       transient.explodeFactor = 0;
 
       // Proxy plain object mutated smoothly by scrubbed GSAP keyframes along one open 3/4 oblique corridor
@@ -67,9 +67,9 @@ export function ScrollStorySection({ onJumpTo }: ScrollStorySectionProps) {
         tx: 0,
         ty: 0,
         tz: 0,
-        rx: -0.05,
-        ry: -0.2,
-        rz: 0.02,
+        rx: isCompact ? -0.02 : -0.05,
+        ry: isCompact ? -0.07 : -0.2,
+        rz: isCompact ? 0.01 : 0.02,
       };
 
       const tl = gsap.timeline({
