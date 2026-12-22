@@ -1,0 +1,3 @@
+# Exclude executed notebooks and exported model artifacts from GitHub Linguist stats and PR diffs
+*.ipynb linguist-generated=true
+ml/artifacts/** linguist-generated=true
