@@ -28,6 +28,7 @@ Thumbs.db
 # Course Handouts & Internal Planning Prompts (kept locally, excluded from public repo)
 Sections/
 Machine Learning Projects Ideas.pdf
+AegisChurn - Bank Customer Exit Prediction.pdf
 AGENTS.md
 .agents/
 docs/*.md
